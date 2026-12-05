@@ -12,6 +12,22 @@ remain in the private environment file described below.
 Use one controlling operator. The Pi desktop continues when the viewer closes.
 Do not log out of Xfce to disconnect; close the viewer window instead.
 
+## Desktop quick launch
+
+Double-click **OpenCPN** on the remote Xfce desktop to reopen it after closing
+it. The launcher uses the existing bench startup script, preserving its graphics
+settings and input checks. If OpenCPN is already running, use its taskbar button
+to restore the window; the launcher does not start a second instance.
+
+The installed `~/Desktop/OpenCPN.desktop` is in persistent HOME, owned by the
+desktop user and executable (0700), so it survives container restarts/recreation.
+The reproducible [launcher template](../deployment/opencpn/opencpn-launcher.desktop)
+can be installed there when preparing another persistent HOME. On 2026-12-05,
+`desktop-file-validate` passed and the named application icon was visually
+verified. No image build, container restart or navigation settings change was
+needed. Private installation/check evidence is under
+`local/validation/2026-12-05-direct-vnc/desktop-icon-*.txt`.
+
 ## Returning tomorrow
 
 TigerVNC and Firefox are already installed/tested on this Mac; do not repeat the

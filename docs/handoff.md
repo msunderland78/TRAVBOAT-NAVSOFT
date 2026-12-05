@@ -4,6 +4,12 @@ Updated: 2026-12-05. Direct native TLS implemented and owner-confirmed.
 
 ## Direct native TLS checkpoint
 
+The owner-requested **OpenCPN desktop icon** is now installed in persistent
+`~/Desktop/OpenCPN.desktop` (mode 0700, desktop UID/GID). It uses the existing
+bench startup script when the application is closed and avoids starting a second
+instance. Syntax and visible icon/name were verified; application health still
+passes. No image rebuild or restart was needed. See [Mac access](mac-vnc.md).
+
 Follow-up at 17:40 UTC: the owner manually closed OpenCPN, then requested a
 desktop-container restart. Before restart, the container was running/unhealthy
 and OpenCPN was absent. Restarting only that same container relaunched OpenCPN

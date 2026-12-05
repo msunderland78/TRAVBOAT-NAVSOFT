@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=OpenCPN
+Comment=Open nautical charts and routes
+Exec=sh -c "pgrep -x opencpn >/dev/null || exec /usr/local/bin/start-opencpn.sh"
+Icon=opencpn
+Terminal=false
+StartupNotify=false
+Categories=Graphics;Geography;
