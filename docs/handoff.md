@@ -2,6 +2,62 @@
 
 Updated: 2026-12-04 local / 2026-12-05 UTC.
 
+## Next-session checklist
+
+The owner ended work for today and requested context saved for tomorrow. This
+closeout changes documentation only: the GPU service is left as last verified,
+active/enabled, with no service stop/restart, reboot, new deployment or unattended
+test started. An overnight idle interval alone is not the workbook's soak test.
+
+1. Read both repositories' instructions/READMEs, this handoff and Git status.
+   The deployed child source is still `a2b1dde5540fb5d3a3cb7bf93edfafb6588c8da5`;
+   later commits record results and handoff context, not a different image.
+2. Reconnect using the existing Mac access settings. Native VNC is
+   `127.0.0.1::15901`; Firefox is `https://localhost:16443/vnc.html`.
+   The shared password is saved in ignored mode-0600
+   `local/navigation-test-access.env`. The Mac tunnel may end during sleep or
+   shutdown; if needed run `python3 scripts/nav-tunnel.py`, retaining key SSH
+   and certificate/host-key verification. Do not create a duplicate listener.
+   Both clients share the fixed 1600×900 session; scaling does not change that
+   resolution. Close the viewer to disconnect, not the Xfce session.
+3. Check the existing service/health and current app window without restarting
+   them. Preserve V3D, compositor-off and cached-pan-off settings below. Never
+   start the retained software/proof stacks on the active sockets. The owner
+   explicitly approved the GLOBAL.env Pi password for sudo only; SSH stays keyed.
+4. Continue workbook Step 05, item 6: create `BENCH-OPENCPN-01` with five
+   waypoints on the installed Traverse City charts; move one, insert/delete one,
+   rename/save, reopen, export to the configured exchange mount and import a
+   copy. Compare names, coordinates, order and units in TigerVNC and Firefox.
+   Keep it a bench route and do not activate navigation output. After saving,
+   test route persistence across deliberate application/container restarts.
+5. Follow with day/night, remaining chart/interaction tasks and workflow ratings.
+   Then resolve qtVlm packaging terms and continue the workbook in order. iPad,
+   VPN, offline/recovery, combined operation and soak stay open. No feeds,
+   radar/AIS replay or physical outputs before the relevant gates.
+
+The owner already confirms the GPU result is much better in both clients, with
+TigerVNC perhaps slightly faster than Firefox. Do not repeat the graphics
+comparison or ask again for that qualitative result without a new issue. The
+earlier 7–8/10 rating describes the software baseline, not a new GPU score.
+
+### Saved context and private evidence
+
+| Record | Contents |
+| --- | --- |
+| [Application bench record](../deployment/opencpn/README.md) | Selected source/image/package pins; GPU failures and fixes; measured timings and owner feedback; rollback |
+| [Workbook](implementation-workbook.md), [roadmap](roadmap.md) | Remaining steps and acceptance limits |
+| [Mac access](mac-vnc.md), [operations](operations.md) | Reconnection, administration, storage and Git procedures |
+| `local/validation/2026-12-05-v3d/deployment.json` | Exact private service/settings/HOME/access/rollback selectors and runtime image IDs |
+| `local/validation/2026-12-05-v3d/` | GPU build/runtime evidence, package manifest, screenshots, corrected and failed benchmarks |
+| `local/validation/2026-12-05-opencpn/`, `local/validation/2026-12-04-inventory/` | Earlier app/userspace and transport evidence |
+| `backups/opencpn/2026-12-05/opencpn-before-v3d.tar.gz` | Mode-0600 stopped software backup, independently copied and hash-verified; includes secrets |
+| `local/probe-access.json`, `local/navigation-test-access.env` | Current Mac tunnel endpoints and private login reference |
+
+These private files are intentionally not committed; they remain in this Mac
+workspace. The temporary GPU comparison tunnel was stopped after selection;
+the original user tunnel was retained. Temporary Gitea askpass helpers are removed
+after synchronization. No password belongs in these committed records.
+
 ## Current implementation checkpoint
 
 **OpenCPN now uses the BOATPI5 V3D GPU.** The selected runtime source is

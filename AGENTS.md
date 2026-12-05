@@ -13,20 +13,39 @@ In the standard workspace, the parent is `../..`. Read its `AGENTS.md`,
 The README links all parent references and the Gitea location for standalone use.
 Read `docs/deployment-plan.md` for design context and
 `docs/implementation-workbook.md` for the step-by-step execution/testing sequence.
-ADR 0001 is accepted for the isolated desktop prototype; application/client and
-boat acceptance still require workbook evidence.
+ADR 0001 is accepted for the isolated OpenCPN/V3D bench; full application/client
+and boat acceptance still require workbook evidence. Use the handoff's next-session
+checklist to resume the existing installation instead of repeating deployment.
 
 ## Scope and established context
 
-Current implementation evidence is in [the first bench record](docs/testing/2026-12-04-desktop-probe.md).
-Pi platform/tool versions are now directly verified. The isolated desktop proof
-runs; Mac/iPad usability and G1 remain open, and navigation apps/feeds are absent.
+Current implementation evidence is in the [application bench record](deployment/opencpn/README.md)
+and [handoff](docs/handoff.md). OpenCPN 5.14.2 runs in an Ubuntu 24.04 ARM64
+container with actual V3D 7.1.10.2 rendering, TigerVNC 1.16.2 and Mesa 25.2.8.
+The host remains Ubuntu 26.04.1. The owner confirms both Mac TigerVNC and Firefox
+are much better with V3D, with TigerVNC perhaps slightly faster. Preserve this
+working configuration; no replacement numeric comfort score was supplied.
+
+Parent `navigation.service` selects the GPU bench. The software baseline and
+empty proof are stopped and retained for rollback; never start them against
+the active access sockets. The runtime revision and image IDs are in the handoff
+and bench record; newer documentation commits do not imply a redeployment.
+Keep Xfce compositing off and OpenCPN `OpenGL=1`, `SmoothPanZoom=1`,
+`OpenGLExpert=1`, `UseAcceleratedPanning=0`. The cached-pan option caused persistent
+chart artifacts, and compositing caused intermittent graphics-probe failures.
+Only the inspected render node and numeric group are mapped; do not broaden access.
+
+Continue workbook Step 05 with the five-waypoint `BENCH-OPENCPN-01` route workflow
+and route persistence. Four NOAA Traverse City / Grand Traverse Bay ENC sets are
+installed. qtVlm is downloaded/static-inspected only, with packaging terms still
+unresolved. iPad, broader client gates, offline/recovery and soak remain open.
+All navigation feeds, replay and physical outputs remain disabled.
 
 - Deploy and integrate both OpenCPN and qtVlm; preserve the lowercase `l` in qtVlm.
-- The owner reports BOATPI5 is a Raspberry Pi 5 with 16 GB RAM running Ubuntu
-  Server 26.04, with Docker/Compose configured and workstation SSH public-key
-  access. Preserve those facts as owner-reported until directly verified;
-  record actual versions and inspection evidence during host work.
+- Direct inspection verifies BOATPI5 as a Pi 5 Model B Rev 1.1 with 16 GB RAM,
+  Ubuntu 26.04.1 ARM64, Docker 29.10.1, Compose 5.8.1, NVMe storage and working
+  workstation SSH keys. Full host/hardware commissioning remains open; record
+  fresh evidence when versions or state change.
 - This repository owns navigation packaging, configuration, display access,
   persistence, and application operations. The parent owns shared host/network
   infrastructure, NGINX/portal, contracts, and shared service coordination.
@@ -79,7 +98,16 @@ architecture decisions in `docs/decisions/`, and milestones in `docs/handoff.md`
 - The parent's ignored `GLOBAL.env` contains connection details and Gitea tooling
   credentials. Read only required keys as data; never print values, shell-source
   the file, or pass the complete file to a container/frontend. Prefer existing
-  SSH keys for BOATPI5. Keep host-key and TLS certificate verification enabled.
+  SSH keys for BOATPI5. The owner explicitly authorized `BOATPI5_PASSWORD` for
+  sudo only; retain key-based SSH and do not change Docker-group membership or
+  sudoers as a workaround. Keep host-key and TLS certificate verification enabled.
+- Existing Mac URLs/password are in ignored mode-0600
+  `local/navigation-test-access.env`; read it as data, never shell-source it.
+  `scripts/nav-tunnel.py` uses the existing SSH key. Both localhost endpoints
+  depend on that Mac tunnel and reach the same fixed 1600×900 session. Firefox
+  is the tested browser; Safari is not required. Closing a viewer is different
+  from logging out of the Pi desktop. Private access details, backup archives
+  and raw evidence are indexed by the handoff and must remain outside Git.
 - Store real settings, credentials, certificates, charts, manuals, captures, and
   runtime state in the documented ignored storage. Commit placeholders only in
   `*.env.example` or other explicitly safe templates. Parent ignores do not

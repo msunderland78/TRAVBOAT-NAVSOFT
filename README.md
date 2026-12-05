@@ -17,6 +17,22 @@ both clients are much better with V3D, with TigerVNC perhaps slightly faster
 than Firefox. Step 05 routes and the full client matrix remain open.
 qtVlm is prepared for review but not installed.
 
+## Resume next session
+
+At the 2026-12-04 closeout, work is saved and the owner has finished for the day.
+The OpenCPN GPU bench is left running with the tested settings. Start with the
+[handoff and next-session checklist](docs/handoff.md#next-session-checklist),
+then continue **Step 05: create, edit, save, export/import and reopen the five-waypoint
+`BENCH-OPENCPN-01` test route**. Do not rebuild or restart the working desktop
+just to resume testing. All navigation inputs remain disabled.
+
+The usual TigerVNC and Firefox URLs/password are saved in ignored mode-0600
+`local/navigation-test-access.env`. If the Mac SSH tunnel ended during sleep or
+shutdown, use `python3 scripts/nav-tunnel.py` as described in
+[Mac access](docs/mac-vnc.md). Both clients reach the same desktop. Close the
+viewer to disconnect; do not log out of Xfce. No overnight soak or unattended
+test campaign has been started.
+
 Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)
 to do the work in order and record results with its
 [test-record template](docs/testing/test-record-template.md). First prove both
@@ -64,7 +80,7 @@ BOATPI5. Navigation will use that routed access; no Pi VPN service is proposed.
 The plan covers persistent local charts/state, network and optional USB input,
 native qtVlm mobile use, and later host-managed SMB/NFS storage. The Gemini
 reference is research input, not the selected architecture. See the
-[proposed decision](docs/decisions/0001-navigation-desktop-containers.md).
+[bench decision](docs/decisions/0001-navigation-desktop-containers.md).
 
 ## Overall project references
 
@@ -80,7 +96,7 @@ clone, use the same paths in that Gitea repository.
 | [Registry](../../config/projects.json), [application scopes](../../docs/projects.md) | Exact six project paths, repositories, responsibilities, upstream sources |
 | [Architecture](../../docs/architecture.md), [integration](../../docs/integration.md), [contracts](../../contracts/README.md) | Shared infrastructure, ownership, data quality and interface conventions |
 | [Roadmap](../../docs/roadmap.md), [Pi commissioning](../../docs/operations/pi-commissioning.md) | Whole-system open work and host acceptance |
-| [ADR 0001](../../docs/decisions/0001-repository-boundaries.md), [ADR 0002](../../docs/decisions/0002-cerbo-node-red-runtime.md), [ADR 0003](../../docs/decisions/0003-shared-signal-k-integration.md) | Independent repositories, Cerbo Node-RED, shared Signal K |
+| [ADR 0001](../../docs/decisions/0001-repository-boundaries.md), [ADR 0002](../../docs/decisions/0002-cerbo-node-red-runtime.md), [ADR 0003](../../docs/decisions/0003-shared-signal-k-integration.md), [ADR 0004](../../docs/decisions/0004-navigation-bench-access.md) | Independent repositories, Cerbo Node-RED, shared Signal K, navigation access/GPU boundary |
 | [Git and secrets](../../docs/operations/git-and-secrets.md), [AI attribution](../../docs/operations/ai-attribution.md) | Credentials, workstation Git recovery, CODEX identity |
 
 ## Layout
@@ -103,7 +119,7 @@ docs/
   integration.md             Navigation inputs, outputs, and ownership
   roadmap.md                 Deployment phases and unresolved choices
   operations.md              BOATPI5, credentials, Git, and storage practices
-  decisions/                 Future accepted application architecture decisions
+  decisions/                 Bench decisions and remaining acceptance limits
 scripts/                     Local scaffold checks and Git helpers
 local/ secrets/ certs/        Ignored installation configuration and secrets
 data/ charts/ captures/       Ignored runtime state and licensed/private inputs
@@ -112,8 +128,10 @@ logs/ backups/ tmp/           Ignored operational files
 
 `deployment/desktop/` and `deployment/compose/desktop-probe.yaml` now contain
 the tested disposable proof. SSH forwards private Unix sockets; no Pi TCP ports
-or navigation devices are exposed. `deployment/compose/navigation.yaml` now
-runs OpenCPN with separate persistent HOME and read-only charts; the empty proof is stopped and retained for rollback.
+or navigation devices are exposed. `deployment/compose/navigation-v3d.yaml`
+selects OpenCPN with its own persistent HOME, read-only charts and one scoped
+GPU render node. The software `navigation.yaml` baseline and empty proof are
+stopped and retained for rollback.
 
 ## Working locally
 

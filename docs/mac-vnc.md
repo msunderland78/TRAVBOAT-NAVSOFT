@@ -6,6 +6,25 @@ remain in the private environment file described below.
 Use one controlling operator. The Pi desktop continues when the viewer closes.
 Do not log out of Xfce to disconnect; close the viewer window instead.
 
+## Returning tomorrow
+
+TigerVNC and Firefox are already installed/tested on this Mac; do not repeat the
+installation steps just to reconnect. The owner reports both clients are much
+better after the V3D change, with TigerVNC perhaps slightly faster.
+
+Open `local/navigation-test-access.env` as text for the saved URLs and password.
+The existing addresses are `127.0.0.1::15901` in TigerVNC and
+`https://localhost:16443/vnc.html` in Firefox. If the SSH tunnel closed during Mac
+sleep/shutdown, restart it from this repository with `python3 scripts/nav-tunnel.py`;
+if it is still running, use it rather than starting a duplicate. These localhost
+addresses reach BOATPI5 through SSH, not a Mac-hosted navigation application.
+
+The shared remote session stays fixed at 1600×900; viewer scaling is separate.
+The desktop terminal belongs to the isolated container. The earlier missing
+`ping` command and absent external default route were expected bench limitations,
+not evidence of failed SSH. No container network change is needed to resume.
+The [handoff](handoff.md#next-session-checklist) identifies tomorrow's route test.
+
 ## Install the viewer
 
 1. Open the [official TigerVNC release page](https://github.com/TigerVNC/tigervnc/releases/latest).
