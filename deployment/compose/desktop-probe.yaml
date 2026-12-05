@@ -31,9 +31,12 @@ services:
         target: /home/ubuntu
         bind:
           create_host_path: false
+      - type: bind
+        source: ${NAV_ACCESS_ROOT:?Set the verified socket directory}/vnc
+        target: /run/access
+        bind:
+          create_host_path: false
     secrets: [vnc-password]
-    ports:
-      - "127.0.0.1:${NAV_PROBE_VNC_PORT:?Set an unused VNC port}:5901"
     healthcheck:
       test: [CMD, /usr/local/bin/desktop-health.sh]
       interval: 15s
@@ -49,11 +52,15 @@ services:
     tmpfs:
       - /tmp:rw,nosuid,nodev,size=32m,mode=1777
     secrets: [web-cert, web-key]
+    volumes:
+      - type: bind
+        source: ${NAV_ACCESS_ROOT:?Set the verified socket directory}/web
+        target: /run/access
+        bind:
+          create_host_path: false
     depends_on:
       desktop-probe:
         condition: service_healthy
-    ports:
-      - "127.0.0.1:${NAV_PROBE_WEB_PORT:?Set an unused HTTPS port}:6080"
     healthcheck:
       test: [CMD, python3, /usr/local/bin/web-health.py]
       interval: 15s

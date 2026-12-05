@@ -12,7 +12,7 @@ Do not log out of Xfce to disconnect; close the viewer window instead.
 2. Open the disk image, copy **TigerVNC Viewer** into **Applications**, and eject
    the disk image. Launch the installed application.
 3. If macOS blocks opening, confirm it came from that official release before
-   using the per-app Open action or Privacy & Security's Open Anyway. Do not
+   using [Privacy & Security’s Open Anyway](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). Do not
    disable Gatekeeper globally. No VNC server or Mac Screen Sharing service is
    needed on the MacBook.
 
@@ -22,9 +22,9 @@ prompts and this client's usability are recorded during the operator test.
 
 ## Connect through the existing SSH key
 
-The installation record creates ignored `local/probe-access.json` with four
-integer fields: `local_vnc_port`, `remote_vnc_port`, `local_web_port`, and
-`remote_web_port`. The helper reads only the two BOATPI5 connection keys from the
+The installation record creates ignored `local/probe-access.json` with local
+integer ports `local_vnc_port` and `local_web_port`, plus absolute remote paths
+`remote_vnc_socket` and `remote_web_socket`. The helper reads only the two BOATPI5 connection keys from the
 parent's `GLOBAL.env`; it does not read the Pi password or change SSH trust.
 
 From Terminal in this repository:
@@ -41,7 +41,8 @@ Do not paste passwords into a command or a URL. Do not enable passwordless VNC.
 
 The tunnel encrypts the entire Mac-to-Pi path, including the LAN segment after
 an external VPN gateway. Plain VNC exists only on the isolated bench bridge and
-Pi loopback. This endpoint must not be changed to a LAN/all-interface bind.
+a mode-0600 Unix socket. SSH forwards that socket to Mac loopback; no Pi TCP
+port is published. Do not replace this with a LAN/all-interface bind.
 The legacy VNC password is an additional session credential, not the network
 security boundary. Its [first eight characters are significant](https://tigervnc.org/doc/vncpasswd.html).
 

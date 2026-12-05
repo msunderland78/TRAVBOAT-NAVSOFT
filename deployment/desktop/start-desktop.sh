@@ -5,6 +5,7 @@ test -s /run/secrets/vnc-password
 test -w "$HOME"
 mkdir -p "$XDG_RUNTIME_DIR" "$HOME/.config"
 chmod 700 "$XDG_RUNTIME_DIR"
+rm -f /run/access/vnc.sock
 touch "$XAUTHORITY"
 xauth -f "$XAUTHORITY" add "$DISPLAY" MIT-MAGIC-COOKIE-1 "$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
 
@@ -26,6 +27,7 @@ trap cleanup EXIT
 trap 'exit 0' TERM INT
 Xtigervnc "$DISPLAY" -geometry 1600x900 -depth 24 -nolisten tcp \
     -auth "$XAUTHORITY" -rfbport 5901 -localhost no \
+    -rfbunixpath /run/access/vnc.sock -rfbunixmode 0600 \
     -SecurityTypes VncAuth -PasswordFile /run/secrets/vnc-password \
     -AlwaysShared -AcceptSetDesktopSize=0 \
     -MaxDisconnectionTime=0 -MaxConnectionTime=0 -MaxIdleTime=0 -IdleTimeout=0 &

@@ -28,10 +28,12 @@ def main():
                "-o", "ServerAliveInterval=30", "-o", "ServerAliveCountMax=3"]
     for protocol in ("vnc", "web"):
         local = settings[f"local_{protocol}_port"]
-        remote = settings[f"remote_{protocol}_port"]
-        if any(type(port) is not int or not 1024 <= port <= 65535 for port in (local, remote)):
+        remote = settings[f"remote_{protocol}_socket"]
+        if type(local) is not int or not 1024 <= local <= 65535:
             raise ValueError("Invalid tunnel port")
-        command += ["-L", f"127.0.0.1:{local}:127.0.0.1:{remote}"]
+        if not isinstance(remote, str) or not re.fullmatch(r"/[A-Za-z0-9_./-]+", remote):
+            raise ValueError("Invalid remote socket path")
+        command += ["-L", f"127.0.0.1:{local}:{remote}"]
     command.append(target)
     print(f"TigerVNC server: 127.0.0.1::{settings['local_vnc_port']}", flush=True)
     print(f"Browser (requires certificate trust): https://localhost:{settings['local_web_port']}/vnc.html", flush=True)

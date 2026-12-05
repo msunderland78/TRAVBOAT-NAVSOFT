@@ -34,4 +34,4 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
 COPY web-health.py /usr/local/bin/web-health.py
 USER 1000:1000
 ENTRYPOINT ["/usr/bin/tini", "-g", "--", "/usr/bin/websockify"]
-CMD ["--ssl-only", "--cert=/run/secrets/web-cert", "--key=/run/secrets/web-key", "--web=/usr/share/novnc", "6080", "desktop-probe:5901"]
+CMD ["--ssl-only", "--cert=/run/secrets/web-cert", "--key=/run/secrets/web-key", "--web=/usr/share/novnc", "--unix-listen=/run/access/web.sock", "--unix-listen-mode=0600", "desktop-probe:5901"]
