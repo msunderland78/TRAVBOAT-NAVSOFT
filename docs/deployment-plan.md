@@ -2,11 +2,18 @@
 
 Prepared: 2026-12-04. Status: **proposed design; implementation has not begun**.
 
-This is the future implementation guide for OpenCPN and qtVlm. It incorporates
+This is the high-level design and requirements guide for OpenCPN and qtVlm. It incorporates
 the owner's requirements and reviews the Gemini-generated
 `Deploy OpenCPN on Ubuntu Webtop.txt`. That original file is unchanged. No SSH
 inspection, image build, container start, package installation, network change,
 or hardware test was performed while preparing this plan.
+
+The separate [implementation, test, and validation workbook](implementation-workbook.md)
+now supplies the detailed execution procedure. Per the owner's subsequent
+direction, validate software usability, persistence, offline operation and recovery
+on the bench first, with navigation inputs disabled. Isolated synthetic/replay
+testing follows that acceptance gate; **actual navigation data and boat integration
+are last**. The phase order below has been aligned with that requirement.
 
 ## 1. Recommended design
 
@@ -269,6 +276,10 @@ Avoid public forwarding, cloud login dependencies, or a new VPN deployment.
 
 ## 7. Boat-data integration
 
+This section defines the eventual integration design. Implement it only after
+the workbook's software acceptance gate, beginning with isolated fixtures and
+leaving actual navigation feeds for the final stage.
+
 ### Preferred network path
 
 The shared acquisition service remains independent of desktop availability.
@@ -470,18 +481,21 @@ against the same writable profile. Practice restore before accepting production 
 These phases describe future authorized work. Do not execute them merely because
 this plan exists. Each phase records actual results and stops promotion when its
 exit criteria fail; it does not silently relax the design to make a test pass.
+Use the [workbook](implementation-workbook.md) for numbered actions, command
+examples, evidence records, diagnostic branches and the exact milestone gates.
 
-| Phase | Work | Deliverable and exit gate |
+| Phase / workbook steps | Work | Deliverable and exit gate |
 | --- | --- | --- |
-| 0 — design | Review this recommendation and proposed ADR. | Agreed first proof, with open decisions recorded. No deployment in this phase. |
-| 1 — inventory | Read-only SSH inspection: OS/kernel/ARM64, Docker/Compose, existing services/ports, storage/filesystems, numeric IDs, devices/DRM, load, DNS, routes and firewall backend. Verify VPN reachability with the owner/network context. | Sanitized host inventory; actual private bind address, storage root, free ports and reserved capacity; existing workloads preserved. |
-| 2 — desktop proof | Build one minimal ARM64 desktop, persistent home, VNC and noVNC; arrange authenticated HTTPS with the parent. Test the Mac and iPad before adding navigation. Evaluate the fixed-target xrdp gateway. | Same-session switching, offline browser assets, authenticated access, no logout on disconnect. Select supported native client(s). |
-| 3 — OpenCPN | Freeze package/base candidates, install at build time, add a small permitted chart set and replay input; inventory state and plugins. | Correct chart display, persistence/recreation and basic input acceptance. |
-| 4 — qtVlm | Resolve artifact/license questions; validate ARM64 dependencies and launcher working directory; add separate persistent state, offline assets, permitted charts, GRIB/polar samples. | Application starts without downloads, renders correctly, and survives recreation with settings and licenses intact. |
-| 5 — shared data and optional USB | Coordinate Signal K and NMEA conversion; replay known fixtures to both apps; validate source priorities and failures; add one identified USB mapping only if requested for the deployment. | Matched readings, correct AIS identities, no loops or unauthorized outputs; proven USB recovery if included. |
-| 6 — clients and VPN | Run the client matrix locally and through each available VPN path. Test native qtVlm mobile and explicit transfers separately. | Native and browser paths usable; same-session continuity; actual routed access and denied-source checks recorded. |
-| 7 — operations acceptance | Offline boot, restart, clean stop, backup/restore, rollback, resource measurements and 24-hour combined soak; coordinate any reboot/outage exercise. | Completed acceptance matrix and recovery runbook; no unresolved release-blocking failure. |
-| 8 — later network storage | Add parent-managed SMB/NFS mount/export and staged library updates. | Share failure/recovery and offline-local-chart tests pass before adopting it as a dependency. |
+| 0 — scope / 00 | Prepare test records, actual clients and static fixtures; keep all navigation inputs off. | Required workflows, targets and optional scope recorded. |
+| 1 — inventory and preparation / 01–02 | Read-only host inspection, then select real storage/ports/permissions and prepare the isolated bench. | G0: verified platform/capacity, recovery access and installation parameters. |
+| 2 — desktop proof / 03–04 | Prove persistent VNC/noVNC access on Mac/iPad and evaluate same-display RDP; compare alternatives if needed. | G1: usable native/browser paths with authenticated access and retained sessions. |
+| 3 — OpenCPN / 05 | Verify packages, install at build time and exercise static charts, route editing/export and saved state. No input feed. | Correct chart display and practical software workflows. |
+| 4 — qtVlm / 06 | Resolve artifact/license/dependency questions; exercise charts, static GRIB/polars, routes and persistence. No input feed. | G2: both applications independently usable. |
+| 5 — combined usability and clients / 07–08 | Measure both apps together; test native/browser clients, each VPN and access restrictions. | Measured interaction quality/headroom and completed client matrix. |
+| 6 — operations and selected extensions / 09–11 | Offline/reboot/recreate, failure recovery, restore/rollback, static mobile/file exchange and optional SMB/NFS. Defer extensions explicitly if not selected. | Demonstrated recovery and offline operation; selected extensions pass. |
+| 7 — software acceptance / 12 | Run a 24-hour software soak with static fixtures and all navigation inputs disabled. | G3: software validated on the bench; data and boat integration still untested. |
+| 8 — isolated inputs / 13 | After G3, coordinate contracts and test synthetic/replay feeds, conversion, stale/invalid data, reconnect, alarms and outputs. | G4: input behavior proven in isolation before actual sources. |
+| 9 — actual navigation data, last / 14 | Add actual feeds one at a time, optional identified USB/native-mobile inputs and actual boat-environment validation. Repeat relevant load/recovery tests. | G5: evidenced integration results and documented limitations; no physical command authorization implied. |
 
 Future tracked artifacts should include `deployment/desktop/` build/supervision
 assets, per-app Dockerfiles or permitted launchers, a Compose base plus optional
@@ -525,16 +539,24 @@ items remain explicitly pending. Suggested timings below are provisional targets
 | A19 | Native qtVlm mobile | iPhone/iPad consume the chosen boat feed with correct GPS source, licensed offline charts and full-feature requirements understood; this is recorded separately from screen sharing. |
 | A20 | File/data exchange | Explicit route/POI/GRIB transfer preserves agreed data and handles conflicts; export/import fallback works when network discovery does not. |
 | A21 | Backup restore/rollback | Restore into a separate profile/container; recover routes/settings/eligible licensed assets and reach offline readiness. Roll back a test upgrade using its compatible state snapshot. |
-| A22 | Combined resource/soak | Run both apps for 24 hours with planned charts, replay, routing bursts and viewers; no crash/OOM, unbounded growth, unacceptable input lag or sustained throttling. Record headroom for other projects. |
+| A22 | Combined resource/soak | First run both apps for 24 hours with static charts/GRIBs, routing bursts and viewers, without feeds. Repeat relevant tests with fixture/live input in the later integration stages. No crash/OOM, unbounded growth, unacceptable lag or sustained throttling; record headroom for other projects. |
 | A23 | Alarm presentation | Exercise visual/audio indications, disconnect, device sleep and backgrounding; document what reaches each client. Do not equate a running remote desktop with reliable unattended alarm delivery. |
 | A24 | Storage pressure/failure | Simulate limits using disposable test storage; clear errors, bounded logs and no silent loss of production routes. Never fill the live host disk to run this test. |
 | A25 | Later SMB/NFS | Missing share at startup and loss during access are detected; essential local charts remain usable; no writes land in an unintended empty mount directory. |
 
-A release requires A01–A16, A18, A21–A24 for the selected client/feature scope.
-A17, A19–A20, and A25 become required when their optional capability is included.
-Browser and at least one native protocol must pass on both Mac and iPad. Record
-scope reductions explicitly; do not mark the whole matrix passed when a desired
-VPN/client path or optional hardware was unavailable for testing.
+Acceptance now has separate milestones. **Software acceptance (G3)** covers
+A01–A12 for the selected scope, the viewer part of A15, app/access isolation in
+A18, A21–A22, local indication/transport tests from A23, and A24. A07 remains
+optional unless RDP is selected as required. The disabled-input/output baseline
+is checked early, but the full A16 traffic/loop proof belongs to integration.
+Static portions of A19–A20 and A25 apply when those optional features are included.
+
+**Integration acceptance (G4/G5)** adds A13–A14, the data portion of A15, full A16,
+acquisition isolation in A18, navigation-triggered A23, and repeated A22 with input
+load; A17 and mobile live-feed A19 apply if selected. See the workbook's ID mapping
+for details. Software acceptance is not boat/data acceptance. Browser and at least
+one native protocol must pass on Mac and iPad. Record scope reductions explicitly;
+unavailable VPN/client/hardware tests remain untested, never automatically passed.
 
 ## 13. Corrections to the Gemini starting point
 
@@ -571,7 +593,7 @@ relevant phase rather than inventing values:
 - Which network-share scenario is wanted later, backup destination, retention,
   acceptable data-loss interval, and final recovery/performance targets.
 
-The next implementation unit should be **read-only inventory followed by the
-single-desktop access proof**, once the owner requests implementation. The
+The next implementation unit should be **workbook Steps 00–01: test records and
+read-only inventory**, once the owner requests implementation. The
 [proposed ADR](decisions/0001-navigation-desktop-containers.md) records the
 recommendation without representing it as an accepted or deployed architecture.

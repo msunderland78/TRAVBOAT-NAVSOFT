@@ -10,6 +10,9 @@ BOATPI5, with native remote desktop access and browser fallback, persistent
 charts/state, network or optional USB inputs, and future SMB/NFS integration.
 Existing Tailscale and Cisco DMVPN hardware outside BOATPI5 supplies VPN access.
 The owner explicitly requested no implementation in this phase.
+The owner subsequently endorsed the high-level goals and requested the
+[implementation workbook](../implementation-workbook.md): prove software usability
+on the bench first, then isolated inputs, with actual navigation data last.
 
 ## Options and evidence
 
@@ -40,6 +43,9 @@ We own the desktop-image maintenance and must prove session continuity,
 authentication, ARM64 compatibility, graphics performance, offline startup,
 persistence, feed correctness/staleness, restore and rollback. A browser is an
 alternative access path, not a redundant navigation computer.
+
+Use the workbook's separate software and integration gates. A passed desktop/
+chart/offline test is not evidence of actual feed handling or boat readiness.
 
 Adopt a different transport/base only with recorded evidence from the plan's
 acceptance gates. Keep this ADR proposed until implementation direction is

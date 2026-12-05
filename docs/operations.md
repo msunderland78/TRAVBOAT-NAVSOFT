@@ -1,5 +1,14 @@
 # Navigation operations
 
+## Implementation workflow
+
+Use the [implementation workbook](implementation-workbook.md) for ordered bench
+setup, application/client tests, failure diagnosis, recovery and acceptance. Copy
+its [test record](testing/test-record-template.md) for each run. The
+[design plan](deployment-plan.md) supplies architecture rationale and sources.
+No deployment has occurred. Keep navigation inputs disabled until software
+acceptance; actual feeds and USB/boat integration are the last stage.
+
 ## BOATPI5 and shared configuration
 
 The owner reports BOATPI5 is a Raspberry Pi 5 with 16 GB RAM running Ubuntu

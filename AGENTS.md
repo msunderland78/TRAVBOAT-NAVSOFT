@@ -11,8 +11,9 @@ In the standard workspace, the parent is `../..`. Read its `AGENTS.md`,
 `docs/projects.md`. Before architectural changes, read its `docs/architecture.md`,
 `docs/integration.md`, accepted ADRs, and this project's `docs/integration.md`.
 The README links all parent references and the Gitea location for standalone use.
-Read `docs/deployment-plan.md` before navigation implementation. Its desktop
-recommendation and ADR 0001 are proposed, not deployed or accepted hardware evidence.
+Read `docs/deployment-plan.md` for design context and
+`docs/implementation-workbook.md` for the step-by-step execution/testing sequence.
+Its desktop recommendation and ADR 0001 are proposed, not deployed hardware evidence.
 
 ## Scope and established context
 
@@ -47,8 +48,12 @@ primary sources, version pins, permissions, ports, and storage ownership when
 making a selection. Confirm qtVlm distribution terms before packaging binaries.
 Do not invent host paths, VLANs, addresses, charts, serial devices, or data feeds.
 
-Keep acquisition independent of rendering. Start with observation/replay, preserve
-source timestamps and stale/invalid states, and avoid AIS duplicates/data loops.
+Validate software usability on the bench first: charts/route work, remote clients,
+performance, persistence, offline startup, recovery and soak, with all navigation
+inputs disabled. Only after the workbook's software gate, test isolated synthetic/
+replayed inputs; actual navigation feeds and USB/boat integration come last.
+Keep acquisition independent of rendering. During that final integration work,
+preserve source timestamps and stale/invalid states, and avoid AIS duplicates/data loops.
 Autopilot output and other physical commands require an explicitly requested
 hardware task with authorization, freshness checks, interlocks, and audit outcomes.
 

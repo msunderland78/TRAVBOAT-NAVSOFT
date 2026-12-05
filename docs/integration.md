@@ -14,6 +14,11 @@ The [overall architecture](../../../docs/architecture.md),
 shared system. The [README reference map](../README.md#overall-project-references)
 links the other parent decisions and sources.
 
+The [implementation workbook](implementation-workbook.md) governs execution order:
+software usability, clients, offline operation and recovery are validated on the
+bench with navigation inputs disabled. Isolated replay follows software acceptance;
+actual boat feeds and optional USB integration are last.
+
 | Owner | Navigation relationship |
 | --- | --- |
 | TRAVBOAT-OVERALL | Shared BOATPI5 infrastructure/network, portal/NGINX, Signal K service coordination, contracts, system health and release coordination |
@@ -34,13 +39,16 @@ inside this project without coordinated design work.
 
 Preserve source identity, observation time, units, true/magnetic references, and
 stale/missing states. Agree on AIS source priority and avoid loops or duplicated
-targets. The first acceptance exercise should replay the same position/AIS data
-to both applications, then exercise data loss and reconnection.
+targets. After the software acceptance gate, the first data-integration exercise
+replays the same known position/AIS fixture to both applications, then exercises
+data loss and reconnection. Connect actual navigation sources only after that
+isolated exercise passes, in the workbook's final stage.
 
 Routes, tracks, and waypoint exchange need documented formats, file ownership,
 and conflict handling. Exporting a route is separate from transmitting an
-autopilot command. Initial navigation work is observation/simulation; physical
-output is outside this scaffold.
+autopilot command. Initial work uses static charts and invented routes without
+position input; later data integration is observation/simulation. Physical output
+is outside this scaffold.
 
 ## Display and portal
 

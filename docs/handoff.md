@@ -2,6 +2,29 @@
 
 Updated: 2026-12-04.
 
+## Implementation workbook checkpoint
+
+The owner endorsed the high-level goals and requested a separate step-by-step
+implementation, test and validation plan. The new
+[workbook](implementation-workbook.md) provides Steps 00–14, future commands with
+execution locations, expected results, troubleshooting, usability/performance
+targets, recovery/rollback, a 24-hour soak and explicit milestone gates. Its
+[test-record template](testing/test-record-template.md) captures failed/degraded
+experiments as well as passes. All execution steps remain NOT RUN.
+
+The updated owner priority is software usability first, with actual navigation
+data last. Steps 00–12 keep all navigation inputs disabled; Step 13 adds isolated
+synthetic/replay only after software acceptance; Step 14 is actual feed/USB/boat
+integration. The design's phase order and acceptance interpretation, roadmap and
+parent context now follow that sequence. Desktop architecture remains proposed;
+no BOATPI5 connection, implementation assets or runtime tests were performed.
+
+Documentation validation passed in both repositories. The child check covered
+63 local documentation links and shell helpers; all seven future shell examples
+in the workbook also passed `bash -n` without execution. The supplied Gemini
+file's SHA-256 still matches the original. These are documentation checks, not
+host/application/client acceptance results.
+
 ## Design planning checkpoint
 
 The owner clarified that the Webtop reference is a Google Gemini response and
@@ -92,9 +115,11 @@ the parent's shared Git guidance. No BOATPI5 access or changes were part of this
 
 ## Next useful work
 
-When the owner requests implementation, follow the [plan](deployment-plan.md):
-begin with read-only BOATPI5 inventory and a single-desktop access proof, then
-validate each application's packages and persistent data. Retain both OpenCPN
-and qtVlm, and use the acceptance matrix before declaring a deployment ready.
+When the owner requests implementation, begin with [workbook](implementation-workbook.md)
+Steps 00–01: prepare a run record and inspect BOATPI5 read-only. Use those results
+to select concrete paths/ports/versions before creating deployment assets. Then
+prove desktop access, both apps and software usability/recovery with no feeds.
+Retain both OpenCPN and qtVlm. Actual navigation data is the final campaign,
+not a prerequisite for the first software acceptance milestone.
 Open decisions remain in the [roadmap](roadmap.md). Shared Signal K, VPN routing,
 host mounts, and portal integration stay coordinated by the parent.

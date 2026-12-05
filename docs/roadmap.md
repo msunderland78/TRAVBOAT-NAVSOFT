@@ -14,9 +14,13 @@
   two-container recommendation, shared sessions, existing external VPNs, network
   and USB inputs, local persistence, qtVlm mobile, and later SMB/NFS.
 - [x] Record the recommendation in a [proposed ADR](decisions/0001-navigation-desktop-containers.md).
+- [x] Create the [implementation workbook](implementation-workbook.md) and
+  [test-record template](testing/test-record-template.md), with separate software,
+  isolated-input and actual-data acceptance gates.
 
-1. Review the proposed direction, then use the plan's phased gates when the
-   owner requests implementation. No deployment was authorized in the research phase.
+1. The owner endorsed the high-level goals and requested an execution/testing
+   plan, not deployment. Use workbook Steps 00–01 when implementation is requested:
+   prepare the test record and read-only inventory. All execution remains NOT RUN.
 2. Inspect BOATPI5 over the existing SSH key connection. Record OS/kernel/ARM64,
    Docker/Compose versions, existing services, storage, graphics/serial devices,
    resource headroom, and management access without changing the host baseline.
@@ -27,18 +31,31 @@
    Coordinate shared host/network work with the parent and update the ADR status
    when a choice is accepted.
 
-## Application proofs and integration
+## First campaign: software usability without navigation inputs
 
 - Build reproducible, versioned installation assets with persistent application
   settings, licensed chart storage, and offline startup.
-- Demonstrate both applications with an agreed replayed position/AIS feed;
-  record display behavior, input support, and CPU/RAM/graphics use on BOATPI5.
+- Demonstrate both applications using static charts, saved GRIB/polar samples and
+  invented routes. Record graphics, interaction quality, task timings, operator
+  ratings and CPU/RAM use separately and together. No navigation inputs yet.
 - Validate selected browser and remote desktop clients, authentication, session
-  isolation/profile locking, and disconnect/reconnect behavior.
-- Coordinate shared Signal K/AIS inputs and the proposed portal route; document
-  data freshness and source priority.
-- Exercise restart, lost feeds/WAN, bounded logs/storage, backup restore, and
-  upgrade/rollback before declaring a deployment ready.
+  isolation/profile locking, disconnect/reconnect and both existing VPN paths.
+- Exercise recreation, coordinated reboot, lost WAN, bounded logs/storage,
+  backup restore, upgrade/rollback and a 24-hour combined software soak.
+- Evaluate optional native-mobile static workflows, explicit file exchange and
+  SMB/NFS only if selected; document deferred features without counting them passed.
+- Complete workbook G3: software accepted on the bench, actual navigation and
+  boat integration still untested. Record failures/degraded behavior and retests.
+
+## Final campaign: inputs and actual boat integration
+
+- After G3, coordinate shared Signal K/NMEA contracts and run isolated synthetic/
+  replay fixtures against both apps (G4). Test invalid/stale values, priorities,
+  duplicates, reconnect, alarm behavior and absence of unintended outputs.
+- Connect actual navigation feeds only in the final workbook stage (G5), after
+  isolated validation. Add optional identified USB/mobile feeds one at a time.
+- Revalidate relevant performance, offline operation and recovery with real load
+  and the actual boat installation before making integration-readiness claims.
 
 ## Open decisions
 

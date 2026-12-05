@@ -4,11 +4,18 @@ Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, as the
 navigation application within the larger **TRAVBOAT-OVERALL** boat system.
 Both applications remain in scope.
 
-**Status: design plan ready; deployment not started.** The
+**Status: design and implementation workbook ready; deployment not started.** The
 [deployment and acceptance plan](docs/deployment-plan.md) recommends separate
 persistent desktops for OpenCPN and qtVlm, native VNC with browser fallback, and
 an optional RDP gateway to validate against the same session. These are proposed choices;
 packages, graphics, clients, and hardware have not been tested on BOATPI5.
+
+Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)
+to do the work in order and record results with its
+[test-record template](docs/testing/test-record-template.md). First prove both
+applications are usable, stable, recoverable and available offline on the bench.
+Synthetic/replay input testing follows software acceptance; **actual navigation
+data and boat integration are the final stage**.
 
 | Item | Established context |
 | --- | --- |
@@ -83,6 +90,8 @@ deployment/
   qtVlm/                     Future qtVlm packaging/install assets
 docs/
   deployment-plan.md         Researched design, phases, and acceptance matrix
+  implementation-workbook.md Ordered actions, commands, tests, gates and diagnosis
+  testing/                   Test-record template and future sanitized results
   handoff.md                 Current state and next work
   integration.md             Navigation inputs, outputs, and ownership
   roadmap.md                 Deployment phases and unresolved choices
@@ -94,8 +103,9 @@ data/ charts/ captures/       Ignored runtime state and licensed/private inputs
 logs/ backups/ tmp/           Ignored operational files
 ```
 
-The tracked directories contain purpose notes. No Compose service, container
-build, device mapping, or host installation command is supplied yet.
+Deployment directories still contain purpose notes, with no runnable Compose
+services, container builds or device mappings. The workbook includes future command
+examples that depend on inventory and implementation assets not yet created.
 
 ## Working locally
 
@@ -106,7 +116,9 @@ make bootstrap    # Create missing ignored local directories only
 make check        # Check repository boundary, documentation links, and exclusions
 ```
 
-Start deployment work from the [reviewed plan](docs/deployment-plan.md).
+Start implementation with Steps 00–01 of the
+[workbook](docs/implementation-workbook.md): test records and read-only inventory.
+Keep the [high-level plan](docs/deployment-plan.md) as design context.
 [The supplied guide](<Deploy OpenCPN on Ubuntu Webtop.txt>) remains a Gemini
 reference. Its Webtop/RDP/VNC examples are research inputs, not approved
 configuration. Verify current Ubuntu/ARM64 support, licensing, persistence,
