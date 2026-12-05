@@ -2,7 +2,7 @@
 services:
   opencpn-desktop:
     extends:
-      file: navigation.yaml
+      file: deployment/compose/navigation.yaml
       service: opencpn-desktop
     build:
       dockerfile: deployment/opencpn/Dockerfile.v3d
@@ -16,7 +16,7 @@ services:
       NAV_OPENCPN_OPENGL: "1"
   opencpn-web:
     extends:
-      file: navigation.yaml
+      file: deployment/compose/navigation.yaml
       service: opencpn-web
 
 networks:
