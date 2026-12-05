@@ -256,3 +256,25 @@ current chart/preferences persistence result does not accept route workflows
 or practical navigation operation. Full offline/WAN-loss startup, host reboot,
 restore, rollback and soak are later steps. qtVlm remains separate and
 uninstalled pending its packaging terms and Step 05 progress. G2/G3 remain open.
+
+### V3D comparison assets — implementation in progress
+
+The owner explicitly requested V3D GPU rendering after the degraded operator
+result. [navigation-v3d.yaml](../compose/navigation-v3d.yaml) extends the existing
+isolated app services with only an inspected render node and its numeric group.
+Its startup verifies V3D through GLX before starting the desktop; actual OpenCPN
+renderer, chart correctness, access and persistence must still be tested.
+Use separate HOME/access paths for the comparison and retain the software stack.
+
+[Dockerfile.v3d](Dockerfile.v3d) extends the retained local OpenCPN image; require
+its ID to match `sha256:a7ec49622ddb201560125e380287ef1a2419c840f530357817007008ede79646`
+before building. It replaces the Ubuntu 1.13.1 TigerVNC packages with the
+[upstream ARM64 Ubuntu 24.04 package](https://sourceforge.net/projects/tigervnc/files/stable/1.16.2/ubuntu-24.04LTS/arm64/),
+version 1.16.2-1ubuntu1. [The selection](tigervnc-selection.json) pins its length
+and SHA-256. This is an official HTTPS download with a locally recorded digest,
+not a publisher signature. Ubuntu dependency installation retains signed APT
+metadata validation; resolved dependencies are recorded in the image manifest.
+Package metadata and maintainer scripts were inspected before installation;
+ARM64 ELF and GPL/component notices are verified and preserved. No host package
+installation or image redistribution is involved. Build/runtime validation is
+pending; the current running stack remains the software baseline.

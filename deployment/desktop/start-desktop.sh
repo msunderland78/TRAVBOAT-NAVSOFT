@@ -28,7 +28,14 @@ cleanup() {
 }
 trap cleanup EXIT
 trap 'exit 0' TERM INT
+vnc_graphics=()
+if [[ -n "${NAV_RENDER_NODE:-}" ]]; then
+    test -c "$NAV_RENDER_NODE"
+    test -r "$NAV_RENDER_NODE" && test -w "$NAV_RENDER_NODE"
+    vnc_graphics=(-rendernode "$NAV_RENDER_NODE")
+fi
 Xtigervnc "$DISPLAY" -geometry 1600x900 -depth 24 -nolisten tcp \
+    "${vnc_graphics[@]}" \
     -auth "$XAUTHORITY" -rfbport 5901 -localhost no \
     -rfbunixpath /run/access/vnc.sock -rfbunixmode 0600 \
     -SecurityTypes VncAuth -PasswordFile /run/secrets/vnc-password \
@@ -41,6 +48,11 @@ for _ in {1..30}; do
     sleep 1
 done
 xdpyinfo >/dev/null
+if [[ "${NAV_REQUIRE_V3D:-0}" == 1 ]]; then
+    glxinfo -B > /tmp/navigation-renderer.txt
+    cat /tmp/navigation-renderer.txt
+    grep -Eq '^OpenGL renderer string: V3D([[:space:]]|$)' /tmp/navigation-renderer.txt
+fi
 dbus-run-session -- xfce4-session &
 session_pid=$!
 printf '%s\n' "$x_pid" "$session_pid" > "$XDG_RUNTIME_DIR/pids"

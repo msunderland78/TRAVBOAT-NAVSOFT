@@ -7,6 +7,9 @@
 !deployment/opencpn/
 !deployment/opencpn/Dockerfile
 !deployment/opencpn/Dockerfile.noble
+!deployment/opencpn/Dockerfile.v3d
+!deployment/opencpn/tigervnc-selection.json
+!deployment/opencpn/fetch-tigervnc.py
 !deployment/opencpn/opencpn-archive.asc
 !deployment/opencpn/opencpn.sources
 !deployment/opencpn/opencpn-noble.sources

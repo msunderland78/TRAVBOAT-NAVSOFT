@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-12-05",
+  "package": "tigervncserver",
+  "version": "1.16.2-1ubuntu1",
+  "architecture": "arm64",
+  "userspace": "Ubuntu 24.04 noble",
+  "release": "https://github.com/TigerVNC/tigervnc/releases/tag/v1.16.2",
+  "listing": "https://sourceforge.net/projects/tigervnc/files/stable/1.16.2/ubuntu-24.04LTS/arm64/",
+  "url": "https://downloads.sourceforge.net/project/tigervnc/stable/1.16.2/ubuntu-24.04LTS/arm64/tigervncserver_1.16.2-1ubuntu1_arm64.deb",
+  "size": 1805576,
+  "sha256": "d20c746bb7e0b2cca7c24229e9a6de2050674a550ea767ee6669f75f47e0a068",
+  "verification": "Official upstream HTTPS download; locally recorded SHA-256 pin, not an independently verified publisher signature",
+  "license": "GPL-2.0 plus bundled component notices; retain package copyright and upstream licence",
+  "license_source": "https://github.com/TigerVNC/tigervnc/blob/v1.16.2/LICENCE.TXT",
+  "required_local_base_image_id": "sha256:a7ec49622ddb201560125e380287ef1a2419c840f530357817007008ede79646"
+}

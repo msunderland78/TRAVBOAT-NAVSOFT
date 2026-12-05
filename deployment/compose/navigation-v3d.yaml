@@ -1,0 +1,32 @@
+# GPU comparison: use a distinct HOME/socket directory until selected for service.
+services:
+  opencpn-desktop:
+    extends:
+      file: navigation.yaml
+      service: opencpn-desktop
+    build:
+      dockerfile: deployment/opencpn/Dockerfile.v3d
+    devices:
+      - "${NAV_RENDER_NODE:?Set the inspected V3D render node}:${NAV_RENDER_NODE:?Set the inspected V3D render node}:rw"
+    group_add:
+      - "${NAV_RENDER_GID:?Set the inspected numeric render group}"
+    environment:
+      NAV_RENDER_NODE: ${NAV_RENDER_NODE:?Set the inspected V3D render node}
+      NAV_REQUIRE_V3D: "1"
+      NAV_OPENCPN_OPENGL: "1"
+  opencpn-web:
+    extends:
+      file: navigation.yaml
+      service: opencpn-web
+
+networks:
+  bench:
+    internal: true
+
+secrets:
+  vnc-password:
+    file: ${NAV_VNC_PASSWORD_FILE:?Set a mode-0600 TigerVNC password file}
+  web-cert:
+    file: ${NAV_WEB_CERT_FILE:?Set the localhost TLS certificate file}
+  web-key:
+    file: ${NAV_WEB_KEY_FILE:?Set the mode-0600 TLS key file}

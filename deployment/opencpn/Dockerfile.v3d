@@ -1,0 +1,18 @@
+# Require the recorded local base image ID before building (see README).
+FROM travboat/opencpn-desktop:noble-3d954bd41bf695784d5166f9433c6bdc5109673d
+USER root
+COPY deployment/opencpn/tigervnc-selection.json deployment/opencpn/fetch-tigervnc.py /tmp/tigervnc-selection/
+RUN python3 /tmp/tigervnc-selection/fetch-tigervnc.py \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get remove -y tigervnc-standalone-server tigervnc-common tigervnc-tools \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /tmp/tigervncserver.deb \
+    && test "$(dpkg-query -W -f='${Version}' tigervncserver)" = 1.16.2-1ubuntu1 \
+    && test "$(dpkg-query -W -f='${Architecture}' tigervncserver)" = arm64 \
+    && dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > /usr/local/share/navigation/packages.tsv \
+    && cp /tmp/tigervnc-selection/tigervnc-selection.json /usr/local/share/navigation/ \
+    && cp /usr/share/common-licenses/GPL-2 /usr/share/doc/tigervncserver/LICENCE.TXT \
+    && rm -rf /var/lib/apt/lists/* /tmp/tigervncserver.deb /tmp/tigervnc-selection
+COPY deployment/desktop/start-desktop.sh /usr/local/bin/
+COPY deployment/opencpn/start-opencpn.sh deployment/opencpn/opencpn-health.sh /usr/local/bin/
+RUN chmod 755 /usr/local/bin/start-desktop.sh /usr/local/bin/start-opencpn.sh /usr/local/bin/opencpn-health.sh
+USER 1000:1000
