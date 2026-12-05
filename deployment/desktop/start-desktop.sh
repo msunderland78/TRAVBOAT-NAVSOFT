@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+test -s /run/secrets/vnc-password
+test -w "$HOME"
+mkdir -p "$XDG_RUNTIME_DIR" "$HOME/.config"
+chmod 700 "$XDG_RUNTIME_DIR"
+touch "$XAUTHORITY"
+xauth -f "$XAUTHORITY" add "$DISPLAY" MIT-MAGIC-COOKIE-1 "$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
+
+x_pid= session_pid=
+cleanup() {
+    trap - TERM INT EXIT
+    # Give the session a chance to save before its X server disappears.
+    if [[ -n "$session_pid" ]]; then
+        kill -TERM "$session_pid" 2>/dev/null || true
+        for _ in {1..10}; do
+            kill -0 "$session_pid" 2>/dev/null || break
+            sleep 1
+        done
+    fi
+    [[ -z "$x_pid" ]] || kill -TERM "$x_pid" 2>/dev/null || true
+    wait 2>/dev/null || true
+}
+trap cleanup EXIT
+trap 'exit 0' TERM INT
+Xtigervnc "$DISPLAY" -geometry 1600x900 -depth 24 -nolisten tcp \
+    -auth "$XAUTHORITY" -rfbport 5901 -localhost no \
+    -SecurityTypes VncAuth -PasswordFile /run/secrets/vnc-password \
+    -AlwaysShared -Disconnect=0 -AcceptSetDesktopSize=0 \
+    -MaxDisconnectionTime=0 -MaxConnectionTime=0 -MaxIdleTime=0 -IdleTimeout=0 &
+x_pid=$!
+for _ in {1..30}; do
+    xdpyinfo >/dev/null 2>&1 && break
+    kill -0 "$x_pid"
+    sleep 1
+done
+xdpyinfo >/dev/null
+dbus-run-session -- xfce4-session &
+session_pid=$!
+printf '%s\n' "$x_pid" "$session_pid" > "$XDG_RUNTIME_DIR/pids"
+# Any unexpected exit fails the container; Compose permits only three retries.
+wait -n "$x_pid" "$session_pid" || true
+exit 1

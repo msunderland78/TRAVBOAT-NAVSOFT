@@ -1,0 +1,68 @@
+# MacBook VNC setup for the desktop proof
+
+This is workbook Step 03/04, initially an Xfce desktop without navigation apps.
+Use one controlling operator. The Pi desktop continues when the viewer closes.
+Do not log out of Xfce to disconnect; close the viewer window instead.
+
+## Install the viewer
+
+1. Open the [official TigerVNC release page](https://github.com/TigerVNC/tigervnc/releases/latest).
+   The release checked for this run is **1.16.2**. Follow its SourceForge download
+   link and select `TigerVNC-1.16.2.dmg`, the universal macOS viewer.
+2. Open the disk image, copy **TigerVNC Viewer** into **Applications**, and eject
+   the disk image. Launch the installed application.
+3. If macOS blocks opening, confirm it came from that official release before
+   using the per-app Open action or Privacy & Security's Open Anyway. Do not
+   disable Gatekeeper globally. No VNC server or Mac Screen Sharing service is
+   needed on the MacBook.
+
+Upstream documents the [Mac universal download](https://tigervnc.org/) and
+[server address syntax](https://tigervnc.org/doc/vncviewer.html). Exact macOS
+prompts and this client's usability are recorded during the operator test.
+
+## Connect through the existing SSH key
+
+The installation record creates ignored `local/probe-access.json` with four
+integer fields: `local_vnc_port`, `remote_vnc_port`, `local_web_port`, and
+`remote_web_port`. The helper reads only the two BOATPI5 connection keys from the
+parent's `GLOBAL.env`; it does not read the Pi password or change SSH trust.
+
+From Terminal in this repository:
+
+```sh
+python3 scripts/nav-tunnel.py
+```
+
+Leave that Terminal window running. Enter the printed `127.0.0.1::PORT` address
+in TigerVNC's **VNC server** field; the **double colon** means an explicit port.
+Enter the separate bench VNC password saved in ignored
+`local/probe-vnc-password.txt`. It is not the Pi login password.
+Do not paste passwords into a command or a URL. Do not enable passwordless VNC.
+
+The tunnel encrypts the entire Mac-to-Pi path, including the LAN segment after
+an external VPN gateway. Plain VNC exists only on the isolated bench bridge and
+Pi loopback. This endpoint must not be changed to a LAN/all-interface bind.
+The legacy VNC password is an additional session credential, not the network
+security boundary. Its [first eight characters are significant](https://tigervnc.org/doc/vncpasswd.html).
+
+If the helper reports a local port conflict, stop the existing tunnel or select
+another unused **local** port in its private JSON file. If SSH reports a changed
+host key, stop and verify host identity through the established management path.
+
+## First operator test
+
+1. Confirm a 1600×900 Xfce desktop appears. Keep resizing disabled for the first
+   test; client scaling is distinct from changing the server resolution.
+2. Open Mousepad from the application menu. Type `BENCH-SESSION`, save a copy in
+   the home directory, then add an unsaved line and leave the editor open.
+3. Try typing, right-click, drag, scrolling, selection and clipboard. Report
+   unreadable text, incorrect keys, or pauses over two seconds.
+4. Close TigerVNC and reconnect. Confirm the unsaved line and window are still
+   present. Disconnect all viewers for ten minutes and repeat.
+5. Report viewer version, reconnect time and comfort rating from 1–5. Browser
+   switching and the later iPad test remain separate results.
+
+The HTTPS browser helper targets the same display. Its bench certificate is
+saved privately and must be trusted on the test client before browser acceptance.
+Do not bypass a certificate error or use a plaintext LAN URL. The parent-owned
+production HTTPS/portal and off-LAN VPN tests remain later work.
