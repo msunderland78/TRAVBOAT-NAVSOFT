@@ -27,7 +27,7 @@ trap 'exit 0' TERM INT
 Xtigervnc "$DISPLAY" -geometry 1600x900 -depth 24 -nolisten tcp \
     -auth "$XAUTHORITY" -rfbport 5901 -localhost no \
     -SecurityTypes VncAuth -PasswordFile /run/secrets/vnc-password \
-    -AlwaysShared -Disconnect=0 -AcceptSetDesktopSize=0 \
+    -AlwaysShared -AcceptSetDesktopSize=0 \
     -MaxDisconnectionTime=0 -MaxConnectionTime=0 -MaxIdleTime=0 -IdleTimeout=0 &
 x_pid=$!
 for _ in {1..30}; do
