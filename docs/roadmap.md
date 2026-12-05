@@ -32,8 +32,11 @@
    26.04 application startup stalled. Four NOAA Traverse City / Grand Traverse
    Bay ENC sets are indexed, and real chart detail is displayed. About version,
    empty connections and chart/view persistence after recreation pass; see the
-   [bench record](../deployment/opencpn/README.md). Next complete the five-point
-   route edit/save/export/import and operator comfort tests in both clients.
+   [bench record](../deployment/opencpn/README.md). The owner rates both clients 7–8/10 with
+   similar pan/zoom sluggishness: interaction is DEGRADED. Smoothing and
+   llvmpipe OpenGL trials did not resolve it; original settings are restored.
+   Compare an isolated V3D-backed display before accepting comfort, then
+   complete the five-point route edit/save/export/import and persistence tasks.
    qtVlm 6.0.1 remains downloaded/static-inspected only; its packaging terms,
    dependency/runtime checks and GRIB/polar selection remain open.
 

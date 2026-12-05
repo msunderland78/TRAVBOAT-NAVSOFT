@@ -10,8 +10,10 @@ About-dialog version, ENC rendering, isolated inputs and chart/view persistence
 after container recreation. Ubuntu 24.04 is selected for this application
 container after the 26.04 app startup stalled; the host remains 26.04.1.
 The owner confirms reliable Mac TigerVNC/Firefox access and ten-minute unsaved
-session continuity. Step 05 route and operator app tests remain open, as does the
-full client matrix. qtVlm is prepared for review but not installed.
+session continuity. The app works in both clients, but the owner rates it 7–8/10
+with sluggish pan/zoom; graphics/comfort acceptance remains open after CPU
+rendering comparisons. Step 05 route work and the full client matrix remain open.
+qtVlm is prepared for review but not installed.
 
 Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)
 to do the work in order and record results with its

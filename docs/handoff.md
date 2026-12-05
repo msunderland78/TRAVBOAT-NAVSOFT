@@ -63,12 +63,30 @@ startup diagnostics and its stopped profile backup are retained privately.
 No host packages were installed for debugging; temporary GDB dependencies were
 extracted under the user's cache and are removed after diagnosis.
 
-**Next: finish Step 05's operator and route exercise.** Ask the owner to pan/zoom
-Traverse City in the existing TigerVNC and Firefox sessions, then test
-`BENCH-OPENCPN-01` with five waypoints, edits, export/import and route persistence.
-App-specific operator comfort is pending; the earlier owner report concerned
-transport/desktop continuity. Day/night, timing and graphics comparisons remain
-open. Do not count Step 05 or G2/G3 complete yet.
+**Performance checkpoint:** the owner now confirms OpenCPN works in both Mac
+clients but rates it 7–8/10, with similarly sluggish scrolling/zooming in each.
+Record chart interaction as DEGRADED, not comfortable/accepted. Direct desktop
+sampling measured baseline zoom median/worst 0.192/0.230 s; a short drag finished
+at 0.597/0.692 s from input start (about 0.200 s after release, median). These are
+instrumented local desktop observations, not client latency/frame-rate scores.
+Smoothing alone made little difference; llvmpipe OpenGL used more CPU and did
+not improve final redraw times, including a compositor-off comparison. See the
+[full method and table](../deployment/opencpn/README.md). The original graphics
+settings and committed launch wrapper are restored; charts display and inputs
+remain empty. No image, host package, device, network or boot change was made.
+
+**Next: GPU-backed chart comparison before accepting comfort.** The Pi exposes
+V3D, but this TigerVNC 1.13.1 instance has no DRI3/render-node option. Evaluate a
+pinned ARM64 server with GPU support in an isolated comparison; verify V3D in
+the actual app renderer, retest chart correctness, Mac interaction and
+persistence, and retain the working baseline for rollback. The owner anticipates
+radar/AIS later. Radar transport/selection stays in RAYMARINE-RADAR; no input or
+plugin test is enabled early. Do not infer practical navigation readiness or
+Pi hardware insufficiency from this CPU-rendered bench.
+
+The five-waypoint `BENCH-OPENCPN-01` edit/export/import and route persistence,
+day/night and remaining timing/comfort tests remain open. Do not count Step 05
+or G2/G3 complete yet.
 
 qtVlm 6.0.1 remains downloaded/static-inspected on the Mac only; AArch64 and hash
 are recorded, with no execution or Pi installation. Its packaging/redistribution
@@ -195,7 +213,8 @@ the parent's shared Git guidance. No BOATPI5 access or changes were part of this
 
 ## Next useful work
 
-Complete the OpenCPN chart/route operator exercise and remaining Step 05 tasks
+Compare actual GPU-backed chart rendering to the recorded CPU baseline, then
+complete the OpenCPN chart/route operator exercise and remaining Step 05 tasks
 using the running application and existing Mac logins. Preserve the scoped
 Mac-only checkpoint and broader open client requirements. Review both Git
 states and the recorded deployed revision before changing services. Actual

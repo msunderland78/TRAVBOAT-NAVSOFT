@@ -93,3 +93,14 @@ health check; process existence alone missed the earlier stall. The five-point
 route workflow, operator app comfort, broader clients, restore and soak remain
 open. Keep the failed 26.04 profile/image and the stopped desktop proof for
 comparison/rollback; do not run both stacks against the shared access sockets.
+
+## Performance acceptance remains open
+
+The owner rates OpenCPN 7–8/10, with similar pan/zoom sluggishness in TigerVNC
+and Firefox. [Measured software graphics comparisons](../../deployment/opencpn/README.md)
+do not justify accepting comfort or switching to CPU OpenGL; the original
+settings are restored. Retain 24.04 as the working application baseline while
+comparing a GPU-capable desktop server with verified V3D rendering. This does
+not select a new server/image or authorize early navigation input integration.
+The prospective radar/AIS workload reinforces graphics validation; radar
+selection/transport remains with the separate radar project and parent.

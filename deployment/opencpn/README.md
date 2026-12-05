@@ -159,7 +159,7 @@ unauthenticated RFB handshake, preserving VNC lockout behavior.
 | Stop/recreate | Parent service stopped in 3 seconds; desktop exit 0, no OOM or forced TERM message; removed/recreated desktop returned healthy in 12 seconds |
 | Cached charts | All four SENC files and chartlist SHA-256 values unchanged across recreation |
 | Authentication | Wrong native VNC password rejected; correct password returned 1600×900 framebuffer |
-| Browser transport | Verified pinned TLS page and authenticated WebSocket RFB passed after recreation; owner Firefox app interaction pending |
+| Browser transport | Verified pinned TLS page and authenticated WebSocket RFB passed after recreation; owner confirms both clients work, rates 7–8/10 with sluggish pan/zoom |
 | Health | Both containers healthy, zero restarts, no OOM after recreation |
 | Resource spot check | Desktop 302.3 MiB / 6.58% CPU, helper 43.93 MiB / 0.01%, Pi 57.3°C; not a sustained-load result |
 | Available GLX | Mesa 25.2.8 llvmpipe, accelerated=no; application OpenGL remains disabled |
@@ -172,14 +172,87 @@ backup was copied to the Mac before replacing that proof; SHA-256
 `255be85bf0f35f17f84784cc0b87e77fce48ec537cda06725c57982ace881c95`
 matched the Pi copy. This is not a tested restore of the new OpenCPN profile.
 
+### Operator performance concern and graphics comparison
+
+The owner reports the app works in both TigerVNC and Firefox, rates it **7–8 out
+of 10**, and finds scrolling/zooming insufficiently fast or smooth in both.
+Preserve that original rating; do not silently convert it to the workbook's
+1–5 scale or call comfort accepted. Chart interaction is **DEGRADED**. The owner
+suspects Pi/desktop rendering and anticipates radar/AIS moving targets later.
+
+A bounded diagnostic ran inside the desktop container, injecting XTest input
+and sampling a 1000×600 chart region via XGetImage. Each run used 10 alternating
+toolbar zooms and 10 alternating 90-pixel drags over the same cached Traverse
+City harbor chart, at 1600×900. A drag uses 10 motion steps with 20 ms sleeps;
+image sampling adds overhead, so actual gesture duration varies. Samples occur
+between drag steps and approximately every 25 ms afterward, stopping after
+300 ms without a pixel change. Timings below end at the **last observed chart
+change**, not at the end of that quiet interval. These are diagnostic desktop
+timings, not client latency, frame-rate, statistical performance acceptance or
+proof of how charts look under real navigation load. Both the application and
+Xvnc still participate; network transmission/client display is excluded from
+the measured path, while connected clients can add server encoding load.
+
+| Configuration | Zoom median / worst | Pan median / worst | OpenCPN CPU-seconds, 10 zooms / 10 pans |
+| --- | --- | --- | --- |
+| Original: OpenGL off, smoothing off, compositor on | 0.192 / 0.230 s | 0.597 / 0.692 s | 1.45 / 3.13 |
+| Smoothing on only | 0.226 / 0.242 s | 0.577 / 0.699 s | 1.49 / 3.26 |
+| Smoothing + software OpenGL, compositor on | 0.314 / 0.766 s | 0.671 / 0.935 s | 4.64 / 7.55 |
+| Same software OpenGL, compositor off | 0.322 / 0.370 s | 0.661 / 0.767 s | 3.69 / 8.15 |
+
+All four reported runs observed 10/10 zoom and pan changes. The baseline pan's
+median first visible change was 0.127 s; its median last change occurred about
+0.200 s after button release. Thus the 0.597 s total is not an initial-input
+freeze. The software OpenGL variants showed more intermediate changes but used
+more CPU and did not establish a comfort improvement. Smoothing alone made
+little difference in this toolbar/drag workload; wheel-specific behavior was
+not separately measured. A preliminary run was excluded because an assistant
+UI action overlapped it and one zoom produced no detected change; its raw log
+is retained rather than counted as a clean test.
+
+OpenCPN's actual OpenGL log identified **llvmpipe (LLVM 20.1.2, 128 bits)**,
+Mesa 25.2.8, with framebuffer and vertex-buffer objects. This is CPU rendering,
+not use of the Pi GPU. Temperature spot checks were 59.5–61.15°C and CPU
+frequency samples 2.0–2.4 GHz; these do not establish sustained throttling or
+full host capacity. The host exposes a V3D render node, but the selected
+TigerVNC 1.13.1 server advertises neither DRI3 nor a render-node option.
+[TigerVNC 1.14 introduced GPU-backed OpenGL through GBM](https://github.com/TigerVNC/tigervnc/releases/tag/v1.14.0);
+[the current Xvnc manual](https://tigervnc.org/doc/Xvnc.html) documents its render
+node option. These sources establish a candidate path, not compatibility of a
+new server, driver and OpenCPN stack on this Pi.
+
+The original settings were restored: OpenGL off, smoothing off, compositor on,
+and the committed launch wrapper. App startup and chart display passed again;
+connections remain empty. No host/image package, device mapping, network or
+boot configuration changed. The stopped pre-trial settings backup remains
+private; route files were not replaced. Raw measurements, screenshots and
+scripts remain in ignored validation/tools storage. Benchmark script SHA-256:
+`6d23ca712c1a694c532d24e4bb5beb74b7b6728acb2fb354148a7209129a5762`.
+
+Next compare a GPU-capable display stack in an isolated bench with a separately
+pinned/reviewed ARM64 server, only the inspected render node and numeric group
+permission, and the same chart workload. Verify the application renderer is
+V3D rather than llvmpipe; compare visual correctness, client comfort, CPU and
+persistence before selecting it. Do not infer that enabling the OpenGL checkbox
+or mapping a device alone proves acceleration, or that this CPU baseline proves
+the Pi is underpowered.
+
+Future radar reinforces that priority: the
+[radar_pi installation requirements](https://github.com/opencpn-radar-pi/radar_pi/wiki/Software-installation)
+require OpenGL mode. This is not proof of accelerated execution or acceptance of
+that plugin for the owner's radar. Actual radar choice/transport remains with
+RAYMARINE-RADAR and the parent. No radar plugin, emulator, replay or AIS feed was
+installed/enabled. Moving AIS targets alone do not establish a GPU requirement;
+performance with the selected target count/update rate remains a later isolated
+input test after the software gate. Actual boat integration remains last.
+
 ### Remaining Step 05 work
 
-The installed app is ready for operator chart interaction. Detailed timing,
-label/readability comfort, day/night mode, alternative graphics/raster behavior,
-and the five-waypoint `BENCH-OPENCPN-01` route edit/save/export/import exercise
-remain open. Verify route persistence after both application and container
-restart, then compare Mac native and Firefox workflows. The current result
-proves charts and selected preferences persist, not route workflow acceptance.
-Full offline/WAN-loss startup, host reboot, restore, rollback and soak are later
-workbook steps. qtVlm remains separate and uninstalled pending its packaging
-terms and Step 05 progress; no G2/G3 acceptance is claimed.
+Resolve the recorded graphics/comfort concern and repeat the operator test.
+Day/night mode, raster behavior and the five-waypoint `BENCH-OPENCPN-01` route
+edit/save/export/import exercise remain open. Verify route persistence after
+application and container restart and compare native/Firefox workflows. The
+current chart/preferences persistence result does not accept route workflows
+or practical navigation operation. Full offline/WAN-loss startup, host reboot,
+restore, rollback and soak are later steps. qtVlm remains separate and
+uninstalled pending its packaging terms and Step 05 progress. G2/G3 remain open.
