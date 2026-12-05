@@ -15,6 +15,8 @@ services:
       NAV_RENDER_NODE: ${NAV_RENDER_NODE:?Set the inspected V3D render node}
       NAV_REQUIRE_V3D: "1"
       NAV_OPENCPN_OPENGL: "1"
+      NAV_DESKTOP_GEOMETRY: ${NAV_DESKTOP_GEOMETRY:-1600x900}
+      NAV_ACCEPT_RESIZE: ${NAV_ACCEPT_RESIZE:-0}
   opencpn-web:
     extends:
       file: deployment/compose/navigation.yaml

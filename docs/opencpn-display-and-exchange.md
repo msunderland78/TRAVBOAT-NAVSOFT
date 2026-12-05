@@ -1,0 +1,53 @@
+# OpenCPN display and GPX exchange
+
+## Planned speed in GPX
+
+OpenCPN 5.14.2 omits route speed when it equals its built-in 5-knot default,
+but initializes an imported route using the receiving application's configured
+boat speed. With this bench's 6-knot boat default, an omitted 5 becomes 6.
+The release's [export code](https://github.com/OpenCPN/OpenCPN/blob/Release_5.14.2/model/src/nav_object_database.cpp),
+[route constructor](https://github.com/OpenCPN/OpenCPN/blob/Release_5.14.2/model/src/route.cpp)
+and [default constant](https://github.com/OpenCPN/OpenCPN/blob/Release_5.14.2/model/include/model/route.h)
+explain the observed behavior.
+
+Confirm the intended route speed in Properties, export normally, then make the
+speed explicit in a separate file before transfer. For this 5-knot bench route:
+
+```sh
+python3 scripts/gpx-route-speed.py /path/to/export.gpx /path/to/explicit-speed.gpx \
+  --route BENCH-OPENCPN-01 --knots 5
+```
+
+Paths are placeholders. The helper preserves other XML content, refuses an
+ambiguous route name, conflicting existing speed, or an existing output file,
+and creates mode-0600 output. It never guesses speed or edits application state.
+Check speed/estimated duration in the receiving application. Re-exporting from
+unmodified OpenCPN can omit 5 again; use the helper on each relevant export.
+This is a workaround, not a patched upstream application. Other applications
+may not support OpenCPN-specific GPX metadata.
+
+## Desktop sizing
+
+The launcher defaults to the original fixed 1600×900 policy. Set
+`NAV_ACCEPT_RESIZE=1` in the private GPU settings to allow a controlling viewer
+to request a different desktop size. `NAV_DESKTOP_GEOMETRY` selects startup
+geometry, not each viewer's display scale.
+
+`Dockerfile.display` adds only the revised launcher to the inspected existing
+V3D image. Build with `--pull=false` and `--build-arg NAV_DISPLAY_BASE=<retained-tag>`
+after verifying that tag's image ID; do not rebuild graphics packages to change
+display policy. Select the resulting pinned image and source through the usual
+private service settings. Keep the old image/settings for rollback.
+
+In TigerVNC enable **Resize remote session to the local window** (`RemoteResize`).
+Use one controlling viewer. Full-screen/window changes should then request the
+corresponding desktop dimensions. Browser `resize=remote` also requests desktop
+changes; `resize=scale` fits the existing desktop locally and preserves its
+aspect ratio, so margins can remain when screen proportions differ. These
+settings are documented by [TigerVNC](https://tigervnc.org/doc/vncviewer.html)
+and [noVNC](https://novnc.com/noVNC/docs/EMBEDDING.html).
+
+Use local scaling on secondary/mobile viewers to avoid competing resize
+requests. Larger desktop dimensions and UI/font scaling are separate choices;
+retain the tested V3D/compositor/panning settings. Actual monitor and client
+results belong in the session test record, not assumptions from these options.

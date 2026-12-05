@@ -34,12 +34,20 @@ if [[ -n "${NAV_RENDER_NODE:-}" ]]; then
     test -r "$NAV_RENDER_NODE" && test -w "$NAV_RENDER_NODE"
     vnc_graphics=(-rendernode "$NAV_RENDER_NODE")
 fi
-Xtigervnc "$DISPLAY" -geometry 1600x900 -depth 24 -nolisten tcp \
+geometry="${NAV_DESKTOP_GEOMETRY:-1600x900}"
+resize="${NAV_ACCEPT_RESIZE:-0}"
+[[ "$geometry" =~ ^[1-9][0-9]{2,3}x[1-9][0-9]{2,3}$ ]] || {
+    printf '%s\n' 'Invalid NAV_DESKTOP_GEOMETRY' >&2; exit 1;
+}
+[[ "$resize" == 0 || "$resize" == 1 ]] || {
+    printf '%s\n' 'NAV_ACCEPT_RESIZE must be 0 or 1' >&2; exit 1;
+}
+Xtigervnc "$DISPLAY" -geometry "$geometry" -depth 24 -nolisten tcp \
     "${vnc_graphics[@]}" \
     -auth "$XAUTHORITY" -rfbport 5901 -localhost no \
     -rfbunixpath /run/access/vnc.sock -rfbunixmode 0600 \
     -SecurityTypes VncAuth -PasswordFile /run/secrets/vnc-password \
-    -AlwaysShared -AcceptSetDesktopSize=0 \
+    -AlwaysShared -AcceptSetDesktopSize="$resize" \
     -MaxDisconnectionTime=0 -MaxConnectionTime=0 -MaxIdleTime=0 -IdleTimeout=0 &
 x_pid=$!
 for _ in {1..30}; do

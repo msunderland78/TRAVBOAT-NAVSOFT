@@ -1,0 +1,8 @@
+# Display-only layer on the already verified local V3D image. No package changes.
+# Require the inspected parent image ID when building, and retain it for rollback.
+ARG NAV_DISPLAY_BASE
+FROM ${NAV_DISPLAY_BASE}
+USER root
+COPY deployment/desktop/start-desktop.sh /usr/local/bin/start-desktop.sh
+RUN chmod 755 /usr/local/bin/start-desktop.sh
+USER 1000:1000
