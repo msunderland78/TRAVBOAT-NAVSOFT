@@ -23,14 +23,23 @@ The persistent OpenCPN desktop shortcut is installed. Restarting the desktop
 container after manual app close relaunched it and returned health in 11.7 seconds.
 A later missing-window report was resolved by selecting workspace 1 and restoring
 the minimized taskbar entry, with no restart. See [desktop operation](mac-vnc.md#desktop-quick-launch).
-These checks do not close the reboot, crash recovery, restore or soak gates.
+A later [clean host reboot](testing/2026-12-05-recovery-and-files.md) passed with
+SSH back in 25.1 seconds and verified HTTPS in 46.5 seconds. Automatic app startup,
+V3D and saved routes/charts passed; power interruption, restore and soak remain open.
 
-Next OpenCPN work: review needed chart coverage/update policy, perform consistent
-backup/restore and rollback drills, verify recovery before a coordinated host
-reboot, then run a scoped OpenCPN soak. Full-site WAN-loss and both VPN paths are
-still separate tests. Migrate the temporary browser certificate to the owner's
-internal CA before its 30-day expiry. Any plugins/weather/radar work needs a
-selected workflow; all navigation feeds and outputs remain disabled.
+Current work is file/object management and a disposable restore/rollback drill.
+Mark and static-track exports, transfer, persistence and object backup now have
+evidence. Reimporting an existing track produced duplicate UI entries; deleting
+one removed the stored track. The test track was restored and restart-verified,
+but this workflow remains DEGRADED. Avoid duplicate track import/deletion with
+owner data. See the [file guide](opencpn-file-management.md). Layers remain untested.
+
+Chart coverage and boat preferences are owner-handled. Further access/VPN checks
+are deferred to the owner. Full-site WAN loss remains separate. Bench root, native,
+HTTPS and backend certificates now last through December 31, 2028; earlier device
+trust profiles need replacement. Internal-CA migration remains optional later.
+Any plugins/weather/radar work needs a selected workflow; all navigation feeds
+and outputs remain disabled.
 
 ## Repository foundation
 
@@ -58,8 +67,9 @@ selected workflow; all navigation feeds and outputs remain disabled.
    unsaved-state browser switching now pass by owner report; broader Step 04
    acceptance remains open. The owner reports an iPad
    Air M4 on 27.2.1 for later testing. RDP and observer permissions remain pending.
-3. Finish VPN route and onsite recovery checks before depending on them. No host
-   reboot, physical device or actual navigation input was tested.
+3. The owner confirmed physical recovery access and a clean host reboot now
+   passes. Further VPN/access checks are owner-deferred; actual power interruption,
+   physical devices and navigation inputs remain untested.
 4. OpenCPN 5.14.2 now runs in a pinned Ubuntu 24.04 ARM64 container after the
    26.04 application startup stalled. Four NOAA Traverse City / Grand Traverse
    Bay ENC sets are indexed, and real chart detail is displayed. About version,
@@ -119,7 +129,7 @@ selected workflow; all navigation feeds and outputs remain disabled.
 | Charts and data | Sources/licenses, offline coverage, storage/update/backup policy, GPX planned-speed loss and broader route/track exchange |
 | Remote access | Direct native TLS and single-login HTTPS selected/tested for the scoped bench; iPhone, further monitors, external VPN paths, observer access and optional RDP remain open |
 | Marine feeds | Shared Signal K endpoint/access, application input adapters, AIS source priority and freshness thresholds |
-| Operations | Persistent host paths and focused app/container startup verified; host reboot/recovery, consistent restore/rollback, resource budgets, retention, certificate renewal and soak remain open |
+| Operations | Persistent state, app/container startup and clean host reboot verified; consistent archives/object backup saved and checked. Restore/rollback, hard power recovery, resource budgets, retention and soak remain open. Certificates renewed through December 31, 2028 |
 | Licensing | Scaffold license and applicable upstream/third-party distribution terms |
 
 The first inventory verified Pi 5/ARM64, Ubuntu 26.04.1, Docker 29.10.1, Compose

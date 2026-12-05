@@ -85,7 +85,11 @@ internal CA planned later. The profile contains only the public temporary root.
 If needed, install it manually, then enable its trust in **Settings → General →
 About → Certificate Trust Settings**, following
 [Apple's guidance](https://support.apple.com/en-us/102390). The temporary chain
-expires after 30 days. Owner device trust actions and results are recorded separately.
+now expires **December 31, 2028 at 18:11:27 UTC**. The profile was replaced during
+renewal; a device holding the original root still has its January 4, 2027 expiry.
+Install/trust the replacement profile to get the longer lifetime. The Mac
+TigerVNC scoped CA is already updated. Owner device installation remains pending;
+see [renewal evidence](testing/2026-12-05-recovery-and-files.md).
 
 This is an informal mobile connection trial, not the full usability matrix.
 The owner reports the supplied browser URL works great, scales perfectly and

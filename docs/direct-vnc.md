@@ -28,7 +28,11 @@ configuration backed up in the private evidence directory. Certificate trust is
 scoped to `local/boatpi5-bench-ca.pem`; hostname/IP and chain verification remain
 on. Other computers need this public CA and their own profile, or the owner's
 internal CA once the bench certificate is replaced. No private key is needed on
-a client. The existing temporary certificate expires after 30 days.
+a client. The renewed root and shared native/HTTPS certificate expire
+**December 31, 2028 at 18:11:27 UTC**. The scoped Mac CA has been updated. Clients
+holding the earlier root need the renewed public certificate/profile to benefit
+from the longer expiry; no private key is distributed. See the
+[renewal/recovery record](testing/2026-12-05-recovery-and-files.md).
 
 Maximize the direct viewer to resize the desktop. The tested Mac session reached
 2048×1182. Keep one resizing controller; browsers use local scaling by default.
@@ -105,5 +109,6 @@ profile and use its SSH tunnel if returning to the original access method.
 Do not start the old software/proof stacks on the active access sockets.
 
 This is a single-operator bench, not production multi-user authorization. VPN
-paths, further monitors, certificate renewal, host reboot/restore and soak remain
-separate gates. No Pi VPN, public exposure or marine feed was added.
+paths and further monitors are owner-deferred. Certificate extension and a clean
+host reboot now pass; backup restore, hard power recovery, CA migration and soak
+remain separate gates. No Pi VPN, public exposure or marine feed was added.

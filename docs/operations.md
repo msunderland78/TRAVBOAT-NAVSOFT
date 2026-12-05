@@ -6,23 +6,26 @@ Use the [implementation workbook](implementation-workbook.md) for ordered bench
 setup, application/client tests, failure diagnosis, recovery and acceptance. Copy
 its [test record](testing/test-record-template.md) for each run. The
 [design plan](deployment-plan.md) supplies architecture rationale and sources.
-The [first desktop proof](testing/2026-12-04-desktop-probe.md) is running;
-[Mac access](mac-vnc.md) and real-client acceptance are next. Keep navigation inputs disabled until software
-acceptance; actual feeds and USB/boat integration are the last stage.
+The selected OpenCPN V3D bench now has direct native/browser access and clean
+host reboot evidence. Use [current access](../README.md#open-opencpn) and
+[file/object operations](opencpn-file-management.md). Chart coverage/preferences
+are owner-handled; further access checks are deferred. Keep navigation inputs
+disabled until software acceptance; actual feeds and USB/boat integration are last.
 
 ## BOATPI5 and shared configuration
 
 The first implementation run directly verified Pi 5, Ubuntu 26.04.1 ARM64,
 Docker Engine 29.10.1, Compose 5.8.1, NVMe storage and key-based SSH. Docker
 requires sudo; the owner authorized the BOATPI5 password from GLOBAL.env for
-sudo only. Supply it through protected stdin, never arguments or Compose.
+sudo and subsequently this bench's native/HTTPS login. Supply sudo credentials
+through protected stdin, never arguments or Compose.
 No Docker group/sudoers change was made. See the dated bench record for scope.
 
 The parent's local `GLOBAL.env` is two levels above this repository root. The
 keys `BOATPI5_IP` and `BOATPI5_USERNAME` are available for connection discovery;
 prefer the existing SSH key and preserve host-key verification. Read only the
-values needed by the current task as data. The BOATPI5 password key is authorized for sudo only;
-SSH continues to use the existing key-based workflow.
+values needed by the current task as data. The owner selected the BOATPI5 password
+for sudo and navigation login; SSH continues to use the existing key-based workflow.
 Do not print credentials, shell-source the file, copy it here, or pass it wholesale
 to Compose. Do not assume `BOATPI5` is a configured DNS name or SSH alias merely
 because it is the device's name.
@@ -137,12 +140,15 @@ selectors name the source release, Compose project and settings. Use
 `sudo systemctl status navigation.service`, or its `start`/`stop` operations, through the authorized
 administration channel. The former software app and `navigation-probe.service`
 are stopped; the empty proof service is also disabled. Never start those against
-the same sockets while the GPU service is active. Full host reboot is untested.
+the same sockets while the GPU service is active. A clean host reboot now passes,
+with automatic app startup and verified HTTPS in 46.5 seconds; see
+[recovery evidence](testing/2026-12-05-recovery-and-files.md).
 
 The runtime uses an internal Docker bridge, owner-only Unix sockets, one scoped
-GPU render node and no host TCP publication. Run `python3 scripts/nav-tunnel.py`
-on the Mac; its private JSON selects endpoints and preserves SSH host-key checks.
-The existing TigerVNC and Firefox logins/password are in ignored mode-0600
+GPU render node and no Docker host TCP publication. The parent provides direct
+native TLS 5901 and HTTPS 7843. Only the legacy localhost fallback needs
+`python3 scripts/nav-tunnel.py`; the prior tunnel ended at reboot. The current
+logins/password and trust-profile URL are in ignored mode-0600
 `local/navigation-test-access.env`. TLS trust remains pinned; do not bypass it.
 All navigation inputs and physical outputs stay disabled.
 
@@ -157,4 +163,8 @@ Stopped proof and pre-GPU application backups were independently copied to this
 Mac's ignored `backups/` and their hashes verified. They include credentials;
 retain mode 0600. Restore and a complete rollback drill remain untested. Real
 settings and source selectors remain private; GLOBAL.env is never shell-sourced
-or copied to the Pi/container.
+or copied to the Pi/container. The latest preboot archive contains renewed
+certificates through December 31, 2028; the subsequent final object backup covers
+the added hidden mark/track. The handoff indexes both. Use the
+[file guide](opencpn-file-management.md) to export/transfer objects; avoid importing
+an already-loaded track until the duplicate-import/deletion issue is resolved.

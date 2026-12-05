@@ -16,7 +16,12 @@ SSH-only/two-prompt access flow. Native TLS 5901 and HTTPS 7843 both work withou
 SSH; the current access instructions are in the [README](../README.md#open-opencpn).
 The requested iPad/iPhone scope is connection/informal use, not the full mobile
 usability matrix. iPad is accepted for that scope; iPhone remains unconfirmed.
-Keep the broader software/recovery gates open and all feeds disabled.
+The owner now handles chart coverage/boat preferences and defers further access
+checks. The [recovery/file record](testing/2026-12-05-recovery-and-files.md) adds a
+clean host reboot, certificate renewal through December 31, 2028, mark/track/file
+operations and verified object backup. Duplicate track import/deletion is
+DEGRADED; a restored single track survives normal app restart. Keep the broader
+software/recovery gates open and all feeds disabled.
 
 This is the working procedure for turning the [high-level design](deployment-plan.md)
 into a usable OpenCPN and qtVlm installation. Use the design for the reasons behind
@@ -73,17 +78,17 @@ See the dated record for failures, fixes and remaining client tests.
 | Step | Work | Required before continuing | Current state |
 | --- | --- | --- | --- |
 | 00 | Agree test scope and prepare records | Client/task matrix and no-feed boundary recorded | PASS for single-operator Mac bench; NOAA Traverse City charts prepared; GRIB/polar pending |
-| 01 | Read-only BOATPI5 inventory | G0: actual platform, capacity, ports, storage and recovery access known | PASS for disposable bench subset; VPN/onsite recovery pending |
+| 01 | Read-only BOATPI5 inventory | G0: actual platform, capacity, ports, storage and recovery access known | PASS for bench subset; physical recovery access confirmed; further VPN checks owner-deferred |
 | 02 | Prepare isolated bench storage and access | Paths, ownership, network restrictions and private settings checked | PASS for scoped bench: private Unix sockets, direct native TLS and authenticated private HTTPS; wider integration open |
-| 03 | Build one persistent desktop proof | Desktop starts at boot, native/browser reach the same session | DEGRADED: native/browser ten-minute continuity passes; host boot pending |
+| 03 | Build one persistent desktop proof | Desktop starts at boot, native/browser reach the same session | PASS for scoped OpenCPN bench: native/browser continuity and automatic startup after clean host reboot verified |
 | 04 | Compare desktop protocols and interaction | G1: usable desktop transport selected; RDP result recorded | Mac transport and informal iPad browser use accepted; full G1/mobile/observer gates open, optional RDP deferred |
-| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | IN PROGRESS: V3D/chart recreation, five-point route edits/exchange geometry and restart persistence pass; Mac workflow 5/5. GPX speed loss has a tested helper; broader chart/track/acceptance work remains |
+| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | IN PROGRESS: V3D/chart recreation, five-point route edits/exchange geometry and restart persistence pass; Mac workflow 5/5. GPX speed loss has a helper; mark/track persistence passes, but duplicate track import/deletion is DEGRADED. Broader acceptance remains |
 | 06 | Install and test qtVlm without feeds | G2: both applications independently usable | DEFERRED by owner; downloaded/static-inspected only; licensing/runtime work open |
 | 07 | Test both together and tune graphics | Measured performance with both applications open | Combined run deferred with qtVlm; OpenCPN-only V3D/display evidence recorded |
-| 08 | Validate real clients, VPN paths and access controls | Local and remote client matrix completed | IN PROGRESS: direct TLS/full-password/CIDR/resize and browser handoff checks pass; Mac and informal iPad accepted; VPN/iPhone/wider matrix open |
-| 09 | Validate persistence and offline startup | Recreate and coordinated reboot retain state; no WAN dependency | IN PROGRESS: app/container persistence and startup with external container TCP/DNS unavailable pass; full-site WAN loss/reboot open |
-| 10 | Practice failure recovery, restore and rollback | Recovery is demonstrated, not just documented | IN PROGRESS: requested restart after manual app close passed; consistent restore, broader failure/rollback drills and host recovery open |
-| 11 | Evaluate optional mobile/file/share workflows | Selected features pass; others explicitly deferred | NOT RUN |
+| 08 | Validate real clients, VPN paths and access controls | Local and remote client matrix completed | IN PROGRESS: direct TLS/full-password/CIDR/resize and browser handoff checks pass; Mac and informal iPad accepted; further access checks owner-deferred; iPhone/wider matrix unconfirmed |
+| 09 | Validate persistence and offline startup | Recreate and coordinated reboot retain state; no WAN dependency | IN PROGRESS: app/container persistence and startup with external container TCP/DNS unavailable pass; clean host reboot passes; full-site WAN loss open |
+| 10 | Practice failure recovery, restore and rollback | Recovery is demonstrated, not just documented | IN PROGRESS: manual-close/container and clean-host restart pass; consistent archive and object backup checked. Restore, hard power/failure and rollback drills open |
+| 11 | Evaluate optional mobile/file/share workflows | Selected features pass; others explicitly deferred | IN PROGRESS: keyed-SSH GPX transfer/object backup download checked; broader sharing/layers open |
 | 12 | Run soak and software acceptance | G3: software accepted for later integration; no navigation feeds yet | NOT RUN |
 | 13 | Test isolated synthetic/replayed inputs | G4: input behavior understood before any actual feed | NOT RUN |
 | 14 | Integrate actual navigation data, last | G5: separately evidenced live-input/boat acceptance | NOT RUN |
@@ -532,6 +537,12 @@ a routing problem. Browser fallback shares the same host/desktop failure domain.
 
 **Location:** P/UI. **Prerequisite:** Step 08 results and a verified recovery path.
 
+Scoped OpenCPN evidence: the December 5 clean host reboot passed after the owner
+confirmed physical recovery access. Saved objects/charts survived and the app
+started before a viewer connected; verified HTTPS returned in 46.5 seconds. This
+is not power-loss or full-site WAN-loss evidence. See the
+[record](testing/2026-12-05-recovery-and-files.md) before repeating a restart.
+
 1. Save named routes, preferences, chart paths/indexes, window layout and permitted
    license state in each application. Record what must survive and take a first
    stopped/consistent backup. Unsaved work is not part of the restart guarantee.
@@ -572,6 +583,11 @@ internet services can fail clearly without preventing these software tasks.
 
 **Location:** P/UI; destructive simulations use disposable copies only.
 **Prerequisite:** Step 09 and a known-good saved baseline.
+
+A stopped full-stack archive and a final object `.bkp` were copied off the Pi and
+verified on December 5. Actual archive/database restore remains untested. One
+static track was recovered from GPX after a duplicate-import/deletion problem;
+that recovery does not prove the full restore procedure below.
 
 1. Write a short recovery runbook naming the service, symptoms, useful logs,
    expected recovery time and escalation. Add the verified paths and image pins

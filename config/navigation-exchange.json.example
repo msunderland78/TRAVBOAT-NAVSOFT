@@ -1,0 +1,5 @@
+{
+  "remote_exchange_directory": "/absolute/reviewed/host/exchange/directory",
+  "desktop_uid": 1000,
+  "desktop_gid": 1000
+}

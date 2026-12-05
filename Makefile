@@ -7,6 +7,7 @@ bootstrap:
 
 check:
 	$(PYTHON) scripts/check.py
+	$(PYTHON) scripts/test-nav-exchange.py
 	bash -n scripts/commit-ai.sh scripts/sync.sh
 
 sync:

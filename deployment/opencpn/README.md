@@ -9,6 +9,10 @@ X display. Both access paths preserve actual V3D rendering. The earlier runtime
 checkpoints below remain historical.
 
 **Current runtime: V3D GPU bench with the direct TLS access layer above.**
+Subsequent [renewal/recovery/file evidence](../../docs/testing/2026-12-05-recovery-and-files.md)
+records certificates through December 31, 2028 and automatic startup after a clean
+host reboot, without an image change. Mark/static-track persistence and object
+backup pass; duplicate track import/deletion has an unresolved persistence issue.
 The sections below record graphics settings and limits; deployment and CPU
 comparisons are retained
 as historical evidence and the software rollback baseline.

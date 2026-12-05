@@ -54,11 +54,19 @@ unresolved. Full client gates, offline/recovery and soak remain open.
 All navigation feeds, replay and physical outputs remain disabled.
 The owner has put qtVlm on hold. Current Mac monitor sizing and the informal iPad
 browser trial are accepted; iPhone and other monitors remain unconfirmed. Do not
-require the deferred full mobile matrix for informal use. Next work is OpenCPN
-chart coverage/update policy, backup/restore and rollback drills, coordinated
-reboot/recovery, scoped soak and temporary-certificate replacement. Full-site
-WAN-loss and the existing VPN paths still need evidence. Follow `docs/roadmap.md`;
-do not repeat completed route tests or import duplicate routes merely to resume.
+require the deferred full mobile matrix for informal use. Chart coverage and boat
+preferences are owner-handled; further access/VPN checks are deferred to the owner.
+A clean host reboot now passes (HTTPS back in 46.5 seconds), with saved objects,
+charts and automatic app startup verified. It did not test power removal or restore.
+Continue file/object management and a disposable restore/rollback drill. See the
+[recovery/file record](docs/testing/2026-12-05-recovery-and-files.md). Reimporting an
+already-loaded test track produced duplicate UI entries; deleting one removed the
+stored track. It was recovered from GPX and restart-verified. Do not repeat this
+workflow with owner data or assume duplicate deletion is safe. Original routes
+remain unchanged; a hidden test mark and three-point static track are retained.
+Use [the file guide](docs/opencpn-file-management.md) and `scripts/nav-exchange.py`.
+Full-site WAN-loss, restore and soak remain open. Follow `docs/roadmap.md`;
+do not repeat completed route tests or import duplicates merely to resume.
 
 ## Access and desktop operation — 2026-12-05
 
@@ -80,8 +88,10 @@ do not repeat completed route tests or import duplicate routes merely to resume.
   browsers scale locally. The current Mac reached **2048×1182** without gray
   margins. UI/font scaling and other physical monitors remain separate checks.
 - Keep temporary self-signed/private bench trust for now, as authorized. Both
-  direct paths need replacement/renewal before the 30-day certificate expires;
-  internal-CA signing is planned. Never disable TLS verification or expose raw
+  direct paths and their self-signed root now expire December 31, 2028 at
+  18:11:27 UTC; the internal backend expires 29 seconds later. The Mac scoped CA
+  is updated; earlier device profiles need replacement for the extended lifetime.
+  Internal-CA signing is planned. Never disable TLS verification or expose raw
   VNC to restore access. SSH remains key-based and is only the legacy fallback.
 - Close the viewer/browser to disconnect; do not log out of Xfce. The persistent
   **OpenCPN** desktop icon reopens a closed app through the bench startup script.
@@ -92,7 +102,8 @@ do not repeat completed route tests or import duplicate routes merely to resume.
   switching back and clicking its task button restored the chart without restart.
 - A requested desktop-container restart after manually closing OpenCPN relaunched
   the app and returned health in **11.7 seconds**. This is not evidence of automatic
-  relaunch after a manual close, host reboot recovery, or a restore/soak test.
+  relaunch after a manual close or a restore/soak test. The later clean host
+  reboot passed separately; the legacy Mac tunnel ended during that reboot.
   Reopen using the icon; do not restart services just to restore a minimized app.
 - Mac UI automation sometimes moved the VNC pointer without delivering clicks.
   The owner explicitly authorized the existing direct VNC control script for this

@@ -32,8 +32,10 @@ bench CA, with paths adapted to that computer. See [native setup](docs/direct-vn
 
 The browser uses port **7843**, not 443. The accepted temporary self-signed/private
 bench certificate works on the owner's iPad; a public trust profile is indexed by
-`DIRECT_BROWSER_TRUST_PROFILE` if needed. Both direct paths use temporary 30-day
-trust, to be renewed/replaced with the owner's internal CA. Keep certificate
+`DIRECT_BROWSER_TRUST_PROFILE` if needed. The renewed root and both direct
+certificates expire **December 31, 2028 at 18:11:27 UTC**. The Mac scoped CA is
+updated; devices with the earlier profile need its replacement to obtain the
+longer lifetime. Internal-CA migration remains available later. Keep certificate
 verification enabled. See [browser and Mac access](docs/mac-vnc.md).
 
 The current Mac monitor was verified at **2048×1182**, filling the viewer without
@@ -56,8 +58,11 @@ iPhone use still need confirmation; the informal iPad trial is accepted.
 
 Restarting the desktop container after the owner manually closed OpenCPN
 relaunched it and returned health in **11.7 seconds**. This verifies startup after
-container restart; it does not mean a manually closed app immediately relaunches
-or that host reboot recovery has been tested.
+container restart; it does not mean a manually closed app immediately relaunches.
+A later controlled host reboot also passed: OpenCPN started automatically and
+verified HTTPS returned in **46.5 seconds**. Saved routes/charts persisted. This
+clean restart did not test power removal or backup restoration. See the
+[recovery record](docs/testing/2026-12-05-recovery-and-files.md).
 
 ### Legacy SSH fallback
 
@@ -82,6 +87,8 @@ not apply to the localhost browser. See [fallback instructions](docs/mac-vnc.md#
 | Browser cleanup | HTTPS moved to 7843, full-password login enabled, scale/autoconnect defaults and in-memory VNC handoff added. Owner confirmed no second prompt. [Single-login record](docs/testing/2026-12-05-single-login.md). |
 | Direct secure TigerVNC | Verified certificate/full-password login, requested `192.168.0.0/16` restriction, resizing and browser regression checks. Owner confirmed it opens and fills the window. [Native record](docs/testing/2026-12-05-direct-vnc.md). |
 | Desktop operation/recovery | Restart after manual app close passed; persistent shortcut installed; minimized window recovered by switching workspace and using the taskbar. [Handoff](docs/handoff.md). |
+| Certificate renewal and clean reboot | Bench certificates renewed through December 31, 2028; automatic startup and saved-state checks pass. [Recovery record](docs/testing/2026-12-05-recovery-and-files.md). |
+| Files and objects | Mark/track export, file transfer, restored-track persistence and full object backup checked. Repeated track import has an unresolved duplicate/deletion issue. [Operator guide](docs/opencpn-file-management.md). |
 | Repository attribution | Owner-approved shared co-authorship repair and future commit-helper policy recorded; Git identities preserved. [Operations](docs/operations.md#git-and-attribution). |
 
 ## Resume next session
@@ -93,11 +100,12 @@ to reconnect.** The selected release is `direct-vnc-20261205`, using
 rollback/evidence locations are in the handoff. A newer documentation commit does
 not imply a runtime deployment.
 
-Continue OpenCPN chart coverage/update planning, consistent backup/restore and
-rollback drills, coordinated reboot/recovery, and a scoped soak. Check iPhone or
-additional monitors when used; migrate temporary trust to the internal CA. Existing
-VPN routes and full-site WAN-loss remain separate checks. No unattended soak has
-been started. qtVlm stays deferred; it remains in the eventual project scope.
+Continue OpenCPN file/object management and a disposable backup restore/rollback
+drill. Avoid reimporting an already-loaded track until the observed duplicate
+issue is resolved. Chart coverage and boat preferences are owner-handled; further
+access/VPN checks are deferred to the owner. Clean host reboot now passes. Hard
+power recovery, full-site WAN-loss and soak remain untested; no unattended soak
+has started. qtVlm stays deferred; it remains in the eventual project scope.
 
 Use the [workbook](docs/implementation-workbook.md) and [roadmap](docs/roadmap.md)
 for remaining gates. Synthetic/replay input follows software acceptance; **actual

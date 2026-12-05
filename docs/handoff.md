@@ -1,7 +1,54 @@
 # Navigation session handoff
 
-Updated: 2026-12-05. Direct native/browser access, route work, desktop operation
-and remaining gates reconciled in README/AGENTS and the workbook.
+Updated: 2026-12-05. Certificates extended through December 31, 2028; clean
+host reboot passed; file/object workflow recorded, including a track-import issue.
+
+## Recovery and files checkpoint
+
+The owner chose cold-start recovery and file/object management next, confirmed
+physical access to recover the Pi, and requested longer certificate validity.
+Chart coverage and boat preferences are owner-handled; further access/VPN checks
+are deferred to the owner. qtVlm remains on hold and all feeds/replay/outputs off.
+
+The self-signed bench root and live native/HTTPS leaf expire **2028-12-31
+18:11:27 UTC**; internal backend TLS expires 29 seconds later. Existing keys/names
+are preserved, issuing key stays on the Mac, and scoped Mac CA is updated. Served
+leaf/profile and HTTPS handoff verification passed. Earlier device profiles still
+have the original January 4, 2027 expiry; the owner needs to install/trust the
+replacement public profile for the extended lifetime. No new device trial was run.
+
+After a stopped backup and controlled reboot, SSH returned in **25.1 seconds**
+and verified HTTPS in **46.5 seconds**. OpenCPN/V3D and both containers recovered
+automatically before a native viewer connected. Original objects, charts, indexes
+and shortcut were retained. Only window/canvas geometry changed; OpenCPN was
+maximized again at startup size 1600×900. The prior Mac SSH tunnel ended. Runtime
+release/images and container identities are unchanged. No hard power cut occurred.
+
+Manager tests added hidden `BENCH-FILES-MARK-01` and an invented three-point
+`BENCH-FILES-TRACK-01`. Mark round trip/persistence and track export passed.
+**Repeated track import is DEGRADED:** importing an existing track produced two
+UI entries; deleting one removed the stored track despite an entry still visible.
+It vanished on app restart. Restoring the exported GPX once recovered the track;
+a subsequent close/reopen and final backup verified one track/three points.
+Original routes and all original route points/links remain unchanged. Avoid
+reimporting/deleting apparent duplicates with owner data; cause is unresolved.
+
+Use [the file guide](opencpn-file-management.md) and `scripts/nav-exchange.py` for
+keyed-SSH GPX upload/download and `.bkp` download. Private configuration is
+`local/navigation-exchange.json`. Final object backup is
+`backups/opencpn/2026-12-05/BENCH-OBJECTS-2026-12-05-final.bkp`; it includes both
+routes, the mark and track, and all rows match the live database. The earlier
+non-final `.bkp` has no track and is failure evidence. Full preboot archive with
+renewed certs is `backups/opencpn/2026-12-05/opencpn-before-reboot-cert2028.tar.gz`,
+independently copied/hash-verified, mode 0600 and containing secrets. It predates
+the new mark/track, which are covered by the final object backup and GPX exports.
+
+Read [the test record](testing/2026-12-05-recovery-and-files.md) for results/limits.
+Raw evidence and rollback material are in ignored
+`local/validation/2026-12-05-recovery-files/`. Next: disposable backup restore/rollback
+and investigation of duplicate track import; layer operations remain untested.
+Clean reboot is proven, but hard power recovery, full-site WAN loss, restore and
+soak remain open. Earlier sections below are historical where superseded.
 
 ## Current operator checkpoint
 
@@ -204,11 +251,11 @@ Continue Step 05 using the existing runtime and checklist below.
 
 ## Next-session checklist
 
-The selected GPU service was left active/enabled, with OpenCPN visibly restored
-on workspace 1. Direct native TLS is the current release; the original Mac tunnel
-was retained only as fallback. Recheck live state on resume instead of assuming
-viewers/tunnels survived sleep. No host reboot or unattended campaign was started;
-an idle interval is not a soak test.
+The selected GPU service was left active/enabled after a successful clean host
+reboot, with OpenCPN maximized on workspace 1 at 1600×900. Direct native TLS is the
+current release; the legacy Mac tunnel ended during reboot. Recheck live state
+on resume instead of assuming viewers/tunnels survived sleep. No unattended
+campaign was started; an idle interval is not a soak test.
 
 1. Read both repositories' instructions/READMEs, this handoff and Git status.
    The current direct-native release/image is recorded above. Its base display
@@ -237,13 +284,16 @@ an idle interval is not a soak test.
    original and hidden import copy already exist; do not import more duplicates
    just to resume. Editing, export/import geometry, restart persistence and
    current Mac workflow feedback are recorded. Keep both routes inactive.
-5. The informal browser trial is owner-accepted; try other physical monitors
-   when needed. Use the GPX speed helper for affected exports. Continue
-   OpenCPN backup/restore, recovery, wider chart coverage and soak planning;
-   coordinate a recovery path before host reboot. qtVlm stays on hold.
-   Day/night function is checked, not nighttime readability. Full mobile/VPN,
-   site WAN-loss, combined operation and soak gates remain open. No feeds,
-   radar/AIS replay or physical outputs before the relevant gates.
+5. Read the recovery/file record and preserve the retained hidden mark/track.
+   Avoid importing an already-loaded track; duplicate deletion lost the stored
+   test track. Use verified GPX/object backups and the exchange helper. Next
+   recovery work is a disposable restore/rollback drill; do not repeat reboot
+   merely to resume. Chart coverage/preferences and further access checks are
+   owner-handled/deferred. The renewed device trust profile needs owner install.
+   qtVlm stays on hold. Day/night function is checked, not nighttime readability.
+   Full-site WAN loss, hard power recovery, broader clients, combined operation
+   and soak remain open. No feeds, radar/AIS replay or physical outputs before
+   the relevant gates.
 
 The owner already confirms the GPU result is much better in both clients, with
 TigerVNC perhaps slightly faster than Firefox. Do not repeat the graphics
@@ -270,6 +320,10 @@ or a new timed graphics comparison.
 | `local/validation/2026-12-05-direct-vnc/` | Native TLS/filter/resize evidence, source hashes, restart-after-close, desktop shortcut and workspace diagnosis |
 | `local/navigation-test-access.env`, `local/OPENCPN-ACCESS.md` | Preferred direct entries, usernames/profile/CA paths; the env file also contains the protected password |
 | `local/probe-access.json` | Legacy Mac tunnel endpoints/socket paths |
+| `local/validation/2026-12-05-recovery-files/` | Reboot/certificate checks, object snapshots, duplicate-track issue, GPX exports and final backup validation |
+| `local/navigation-exchange.json` | Inspected exchange path and desktop UID/GID for the keyed-SSH helper |
+| `backups/opencpn/2026-12-05/opencpn-before-reboot-cert2028.tar.gz` | Consistent preboot archive with renewed certificates; contains secrets; off-Pi hash verified |
+| `backups/opencpn/2026-12-05/BENCH-OBJECTS-2026-12-05-final.bkp` | Final manager backup including hidden mark/track; integrity and all object rows verified |
 
 These private files are intentionally not committed; they remain in this Mac
 workspace. The temporary GPU comparison tunnel was stopped after selection;
