@@ -5,9 +5,10 @@
 **qtVlm is on hold.** Continue OpenCPN only. The
 [follow-up record](testing/2026-12-05-opencpn-followup.md) covers the GPX speed
 workaround, focused isolated startup, adaptive display and direct private HTTPS.
-The current Mac monitor fills correctly at 2048×1182. Check other monitor sizes
-and collect informal iPad/iPhone connection feedback; the owner does not require
-the full mobile usability campaign for this trial.
+The current Mac monitor fills correctly at 2048×1182. The owner confirms the
+browser works great, scales perfectly and the certificate worked fine. The
+informal browser trial is accepted; the full mobile matrix is deferred. Other
+physical monitor sizes can be checked when used.
 
 Next OpenCPN work: review needed chart coverage/update policy, perform consistent
 backup/restore and rollback drills, verify recovery before a coordinated host

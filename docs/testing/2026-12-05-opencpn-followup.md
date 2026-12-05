@@ -86,10 +86,13 @@ temporary self-signed root and a matching server certificate, valid for 30 days;
 the signing key remains on the Mac. The optional Apple trust profile contains
 only the public root certificate, no management payload or private key.
 
-The owner has been given the private URL for an informal iPad/iPhone trial.
-Real mobile connection results remain pending at this checkpoint. Certificate
-trust prompts/installations are performed by the owner. Full client acceptance,
-VPN paths, IPv6, internal-CA migration and production authorization remain open.
+The owner tried the supplied browser URL and reports: **“that website works
+great ... it scales perfectly in the browser ... the certificate worked fine
+too.”** This accepts the requested informal browser trial. The reply did not
+identify which device/browser or whether the trust profile was installed; do not
+invent separate iPad/iPhone results or a trust-installation procedure performed.
+The full mobile matrix is deferred at the owner's request. VPN paths, IPv6,
+internal-CA migration and production authorization remain open.
 
 Private evidence and TLS material are under ignored
 `local/validation/2026-12-05-opencpn-followup/`; the saved access file contains

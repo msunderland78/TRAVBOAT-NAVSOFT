@@ -42,6 +42,8 @@ About → Certificate Trust Settings**, following
 expires after 30 days. Owner device trust actions and results are recorded separately.
 
 This is an informal mobile connection trial, not the full usability matrix.
+The owner reports the supplied browser URL works great, scales perfectly and
+the certificate worked fine; the response did not identify a specific device.
 See the [display/exchange guide](opencpn-display-and-exchange.md) and
 [follow-up evidence](testing/2026-12-05-opencpn-followup.md).
 

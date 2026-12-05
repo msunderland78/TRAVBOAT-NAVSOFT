@@ -32,8 +32,10 @@ of the Mac tunnel, using NGINX 1.28.3-2ubuntu1.14 and temporary private certific
 trust. Native VNC remains SSH-only. Both services are active/enabled, the distro
 NGINX service is masked, and raw VNC is not published. Browser URL and trust
 profile URL are in ignored `local/navigation-test-access.env`. Certificate trust
-is temporary (30 days); the owner's internal CA can sign later. The mobile trial
-URL has been sent; owner results remain pending at this checkpoint.
+is temporary (30 days); the owner's internal CA can sign later. The owner confirms
+the supplied website works great, scales perfectly in the browser and the
+certificate worked fine. This accepts the requested informal trial; the reply
+does not distinguish iPad from iPhone. Do not require the deferred full mobile matrix.
 
 Private evidence/selectors are indexed in
 `local/validation/2026-12-05-opencpn-followup/display-deployment.json`.
@@ -130,8 +132,8 @@ is not a soak test.
    original and hidden import copy already exist; do not import more duplicates
    just to resume. Editing, export/import geometry, restart persistence and
    current Mac workflow feedback are recorded. Keep both routes inactive.
-5. Collect the informal mobile connection result and try resizing on the owner's
-   other monitors. Use the GPX speed helper for affected exports. Continue
+5. The informal browser trial is owner-accepted; try other physical monitors
+   when needed. Use the GPX speed helper for affected exports. Continue
    OpenCPN backup/restore, recovery, wider chart coverage and soak planning;
    coordinate a recovery path before host reboot. qtVlm stays on hold.
    Day/night function is checked, not nighttime readability. Full mobile/VPN,
