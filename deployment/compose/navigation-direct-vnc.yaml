@@ -1,0 +1,46 @@
+# Native X509Plain plus the existing private browser bridge. No published ports.
+services:
+  opencpn-desktop:
+    extends:
+      file: deployment/compose/navigation.yaml
+      service: opencpn-desktop
+    build:
+      context: .
+      dockerfile: deployment/opencpn/Dockerfile.direct-vnc
+      args:
+        NAV_DIRECT_VNC_BASE: ${NAV_DIRECT_VNC_BASE:?Set the inspected display image}
+    environment:
+      NAV_RENDER_NODE: ${NAV_RENDER_NODE:?Set the inspected V3D render node}
+      NAV_REQUIRE_V3D: "1"
+      NAV_OPENCPN_OPENGL: "1"
+      NAV_DESKTOP_GEOMETRY: ${NAV_DESKTOP_GEOMETRY:-1600x900}
+      NAV_ACCEPT_RESIZE: "1"
+      NAV_DIRECT_VNC: "1"
+      NAV_DIRECT_VNC_USER: ${NAV_DIRECT_VNC_USER:?Set the dedicated bench login name}
+    devices:
+      - "${NAV_RENDER_NODE:?Set the inspected V3D render node}:${NAV_RENDER_NODE:?Set the inspected V3D render node}:rw"
+    group_add:
+      - "${NAV_RENDER_GID:?Set the inspected numeric render group}"
+    secrets: [direct-vnc-cert, direct-vnc-key, direct-vnc-users]
+  opencpn-web:
+    extends:
+      file: deployment/compose/navigation.yaml
+      service: opencpn-web
+
+networks:
+  bench:
+    internal: true
+
+secrets:
+  vnc-password:
+    file: ${NAV_VNC_PASSWORD_FILE:?Set the legacy VNC password file}
+  web-cert:
+    file: ${NAV_WEB_CERT_FILE:?Set the backend TLS certificate}
+  web-key:
+    file: ${NAV_WEB_KEY_FILE:?Set the backend TLS key}
+  direct-vnc-cert:
+    file: ${NAV_DIRECT_VNC_CERT_FILE:?Set the native TLS certificate}
+  direct-vnc-key:
+    file: ${NAV_DIRECT_VNC_KEY_FILE:?Set the native TLS key}
+  direct-vnc-users:
+    file: ${NAV_DIRECT_VNC_USERS_FILE:?Set the mode-0600 PAM password hash file}

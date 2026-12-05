@@ -53,6 +53,11 @@ is outside this scaffold.
 
 ## Display and portal
 
+The accepted bench now has [direct native TLS](direct-vnc.md) and private HTTPS
+access to the same OpenCPN desktop. The parent owns private host listeners and
+source filtering; the child owns native authentication and the internal browser
+bridge. This does not establish the future portal or WAN acceptance.
+
 `/navigation/` is the parent's proposed route. Choose a tested launch/link/proxy
 strategy after verifying the application's display transport, authentication,
 URL-prefix support, session ownership, and graphics performance. Browser, VNC,

@@ -1,0 +1,12 @@
+# Small authentication/launcher layer; preserve the inspected V3D image.
+ARG NAV_DIRECT_VNC_BASE
+FROM ${NAV_DIRECT_VNC_BASE}
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpam-pwdfile=1.0-1build1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY deployment/desktop/navigation.pam /etc/pam.d/navigation
+COPY deployment/desktop/start-desktop.sh deployment/desktop/desktop-health.sh /usr/local/bin/
+RUN chmod 644 /etc/pam.d/navigation \
+    && chmod 755 /usr/local/bin/start-desktop.sh /usr/local/bin/desktop-health.sh
+USER 1000:1000

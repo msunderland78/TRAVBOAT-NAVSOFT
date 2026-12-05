@@ -1,7 +1,16 @@
 # OpenCPN deployment and bench record
 
-**Current runtime: V3D GPU bench.** The final section records the selected image,
-settings and limits; earlier deployment and CPU comparisons below are retained
+Latest access layer: [direct native TLS](../../docs/direct-vnc.md), with
+[2026-12-05 evidence](../../docs/testing/2026-12-05-direct-vnc.md). Selected image
+`sha256:825b80e77ac07b49201417ddb9f2f44c0a4af879f71cbe7414d6421fb53d3e96`
+adds only a pinned PAM module and launcher/health changes to the display image.
+The primary VNC server accepts X509Plain; the internal browser bridge shares its
+X display. Both access paths preserve actual V3D rendering. The earlier runtime
+checkpoints below remain historical.
+
+**Current runtime: V3D GPU bench with the direct TLS access layer above.**
+The sections below record graphics settings and limits; deployment and CPU
+comparisons are retained
 as historical evidence and the software rollback baseline.
 
 

@@ -1,8 +1,48 @@
 # Navigation session handoff
 
-Updated: 2026-12-05. One browser login implemented and owner-confirmed.
+Updated: 2026-12-05. Direct native TLS implemented and owner-confirmed.
 
-## OpenCPN-only continuation
+## Direct native TLS checkpoint
+
+Native TigerVNC now connects directly without SSH, restricted to
+`192.168.0.0/16` on private TCP 5901. X509Plain verifies the certificate and checks
+the full owner-selected BOATPI5 username/password. The owner confirms **“Opens
+and fills the window.”** The actual Mac viewer shows the chart at 2048×1182.
+The saved Mac default selects this entry, the scoped bench CA and remote resizing;
+no password is stored in that profile. See [direct access](direct-vnc.md) and
+[deployment evidence](testing/2026-12-05-direct-vnc.md).
+
+Selected desktop image is now
+`sha256:825b80e77ac07b49201417ddb9f2f44c0a4af879f71cbe7414d6421fb53d3e96`,
+release `direct-vnc-20261205`, using `navigation-direct-vnc.yaml`. It adds only
+Noble ARM64 `libpam-pwdfile=1.0-1build1` and launcher/health/PAM changes to the
+previous display image. The primary Xtigervnc serves native TLS through a private
+Unix socket; the existing x0vncserver shares that display for the internal browser
+and legacy SSH endpoint. The browser/SSH bridge does not resize; use the direct
+native viewer for resizing and browser local scaling. Graphics/application
+packages/settings, device permissions and the web image are preserved.
+
+Parent `navigation-vnc.socket` is active/enabled with a socket-activated
+unprivileged proxy. TLS identity, full-password positive/negative tests, actual
+CIDR allow/deny, arbitrary resizing, browser single-login/framebuffer and route/
+chart persistence pass. The owner-confirmed iPad workflow remains accepted;
+physical iPad/iPhone use was not repeated in this change. Existing web/helper
+services are active. All marine feeds/replay/outputs remain disabled.
+
+Raw evidence, source hashes and the previous Mac default are under ignored
+`local/validation/2026-12-05-direct-vnc/`. Current endpoints/profile are indexed
+by `local/navigation-test-access.env`. The host private
+`config/direct-vnc-before-20261205/` retains old selectors/settings and a stopped
+HOME backup. Initial deployment hit an internal port collision and automatically
+rolled back; isolated diagnosis and `-rfbport -1` corrected it before successful
+selection. The successful startup took 16.7 seconds. Temporary test tunnels are
+stopped; the original user tunnel remains available as a legacy fallback.
+Do not redeploy merely because later documentation commits differ from the
+release name. Host reboot, restore, soak, wider monitors and internal-CA renewal
+remain open. qtVlm stays on hold.
+
+
+## Earlier OpenCPN browser/display checkpoint
 
 The owner has put qtVlm on hold. Continue OpenCPN, adaptive monitor sizing and
 informal iPad/iPhone browser use. Do not require the full mobile usability matrix
@@ -29,7 +69,7 @@ one resizing viewer; mobile/secondary browsers use `resize=scale`.
 
 Parent `navigation-web.service` now provides direct private HTTPS, independent
 of the Mac tunnel, using NGINX 1.28.3-2ubuntu1.14 and temporary private certificate
-trust. Native VNC remains SSH-only. Both services are active/enabled, the distro
+trust. At that checkpoint native VNC remained SSH-only; the direct TLS section above supersedes it. Both services are active/enabled, the distro
 NGINX service is masked, and raw VNC is not published. Browser URL and trust
 profile URL are in ignored `local/navigation-test-access.env`. Certificate trust
 is temporary (30 days); the owner's internal CA can sign later. The owner confirms
@@ -45,7 +85,7 @@ confirms OpenCPN opens without a second prompt; the reply did not distinguish
 iPad from Firefox. Automatic connection and local scaling are defaults. A new
 owner-only Unix helper serves authenticated, non-cacheable mandatory settings;
 the VNC destination is pinned so URL overrides cannot redirect the credential.
-Native VNC still uses its password through SSH. See the
+The legacy SSH endpoint remains available; direct native TLS now checks the full password. See the
 [single-login record](testing/2026-12-05-single-login.md).
 The owner explicitly authorized this reuse. Both new-password access paths pass,
 the old VNC password fails, and HTTPS rejects a wrong tail with the correct first
@@ -131,17 +171,20 @@ complete; no host reboot or unattended campaign was started. An idle interval
 is not a soak test.
 
 1. Read both repositories' instructions/READMEs, this handoff and Git status.
-   The deployed display source is `d3c6cf1db30c4e8bcb6214e709130eb7668f90eb`,
-   layered on the prior V3D image. Later documentation does not imply redeployment.
-2. Reconnect using the existing Mac access settings. Native VNC is
+   The current direct-native release/image is recorded above. Its base display
+   source is `d3c6cf1db30c4e8bcb6214e709130eb7668f90eb`. Later documentation
+   does not imply redeployment.
+2. Prefer the configured direct TigerVNC default or direct private HTTPS; neither
+   needs the Mac tunnel. The legacy tunnel endpoints remain: native VNC is
    `127.0.0.1::15901`; Firefox is `https://localhost:16443/vnc.html`.
    The shared password is saved in ignored mode-0600
    `local/navigation-test-access.env`. The Mac tunnel may end during sleep or
    shutdown; if needed run `python3 scripts/nav-tunnel.py`, retaining key SSH
    and certificate/host-key verification. Do not create a duplicate listener.
-   Native access still needs the tunnel; direct private HTTPS does not. Clients
+   Only those localhost fallback addresses need the tunnel. Clients
    share one resizable desktop; local browser scaling does not change its
-   resolution. Close the viewer to disconnect, not the Xfce session.
+   resolution. Use direct native TLS for remote resizing; the legacy SSH
+   bridge does not resize. Close the viewer to disconnect, not the Xfce session.
 3. Check the existing service/health and current app window without restarting
    them. Preserve V3D, compositor-off and cached-pan-off settings below. Never
    start the retained software/proof stacks on the active sockets. The owner

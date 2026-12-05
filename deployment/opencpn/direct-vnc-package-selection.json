@@ -1,0 +1,23 @@
+{
+  "verified_on": "2026-12-05",
+  "purpose": "Non-root full-password PAM authentication for native TigerVNC X509Plain",
+  "base_image_id": "sha256:a051d4d2ac168dbff107a038e6f191804371933df74b284889bcf8050ea514a5",
+  "package": "libpam-pwdfile",
+  "version": "1.0-1build1",
+  "architecture": "arm64",
+  "distribution": "Ubuntu 24.04 noble/universe",
+  "sha256": "ce83aabbf5483d1747ae354b9473b5838d9261ac90ff727ffe1c52859d094e84",
+  "deb_bytes": 11704,
+  "dependencies": ["libc6 (>= 2.17)", "libpam0g (>= 1.1.0)"],
+  "selection_evidence": "Signed APT indexes, simulated installation, verified downloaded package hash/copyright, built image package-manifest comparison",
+  "package_changes": "Only this package added; no existing package upgraded, removed or replaced",
+  "licenses": "PAM permissive license with GPL alternative; bundled Public Domain and Beer-Ware revision 42 notices retained in /usr/share/doc/libpam-pwdfile/copyright",
+  "sources": [
+    "https://packages.ubuntu.com/en/noble/libpam-pwdfile",
+    "https://github.com/tiwe-de/libpam-pwdfile",
+    "https://ports.ubuntu.com/ubuntu-ports/pool/universe/libp/libpam-pwdfile/libpam-pwdfile_1.0-1build1_arm64.deb",
+    "https://tigervnc.org/doc/Xvnc.html",
+    "https://tigervnc.org/doc/x0vncserver.html",
+    "https://tigervnc.org/doc/vncviewer.html"
+  ]
+}

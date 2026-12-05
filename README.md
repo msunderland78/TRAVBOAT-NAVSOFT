@@ -1,5 +1,10 @@
 # TRAVBOAT-NAVSOFT — OpenCPN and qtVlm
 
+Direct native TigerVNC now also works without SSH: verified TLS, full-password
+login, and source access limited to `192.168.0.0/16`. The owner confirms OpenCPN
+opens and fills the maximized window. The Mac default is configured; see the
+[direct access guide](docs/direct-vnc.md) and [record](docs/testing/2026-12-05-direct-vnc.md).
+
 Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, as the
 navigation application within the larger **TRAVBOAT-OVERALL** boat system.
 Both applications remain in scope.
@@ -43,11 +48,11 @@ just to resume testing. All navigation inputs remain disabled.
 
 The usual TigerVNC and Firefox URLs/password are saved in ignored mode-0600
 `local/navigation-test-access.env`, including the new direct private browser URL.
-If the Mac SSH tunnel ended during sleep or
+Direct native TLS and private HTTPS work without the Mac tunnel. For the legacy
+localhost fallback only, if the Mac SSH tunnel ended during sleep or
 shutdown, use `python3 scripts/nav-tunnel.py` as described in
-[Mac access](docs/mac-vnc.md). Direct HTTPS does not need the Mac tunnel. Both
-paths reach the same desktop. Close the
-viewer to disconnect; do not log out of Xfce. No overnight soak or unattended
+[Mac access](docs/mac-vnc.md). Direct and legacy paths reach the same desktop.
+Close the viewer to disconnect; do not log out of Xfce. No overnight soak or unattended
 test campaign has been started.
 
 Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)

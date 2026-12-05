@@ -13,6 +13,12 @@ handoff and default local scaling. The owner confirms no second prompt; see the
 trial is accepted; the full mobile matrix is deferred. Other
 physical monitor sizes can be checked when used.
 
+Direct native TLS is implemented and owner-confirmed, restricted to the requested
+192.168/16 source range. Full-password/certificate/filtering/resize tests pass;
+see [native access evidence](testing/2026-12-05-direct-vnc.md). The browser bridge
+also passes protocol/framebuffer regression; wider physical-device/performance
+checks remain open. Move both native and browser trust to the internal CA.
+
 Next OpenCPN work: review needed chart coverage/update policy, perform consistent
 backup/restore and rollback drills, verify recovery before a coordinated host
 reboot, then run a scoped OpenCPN soak. Full-site WAN-loss and both VPN paths are

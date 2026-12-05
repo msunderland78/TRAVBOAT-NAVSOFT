@@ -1,0 +1,3 @@
+# Dedicated bench credentials, readable only by the desktop UID.
+auth required pam_pwdfile.so pwdfile=/run/secrets/direct-vnc-users
+account required pam_permit.so

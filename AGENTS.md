@@ -1,5 +1,17 @@
 # Working on TRAVBOAT-NAVSOFT
 
+## Direct native access update — 2026-12-05
+
+Read `docs/direct-vnc.md` and the handoff before display/access changes. The owner
+approved native TLS without SSH, restricted to `192.168.0.0/16`, and confirms
+OpenCPN opens/fills the maximized window. The selected direct-native image/release
+is recorded in the handoff. It preserves V3D and adds only a pinned PAM module.
+Primary Xtigervnc uses X509Plain/full-password authentication; x0vncserver shares
+its display for the internal browser/legacy SSH endpoint. Only direct native
+access resizes; browsers scale locally. Parent owns the socket-activated TCP
+proxy/filter. The Mac default uses direct access and scoped CA trust without a
+saved password; legacy localhost instructions below remain fallback context.
+
 ## Start here
 
 Read `docs/handoff.md`, `README.md`, and `git status` at the start of each session.

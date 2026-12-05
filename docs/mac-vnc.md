@@ -1,5 +1,11 @@
 # MacBook VNC setup for the navigation bench
 
+The preferred native path is now **direct X509Plain TLS**, without an SSH tunnel.
+The installed Mac viewer's default selects it, using a scoped trusted CA and the
+full BOATPI5 username/password. The owner confirms it opens and fills the window
+at 2048×1182. See [direct access and rollback](direct-vnc.md). The localhost SSH
+instructions below remain a fallback; that secondary endpoint no longer resizes.
+
 The same login now opens the OpenCPN bench with Traverse City charts. The initial
 Step 03/04 desktop proof is stopped and retained; current test URLs/password
 remain in the private environment file described below.
@@ -19,7 +25,8 @@ sleep/shutdown, restart it from this repository with `python3 scripts/nav-tunnel
 if it is still running, use it rather than starting a duplicate. These localhost
 addresses reach BOATPI5 through SSH, not a Mac-hosted navigation application.
 
-The shared session starts at 1600×900 and now accepts resizing. Mac TigerVNC
+The shared session starts at 1600×900 and accepts resizing through the direct
+native TLS endpoint. Mac TigerVNC
 1.16.2 has `RemoteResize` on by default: reconnect, then maximize the viewer.
 The tested desktop expanded to 2048×1182 with no gray margins. Other monitor
 dimensions still need owner verification. Keep secondary/mobile viewers on
