@@ -1,80 +1,118 @@
 # TRAVBOAT-NAVSOFT — OpenCPN and qtVlm
 
-Direct native TigerVNC now also works without SSH: verified TLS, full-password
-login, and source access limited to `192.168.0.0/16`. The owner confirms OpenCPN
-opens and fills the maximized window. The Mac default is configured; see the
-[direct access guide](docs/direct-vnc.md) and [record](docs/testing/2026-12-05-direct-vnc.md).
+Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, within
+**TRAVBOAT-OVERALL**. **Current checkpoint: 2026-12-05.** OpenCPN 5.14.2 runs with
+V3D GPU rendering, Traverse City charts and persistent routes. **qtVlm is on hold**
+at the owner's request. All navigation feeds, replay and physical outputs remain
+disabled; software and boat acceptance are still open.
 
-Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, as the
-navigation application within the larger **TRAVBOAT-OVERALL** boat system.
-Both applications remain in scope.
+## Open OpenCPN
 
-**Status: OpenCPN 5.14.2 now renders Traverse City charts with BOATPI5’s V3D GPU.**
-The [application bench record](deployment/opencpn/README.md) captures verified
-About-dialog version, ENC rendering, isolated inputs and chart/view persistence
-after container recreation. Ubuntu 24.04 is selected for this application
-container after the 26.04 app startup stalled; the host remains 26.04.1.
-The owner confirms reliable Mac TigerVNC/Firefox access and ten-minute unsaved
-session continuity. The app works in both clients, but the owner rates it 7–8/10
-with sluggish pan/zoom on the software baseline. V3D now passes focused chart/
-recreation tests with lower CPU use and quicker panning. The owner confirms
-both clients are much better with V3D, with TigerVNC perhaps slightly faster
-than Firefox. Route editing/export/import and restart persistence have now been
-tested; the owner rates the current Mac workflow 5/5. GPX planned-speed loss now
-has a tested explicit-speed workaround. Focused offline startup passes, native
-VNC can resize to the monitor, and private HTTPS permits mobile browser access
-without device SSH tunnels. Full acceptance remains open.
-The owner confirms iPad use works well. The private entry now uses port **7843**,
-one full-password HTTPS login and automatic VNC connection, with local scaling
-by default. The owner confirms no second prompt. Plain bookmarks need no resize
-query. See the [single-login record](docs/testing/2026-12-05-single-login.md).
-**qtVlm is on hold at the owner's request.**
+Both preferred paths work **without an SSH tunnel** and show the **same desktop**.
+Use a network with a route to BOATPI5. The address forms below are placeholders;
+copy the exact current values from ignored `local/navigation-test-access.env`.
+The readable `local/OPENCPN-ACCESS.md` quick reference has the live connection
+addresses and username, without the password. These local files are not in Gitea.
+
+| Client | Connection | Login and display behavior |
+| --- | --- | --- |
+| **TigerVNC on the Mac** | Open the installed viewer; its saved default is configured. `DIRECT_NATIVE_VNC_SERVER` has the explicit-port form `<BOATPI5_IP>::5901`. | BOATPI5 username and full password; verified X509Plain TLS. Maximize to resize the remote desktop. Native sources are restricted to `192.168.0.0/16`. |
+| **Browser on Mac, iPad or iPhone** | Open `DIRECT_BROWSER_URL`, of the form `https://<BOATPI5_IP>:7843/`. | One HTTPS username/full-password login, then automatic VNC connection. Local scaling is the default; no query string or second VNC prompt is needed. |
+
+The login username is saved as `DIRECT_NATIVE_VNC_USERNAME` /
+`DIRECT_BROWSER_USERNAME`; the owner selected the same full password as
+`BOATPI5_PASSWORD` in the parent's ignored `GLOBAL.env`. Never put passwords in
+URLs or committed documentation. The native profile does not save the password.
+
+For TigerVNC, the **double colon** specifies port 5901. If its saved default is
+missing, use **Load** to open `local/BOATPI5-OpenCPN.tigervnc`; the profile uses
+`X509Plain`, `RemoteResize=1`, shared access and scoped trust from
+`local/boatpi5-bench-ca.pem`. Another computer needs its own profile and the public
+bench CA, with paths adapted to that computer. See [native setup](docs/direct-vnc.md).
+
+The browser uses port **7843**, not 443. The accepted temporary self-signed/private
+bench certificate works on the owner's iPad; a public trust profile is indexed by
+`DIRECT_BROWSER_TRUST_PROFILE` if needed. Both direct paths use temporary 30-day
+trust, to be renewed/replaced with the owner's internal CA. Keep certificate
+verification enabled. See [browser and Mac access](docs/mac-vnc.md).
+
+The current Mac monitor was verified at **2048×1182**, filling the viewer without
+gray margins. Keep one native viewer controlling desktop size; secondary/mobile
+browsers scale the shared desktop locally. Different screen proportions can leave
+margins, and UI/font size is separate from desktop resolution. Other monitors and
+iPhone use still need confirmation; the informal iPad trial is accepted.
+
+### Reopen or restore the window
+
+- **Closed OpenCPN:** double-click the **OpenCPN** icon on the remote desktop.
+  The persistent shortcut launches it with the existing bench settings.
+- **Minimized OpenCPN:** click **OpenCPN 5.14.2** in the top panel, next to
+  **Applications**. The desktop shortcut does nothing while the app is running.
+- **No OpenCPN task button:** select **workspace 1** using the leftmost workspace
+  box near the top-right, then click the task button. Today's apparent missing
+  window was minimized on workspace 1 while workspace 3 was selected.
+- **Finished using it:** close the viewer or browser tab. Do not log out of Xfce;
+  all clients share its running application, windows and selected workspace.
+
+Restarting the desktop container after the owner manually closed OpenCPN
+relaunched it and returned health in **11.7 seconds**. This verifies startup after
+container restart; it does not mean a manually closed app immediately relaunches
+or that host reboot recovery has been tested.
+
+### Legacy SSH fallback
+
+Use only if the direct paths are unavailable or deliberately testing the fallback.
+From this repository, run `python3 scripts/nav-tunnel.py` and leave it running;
+do not start a duplicate tunnel. Then use TigerVNC `127.0.0.1::15901` or Firefox
+`https://localhost:16443/vnc.html`, with their saved access/trust details. **Only
+these localhost addresses need the Mac tunnel.** The legacy VNC bridge checks
+only the first eight password characters and cannot resize the desktop; its
+transport is protected by SSH. The direct browser's automatic login handoff does
+not apply to the localhost browser. See [fallback instructions](docs/mac-vnc.md#connect-through-the-existing-ssh-key).
+
+## What was completed on 2026-12-05
+
+| Work | Result and evidence |
+| --- | --- |
+| OpenCPN/V3D bench | OpenCPN 5.14.2, Ubuntu 24.04 ARM64 userspace, TigerVNC 1.16.2, Mesa 25.2.8 and actual V3D 7.1.10.2. Host remains Ubuntu 26.04.1. Both Mac clients improved; TigerVNC perhaps slightly faster. [Bench record](deployment/opencpn/README.md). |
+| Five-waypoint route | `BENCH-OPENCPN-01` edit/save/export/import geometry and app/container persistence passed. Owner rated the Mac workflow **5/5**. Original visible; import copy hidden; both inactive at 5 knots. [Route record](docs/testing/2026-12-05-route-workflow.md). |
+| GPX speed workaround | Stock export omits a 5-knot planned speed; import used the 6-knot default. The retained copy was corrected. A helper writes explicit speed into a separate GPX; check every affected import. [Exchange guide](docs/opencpn-display-and-exchange.md). |
+| Focused offline startup | Charts/routes survived startup with external container TCP/DNS unavailable. Full-site WAN-loss remains untested. [Follow-up](docs/testing/2026-12-05-opencpn-followup.md). |
+| Resizing and mobile browser | Native resize filled the current Mac window; local browser scaling and certificate use accepted on iPad. Full mobile matrix deferred at the owner's request. [Follow-up](docs/testing/2026-12-05-opencpn-followup.md). |
+| Browser cleanup | HTTPS moved to 7843, full-password login enabled, scale/autoconnect defaults and in-memory VNC handoff added. Owner confirmed no second prompt. [Single-login record](docs/testing/2026-12-05-single-login.md). |
+| Direct secure TigerVNC | Verified certificate/full-password login, requested `192.168.0.0/16` restriction, resizing and browser regression checks. Owner confirmed it opens and fills the window. [Native record](docs/testing/2026-12-05-direct-vnc.md). |
+| Desktop operation/recovery | Restart after manual app close passed; persistent shortcut installed; minimized window recovered by switching workspace and using the taskbar. [Handoff](docs/handoff.md). |
+| Repository attribution | Owner-approved shared co-authorship repair and future commit-helper policy recorded; Git identities preserved. [Operations](docs/operations.md#git-and-attribution). |
 
 ## Resume next session
 
-The OpenCPN GPU bench is running with the tested settings. On 2026-12-05 the Mac
-tunnel/viewers were reopened and the five-waypoint `BENCH-OPENCPN-01` route was
-edited, exported/reimported and verified across application/container restarts.
-The owner reports 5/5 and working properly. See the
-[route workflow record](docs/testing/2026-12-05-route-workflow.md).
-Start with the
-[handoff and next-session checklist](docs/handoff.md#next-session-checklist),
-then continue **OpenCPN monitor sizing, informal mobile connection checks and
-remaining recovery/chart work**. The [follow-up record](docs/testing/2026-12-05-opencpn-followup.md)
-describes the GPX workaround, isolated startup and display/HTTPS tests. The owner
-requested simple iPad/iPhone connection trials rather than the full mobile matrix.
-Do not rebuild or restart the working desktop
-just to resume testing. All navigation inputs remain disabled.
+Read [AGENTS.md](AGENTS.md), the [handoff checklist](docs/handoff.md#next-session-checklist)
+and `git status`. **Resume the existing desktop; do not rebuild or restart just
+to reconnect.** The selected release is `direct-vnc-20261205`, using
+`deployment/compose/navigation-direct-vnc.yaml`; exact runtime image IDs and
+rollback/evidence locations are in the handoff. A newer documentation commit does
+not imply a runtime deployment.
 
-The usual TigerVNC and Firefox URLs/password are saved in ignored mode-0600
-`local/navigation-test-access.env`, including the new direct private browser URL.
-Direct native TLS and private HTTPS work without the Mac tunnel. For the legacy
-localhost fallback only, if the Mac SSH tunnel ended during sleep or
-shutdown, use `python3 scripts/nav-tunnel.py` as described in
-[Mac access](docs/mac-vnc.md). Direct and legacy paths reach the same desktop.
-Close the viewer to disconnect; do not log out of Xfce. No overnight soak or unattended
-test campaign has been started.
+Continue OpenCPN chart coverage/update planning, consistent backup/restore and
+rollback drills, coordinated reboot/recovery, and a scoped soak. Check iPhone or
+additional monitors when used; migrate temporary trust to the internal CA. Existing
+VPN routes and full-site WAN-loss remain separate checks. No unattended soak has
+been started. qtVlm stays deferred; it remains in the eventual project scope.
 
-Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)
-to do the work in order and record results with its
-[test-record template](docs/testing/test-record-template.md). First prove both
-applications are usable, stable, recoverable and available offline on the bench.
-Synthetic/replay input testing follows software acceptance; **actual navigation
-data and boat integration are the final stage**.
+Use the [workbook](docs/implementation-workbook.md) and [roadmap](docs/roadmap.md)
+for remaining gates. Synthetic/replay input follows software acceptance; **actual
+navigation data and boat integration are the final stage**.
 
 | Item | Established context |
 | --- | --- |
 | Gitea repository | [sundema/TRAVBOAT-NAVSOFT](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT) |
 | Workspace path | `PROJECTS/OpenCPN-qtVlm` beneath the overall repository |
 | Registry identity | `navigation`; proposed portal route `/navigation/` |
-| Primary host | BOATPI5: Raspberry Pi 5, 16 GB RAM, Ubuntu Server 26.04 |
-| Host tooling | Docker and Docker Compose configured; workstation SSH public-key access available |
-| Evidence | Directly inspected 2026-12-04: Pi 5, Ubuntu 26.04.1, Engine 29.10.1, Compose 5.8.1, NVMe |
+| Primary host | BOATPI5: Raspberry Pi 5 Model B Rev 1.1, 16 GB RAM, Ubuntu 26.04.1 ARM64, NVMe |
+| Host tooling | Docker 29.10.1, Compose 5.8.1, workstation SSH public-key access |
 | Synchronization | Independent Git history; push to Gitea only. The owner manages GitHub synchronization. |
 
-Start each session with [the handoff](docs/handoff.md), [AGENTS.md](AGENTS.md),
-and `git status`. Use the official spelling **qtVlm**, with a lowercase `l`
-(ell) after the capital `V`.
+Use the official spelling **qtVlm**, with a lowercase `l` (ell) after the capital `V`.
 
 ## Place in the boat system
 
@@ -119,13 +157,14 @@ clone, use the same paths in that Gitea repository.
 | [Architecture](../../docs/architecture.md), [integration](../../docs/integration.md), [contracts](../../contracts/README.md) | Shared infrastructure, ownership, data quality and interface conventions |
 | [Roadmap](../../docs/roadmap.md), [Pi commissioning](../../docs/operations/pi-commissioning.md) | Whole-system open work and host acceptance |
 | [ADR 0001](../../docs/decisions/0001-repository-boundaries.md), [ADR 0002](../../docs/decisions/0002-cerbo-node-red-runtime.md), [ADR 0003](../../docs/decisions/0003-shared-signal-k-integration.md), [ADR 0004](../../docs/decisions/0004-navigation-bench-access.md) | Independent repositories, Cerbo Node-RED, shared Signal K, navigation access/GPU boundary |
+| [ADR 0005](../../docs/decisions/0005-navigation-private-https-bench.md), [ADR 0006](../../docs/decisions/0006-navigation-native-tls.md) | Private HTTPS single-login entry and direct native TLS/filtering |
 | [Git and secrets](../../docs/operations/git-and-secrets.md), [AI attribution](../../docs/operations/ai-attribution.md) | Credentials, workstation Git recovery, CODEX identity |
 
 ## Layout
 
 ```text
 AGENTS.md                    Navigation-specific working instructions
-README.md                    Project scope and parent context
+README.md                    Current status, access instructions and project scope
 Deploy OpenCPN on Ubuntu Webtop.txt
                              Owner-supplied reference; unchanged, unverified
 config/                      Safe application configuration templates
@@ -136,7 +175,7 @@ deployment/
 docs/
   deployment-plan.md         Researched design, phases, and acceptance matrix
   implementation-workbook.md Ordered actions, commands, tests, gates and diagnosis
-  testing/                   Test-record template and future sanitized results
+  testing/                   Dated sanitized results and test-record template
   handoff.md                 Current state and next work
   integration.md             Navigation inputs, outputs, and ownership
   roadmap.md                 Deployment phases and unresolved choices
@@ -149,11 +188,13 @@ logs/ backups/ tmp/           Ignored operational files
 ```
 
 `deployment/desktop/` and `deployment/compose/desktop-probe.yaml` now contain
-the tested disposable proof. SSH forwards private Unix sockets; no Pi TCP ports
-or navigation devices are exposed. `deployment/compose/navigation-v3d.yaml`
-selects OpenCPN with its own persistent HOME, read-only charts and one scoped
-GPU render node. The software `navigation.yaml` baseline and empty proof are
-stopped and retained for rollback.
+the stopped disposable proof. The current
+`deployment/compose/navigation-direct-vnc.yaml` selects OpenCPN with persistent
+HOME, read-only charts and one scoped GPU render node. The parent provides private
+TLS 5901 and HTTPS 7843 listeners; Docker publishes no ports. Earlier
+display/V3D image layers and the `navigation-v3d.yaml` profile are retained.
+The software `navigation.yaml` baseline and empty proof are stopped and retained
+for rollback.
 
 ## Working locally
 
@@ -164,9 +205,9 @@ make bootstrap    # Create missing ignored local directories only
 make check        # Check repository boundary, documentation links, and exclusions
 ```
 
-Continue Step 05 of the
-[workbook](docs/implementation-workbook.md): OpenCPN chart/route work on Mac
-TigerVNC and Firefox. Broader Step 03/04 client acceptance remains open.
+Continue the OpenCPN work listed above and record evidence in the
+[workbook](docs/implementation-workbook.md). The route exercise is complete for
+the scoped Mac bench; broader software, client and recovery acceptance remains open.
 Keep the [high-level plan](docs/deployment-plan.md) as design context.
 [The supplied guide](<Deploy OpenCPN on Ubuntu Webtop.txt>) remains a Gemini
 reference. Its Webtop/RDP/VNC examples are research inputs, not approved

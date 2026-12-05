@@ -17,6 +17,12 @@ banner. No password is saved in the viewer configuration.
 Private connection details are in `local/navigation-test-access.env`. A separate
 `local/BOATPI5-OpenCPN.tigervnc` profile can be loaded using TigerVNC's **Load**
 button; macOS did not initially associate this extension with the viewer.
+The saved `DIRECT_NATIVE_VNC_SERVER` uses `<BOATPI5_IP>::5901`; the double colon
+specifies an explicit port. `DIRECT_NATIVE_VNC_USERNAME` records the login name.
+For a copyable local reference, see ignored `local/OPENCPN-ACCESS.md`.
+[Desktop operation](mac-vnc.md#desktop-quick-launch) covers reopening the app,
+restoring a minimized window and finding it on workspace 1.
+
 The default file is `~/.config/tigervnc/default.tigervnc`, with its previous SSH
 configuration backed up in the private evidence directory. Certificate trust is
 scoped to `local/boatpi5-bench-ca.pem`; hostname/IP and chain verification remain

@@ -2,16 +2,21 @@
 
 Prepared: 2026-12-04. **Implementation in progress; OpenCPN V3D bench running.**
 
-Current evidence: [2026-12-04 bench record](testing/2026-12-04-desktop-probe.md).
-MacBook VNC/Firefox continuity is owner-confirmed; broader client acceptance
-remains open. The sequence and later gates remain in force.
+Current evidence is indexed by the [handoff](handoff.md) and
+[README checkpoint](../README.md#what-was-completed-on-2026-12-05). OpenCPN's Mac
+route workflow is rated 5/5, current monitor resizing is accepted, and the owner
+confirms informal iPad browser use. Broader software/client acceptance remains open.
 
 2026-12-05 owner scope update: postpone qtVlm and continue OpenCPN independently.
-The [latest follow-up](testing/2026-12-05-opencpn-followup.md) records the GPX speed
-workaround, isolated chart startup, adaptive display and direct private HTTPS.
-The requested iPad/iPhone trial is connection/informal use, not the full mobile
-usability matrix. Do not hold that trial behind every client test; keep the
-broader software/recovery gates explicitly open and all feeds disabled.
+The [follow-up](testing/2026-12-05-opencpn-followup.md) records the GPX speed
+workaround, isolated chart startup, adaptive display and private HTTPS. The
+[single-login record](testing/2026-12-05-single-login.md) and
+[direct-native record](testing/2026-12-05-direct-vnc.md) supersede the earlier
+SSH-only/two-prompt access flow. Native TLS 5901 and HTTPS 7843 both work without
+SSH; the current access instructions are in the [README](../README.md#open-opencpn).
+The requested iPad/iPhone scope is connection/informal use, not the full mobile
+usability matrix. iPad is accepted for that scope; iPhone remains unconfirmed.
+Keep the broader software/recovery gates open and all feeds disabled.
 
 This is the working procedure for turning the [high-level design](deployment-plan.md)
 into a usable OpenCPN and qtVlm installation. Use the design for the reasons behind
@@ -24,9 +29,10 @@ Steps 00–02 now have a Mac-only disposable-proof baseline and Step 03 has
 server/protocol evidence. Runnable desktop assets and private installation
 settings exist. Human client acceptance and the broader route/recovery matrix
 remain open. The owner's Mac-first, single-operator scope now has an accepted
-VNC/browser transport for Step 05. As allowed by the Step 04 exit, missing iPad
-and observer capabilities are explicitly blocked and optional RDP deferred in
-the dated record. This scoped progression is not full G1 or release acceptance.
+VNC/browser transport for Step 05, now extended by accepted informal iPad use.
+Full mobile/observer capabilities are still open and optional RDP is deferred;
+the earlier record's unavailable-iPad condition is historical. This scoped
+progression is not full G1 or release acceptance.
 Commands for later steps remain future procedures until separately evidenced.
 
 ## 1. How to use this workbook
@@ -68,15 +74,15 @@ See the dated record for failures, fixes and remaining client tests.
 | --- | --- | --- | --- |
 | 00 | Agree test scope and prepare records | Client/task matrix and no-feed boundary recorded | PASS for single-operator Mac bench; NOAA Traverse City charts prepared; GRIB/polar pending |
 | 01 | Read-only BOATPI5 inventory | G0: actual platform, capacity, ports, storage and recovery access known | PASS for disposable bench subset; VPN/onsite recovery pending |
-| 02 | Prepare isolated bench storage and access | Paths, ownership, network restrictions and private settings checked | PASS for isolated socket/SSH proof |
+| 02 | Prepare isolated bench storage and access | Paths, ownership, network restrictions and private settings checked | PASS for scoped bench: private Unix sockets, direct native TLS and authenticated private HTTPS; wider integration open |
 | 03 | Build one persistent desktop proof | Desktop starts at boot, native/browser reach the same session | DEGRADED: native/browser ten-minute continuity passes; host boot pending |
-| 04 | Compare desktop protocols and interaction | G1: usable desktop transport selected; RDP result recorded | Mac single-operator transport accepted for Step 05; full G1 open: iPad/observer blocked, optional RDP deferred |
-| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | IN PROGRESS: [OpenCPN 5.14.2 bench](../deployment/opencpn/README.md) deployed; Traverse City ENCs and chart/view recreation pass; V3D rendering/recreation pass; owner confirms both Mac clients much better with V3D (TigerVNC perhaps slightly faster); route work and formal workflow ratings open |
-| 06 | Install and test qtVlm without feeds | G2: both applications independently usable | NOT RUN |
-| 07 | Test both together and tune graphics | Measured performance with both applications open | NOT RUN |
-| 08 | Validate real clients, VPN paths and access controls | Local and remote client matrix completed | NOT RUN |
-| 09 | Validate persistence and offline startup | Recreate and coordinated reboot retain state; no WAN dependency | NOT RUN |
-| 10 | Practice failure recovery, restore and rollback | Recovery is demonstrated, not just documented | NOT RUN |
+| 04 | Compare desktop protocols and interaction | G1: usable desktop transport selected; RDP result recorded | Mac transport and informal iPad browser use accepted; full G1/mobile/observer gates open, optional RDP deferred |
+| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | IN PROGRESS: V3D/chart recreation, five-point route edits/exchange geometry and restart persistence pass; Mac workflow 5/5. GPX speed loss has a tested helper; broader chart/track/acceptance work remains |
+| 06 | Install and test qtVlm without feeds | G2: both applications independently usable | DEFERRED by owner; downloaded/static-inspected only; licensing/runtime work open |
+| 07 | Test both together and tune graphics | Measured performance with both applications open | Combined run deferred with qtVlm; OpenCPN-only V3D/display evidence recorded |
+| 08 | Validate real clients, VPN paths and access controls | Local and remote client matrix completed | IN PROGRESS: direct TLS/full-password/CIDR/resize and browser handoff checks pass; Mac and informal iPad accepted; VPN/iPhone/wider matrix open |
+| 09 | Validate persistence and offline startup | Recreate and coordinated reboot retain state; no WAN dependency | IN PROGRESS: app/container persistence and startup with external container TCP/DNS unavailable pass; full-site WAN loss/reboot open |
+| 10 | Practice failure recovery, restore and rollback | Recovery is demonstrated, not just documented | IN PROGRESS: requested restart after manual app close passed; consistent restore, broader failure/rollback drills and host recovery open |
 | 11 | Evaluate optional mobile/file/share workflows | Selected features pass; others explicitly deferred | NOT RUN |
 | 12 | Run soak and software acceptance | G3: software accepted for later integration; no navigation feeds yet | NOT RUN |
 | 13 | Test isolated synthetic/replayed inputs | G4: input behavior understood before any actual feed | NOT RUN |

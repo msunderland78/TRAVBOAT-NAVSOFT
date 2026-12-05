@@ -1,17 +1,5 @@
 # Working on TRAVBOAT-NAVSOFT
 
-## Direct native access update — 2026-12-05
-
-Read `docs/direct-vnc.md` and the handoff before display/access changes. The owner
-approved native TLS without SSH, restricted to `192.168.0.0/16`, and confirms
-OpenCPN opens/fills the maximized window. The selected direct-native image/release
-is recorded in the handoff. It preserves V3D and adds only a pinned PAM module.
-Primary Xtigervnc uses X509Plain/full-password authentication; x0vncserver shares
-its display for the internal browser/legacy SSH endpoint. Only direct native
-access resizes; browsers scale locally. Parent owns the socket-activated TCP
-proxy/filter. The Mac default uses direct access and scoped CA trust without a
-saved password; legacy localhost instructions below remain fallback context.
-
 ## Start here
 
 Read `docs/handoff.md`, `README.md`, and `git status` at the start of each session.
@@ -36,7 +24,8 @@ and [handoff](docs/handoff.md). OpenCPN 5.14.2 runs in an Ubuntu 24.04 ARM64
 container with actual V3D 7.1.10.2 rendering, TigerVNC 1.16.2 and Mesa 25.2.8.
 The host remains Ubuntu 26.04.1. The owner confirms both Mac TigerVNC and Firefox
 are much better with V3D, with TigerVNC perhaps slightly faster. Preserve this
-working configuration; no replacement numeric comfort score was supplied.
+working configuration. The later 5/5 rating covers the Mac route workflow;
+it is not a new timed graphics benchmark or acceptance of every client.
 
 Parent `navigation.service` selects the GPU bench. The software baseline and
 empty proof are stopped and retained for rollback; never start them against
@@ -46,8 +35,10 @@ Keep Xfce compositing off and OpenCPN `OpenGL=1`, `SmoothPanZoom=1`,
 `OpenGLExpert=1`, `UseAcceleratedPanning=0`. The cached-pan option caused persistent
 chart artifacts, and compositing caused intermittent graphics-probe failures.
 Only the inspected render node and numeric group are mapped; do not broaden access.
-The later display-only layer enables remote resize while retaining those packages
-and GPU settings. Read the current handoff for its source/image selector.
+The selected release is `direct-vnc-20261205`, using
+`deployment/compose/navigation-direct-vnc.yaml`; its image ID is in the handoff.
+It retains the display layer's resize support and adds the dedicated native TLS
+authentication path. Earlier display-only/V3D releases are rollback context.
 
 The five-waypoint `BENCH-OPENCPN-01` edit/export/import and application/container
 restart tests now pass for route geometry and persistence; the owner rates the
@@ -61,15 +52,54 @@ Four NOAA Traverse City / Grand Traverse Bay ENC sets are
 installed. qtVlm is downloaded/static-inspected only, with packaging terms still
 unresolved. Full client gates, offline/recovery and soak remain open.
 All navigation feeds, replay and physical outputs remain disabled.
-The owner has put qtVlm on hold and prioritizes OpenCPN display scaling and
-informal iPad/iPhone browser connection checks, without the full mobile test matrix.
-Parent-owned private HTTPS now reaches the same desktop without a Mac/device SSH
-tunnel; temporary self-signed trust is approved, with internal CA signing later.
-The owner confirms the informal iPad trial works well. The current entry uses
-port 7843 and one full-password HTTPS login; an authenticated in-memory handoff
-now handles VNC automatically. The owner confirms no second prompt. Automatic
-connection and local scaling are defaults, without a URL query. Read the
-[single-login record](docs/testing/2026-12-05-single-login.md) before reconnecting.
+The owner has put qtVlm on hold. Current Mac monitor sizing and the informal iPad
+browser trial are accepted; iPhone and other monitors remain unconfirmed. Do not
+require the deferred full mobile matrix for informal use. Next work is OpenCPN
+chart coverage/update policy, backup/restore and rollback drills, coordinated
+reboot/recovery, scoped soak and temporary-certificate replacement. Full-site
+WAN-loss and the existing VPN paths still need evidence. Follow `docs/roadmap.md`;
+do not repeat completed route tests or import duplicate routes merely to resume.
+
+## Access and desktop operation — 2026-12-05
+
+- Preferred native access is direct TigerVNC on private TCP **5901**, with
+  **X509Plain**, certificate verification and the full BOATPI5 username/password.
+  The parent owns the socket proxy/filter, limited to `192.168.0.0/16` as requested.
+  The Mac default and loadable profile are configured with scoped CA trust and
+  no saved password. Read [direct access](docs/direct-vnc.md) before changes.
+- Preferred browser access is private **HTTPS 7843**, with one full-password
+  login, automatic VNC credential handoff and default local scaling. `/` works;
+  no `resize=scale` query or second VNC prompt is needed. Port 443 was closed.
+  The owner confirmed iPad scaling/certificate use and later single-login behavior.
+  The parent HTTPS RFC1918 source policy is distinct from native VNC's 192.168/16.
+  See the [single-login record](docs/testing/2026-12-05-single-login.md).
+- Neither direct path needs SSH on the Mac, iPad or iPhone. Clients share one
+  Xfce/OpenCPN session, including mouse, windows, dialogs and workspace selection.
+  Primary Xtigervnc permits native resize; secondary x0vncserver serves the browser
+  and legacy SSH path with resizing disabled. Keep one resizing controller;
+  browsers scale locally. The current Mac reached **2048×1182** without gray
+  margins. UI/font scaling and other physical monitors remain separate checks.
+- Keep temporary self-signed/private bench trust for now, as authorized. Both
+  direct paths need replacement/renewal before the 30-day certificate expires;
+  internal-CA signing is planned. Never disable TLS verification or expose raw
+  VNC to restore access. SSH remains key-based and is only the legacy fallback.
+- Close the viewer/browser to disconnect; do not log out of Xfce. The persistent
+  **OpenCPN** desktop icon reopens a closed app through the bench startup script.
+  If the app is running, the icon deliberately does nothing; it does not restore
+  a minimized window. Use the top-panel task button instead. If it is missing,
+  select **workspace 1** with the leftmost workspace box near the top-right.
+  On today's check OpenCPN was minimized there while workspace 3 was visible;
+  switching back and clicking its task button restored the chart without restart.
+- A requested desktop-container restart after manually closing OpenCPN relaunched
+  the app and returned health in **11.7 seconds**. This is not evidence of automatic
+  relaunch after a manual close, host reboot recovery, or a restore/soak test.
+  Reopen using the icon; do not restart services just to restore a minimized app.
+- Mac UI automation sometimes moved the VNC pointer without delivering clicks.
+  The owner explicitly authorized the existing direct VNC control script for this
+  bench. Use observed state, verify the result visually, and distinguish an input
+  automation failure from an application failure. See [Mac operation](docs/mac-vnc.md).
+
+## Project boundaries
 
 - Deploy and integrate both OpenCPN and qtVlm; preserve the lowercase `l` in qtVlm.
 - Direct inspection verifies BOATPI5 as a Pi 5 Model B Rev 1.1 with 16 GB RAM,
@@ -129,17 +159,20 @@ architecture decisions in `docs/decisions/`, and milestones in `docs/handoff.md`
   credentials. Read only required keys as data; never print values, shell-source
   the file, or pass the complete file to a container/frontend. Prefer existing
   SSH keys for BOATPI5. The owner explicitly authorized `BOATPI5_PASSWORD` for
-  sudo and subsequently this bench's full-password HTTPS login and VNC prompt;
+  sudo and subsequently this bench's full-password HTTPS and native VNC logins,
+  including the in-memory browser VNC handoff;
   retain key-based SSH and do not change Docker-group membership or
   sudoers as a workaround. Keep host-key and TLS certificate verification enabled.
-- Existing Mac URLs/password are in ignored mode-0600
-  `local/navigation-test-access.env`; read it as data, never shell-source it.
-  `scripts/nav-tunnel.py` uses the existing SSH key. Both localhost endpoints
-  depend on that Mac tunnel and reach the same resizable session. A separate direct
-  private HTTPS URL in the access file does not need the tunnel. Firefox
-  is the tested browser; Safari is not required. Closing a viewer is different
-  from logging out of the Pi desktop. Private access details, backup archives
-  and raw evidence are indexed by the handoff and must remain outside Git.
+- Direct URLs, usernames, profile/CA paths and the shared password are in ignored
+  mode-0600 `local/navigation-test-access.env`; read it as data, never shell-source
+  it. `DIRECT_NATIVE_VNC_SERVER` and `DIRECT_BROWSER_URL` are the preferred entries;
+  `NAV_TEST_*` addresses are the older localhost fallback. A readable private
+  quick reference is `local/OPENCPN-ACCESS.md`. Only the localhost paths depend on
+  `scripts/nav-tunnel.py` and the existing SSH key. Legacy VncAuth checks eight
+  characters; native TLS and HTTPS check the full password. Rotate the HTTPS hash,
+  native PAM hash and legacy VNC secret together when changing it. Firefox is the
+  tested Mac browser; physical iPad use is owner-confirmed. Private access details,
+  backup archives and raw evidence remain outside Git.
 - Store real settings, credentials, certificates, charts, manuals, captures, and
   runtime state in the documented ignored storage. Commit placeholders only in
   `*.env.example` or other explicitly safe templates. Parent ignores do not

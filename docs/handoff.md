@@ -1,6 +1,30 @@
 # Navigation session handoff
 
-Updated: 2026-12-05. Direct native TLS implemented and owner-confirmed.
+Updated: 2026-12-05. Direct native/browser access, route work, desktop operation
+and remaining gates reconciled in README/AGENTS and the workbook.
+
+## Current operator checkpoint
+
+Use the [README access instructions](../README.md#open-opencpn): direct native TLS
+5901 or private HTTPS 7843, both without SSH and sharing the same desktop. Exact
+addresses/usernames are in ignored `local/navigation-test-access.env` and the
+password-free quick reference `local/OPENCPN-ACCESS.md`. Do not default back to
+localhost/tunnel instructions. The current Mac monitor and informal iPad browser
+use are accepted; iPhone and other monitors remain unconfirmed. qtVlm is on hold.
+
+At approximately 17:51 UTC, the owner reported the desktop was doing nothing.
+Inspection found OpenCPN PID 71 still running, its window Iconic on workspace 1,
+and current workspace 3. The direct VNC script selected workspace 1 and clicked
+its taskbar button; the chart visibly returned. No app restart, container restart
+or settings change occurred. The desktop shortcut intentionally does nothing
+while OpenCPN runs, so use the taskbar to restore it. Private inspection evidence:
+`local/validation/2026-12-05-direct-vnc/minimized-window.txt`.
+
+This documentation reconciliation changed no runtime, service, credential or
+network settings and ran no new application acceptance campaign. Dated records
+below retain the earlier checkpoints; the top/current sections take precedence.
+Documentation checks passed (`make check`, local links/exclusions/shell syntax
+and `git diff --check`); the private access reference is ignored and mode 0600.
 
 ## Direct native TLS checkpoint
 
@@ -180,10 +204,11 @@ Continue Step 05 using the existing runtime and checklist below.
 
 ## Next-session checklist
 
-The GPU service remains active/enabled, and the current Mac tunnel/viewers are
-open. Application/container restarts and the display-only image update are
-complete; no host reboot or unattended campaign was started. An idle interval
-is not a soak test.
+The selected GPU service was left active/enabled, with OpenCPN visibly restored
+on workspace 1. Direct native TLS is the current release; the original Mac tunnel
+was retained only as fallback. Recheck live state on resume instead of assuming
+viewers/tunnels survived sleep. No host reboot or unattended campaign was started;
+an idle interval is not a soak test.
 
 1. Read both repositories' instructions/READMEs, this handoff and Git status.
    The current direct-native release/image is recorded above. Its base display
@@ -201,7 +226,10 @@ is not a soak test.
    resolution. Use direct native TLS for remote resizing; the legacy SSH
    bridge does not resize. Close the viewer to disconnect, not the Xfce session.
 3. Check the existing service/health and current app window without restarting
-   them. Preserve V3D, compositor-off and cached-pan-off settings below. Never
+   them. If the window is missing, check workspace 1 and the top-panel task
+   button before restarting anything. The desktop icon opens a closed app but
+   does not raise an already-running instance. Preserve V3D, compositor-off and
+   cached-pan-off settings below. Never
    start the retained software/proof stacks on the active sockets. The owner
    explicitly approved the GLOBAL.env Pi password for sudo and subsequently the
    bench HTTPS/VNC login; SSH stays keyed.
@@ -239,7 +267,9 @@ or a new timed graphics comparison.
 | `local/validation/2026-12-05-single-login/` | Handoff deployment/rollback selectors, protocol and installed noVNC initialization checks, owner confirmation |
 | `local/validation/2026-12-05-opencpn/`, `local/validation/2026-12-04-inventory/` | Earlier app/userspace and transport evidence |
 | `backups/opencpn/2026-12-05/opencpn-before-v3d.tar.gz` | Mode-0600 stopped software backup, independently copied and hash-verified; includes secrets |
-| `local/probe-access.json`, `local/navigation-test-access.env` | Current Mac tunnel endpoints and private login reference |
+| `local/validation/2026-12-05-direct-vnc/` | Native TLS/filter/resize evidence, source hashes, restart-after-close, desktop shortcut and workspace diagnosis |
+| `local/navigation-test-access.env`, `local/OPENCPN-ACCESS.md` | Preferred direct entries, usernames/profile/CA paths; the env file also contains the protected password |
+| `local/probe-access.json` | Legacy Mac tunnel endpoints/socket paths |
 
 These private files are intentionally not committed; they remain in this Mac
 workspace. The temporary GPU comparison tunnel was stopped after selection;
@@ -458,9 +488,10 @@ the parent's shared Git guidance. No BOATPI5 access or changes were part of this
 
 ## Next useful work
 
-Keep the owner-confirmed improved GPU configuration and complete the OpenCPN
-chart/route operator exercise and remaining Step 05 tasks
-using the running application and existing Mac logins. Preserve the scoped
-Mac-only checkpoint and broader open client requirements. Review both Git
-states and the recorded deployed revision before changing services. Actual
-navigation feeds remain the final campaign, after software acceptance.
+Keep the accepted GPU, route, direct-native and browser behavior. Continue
+OpenCPN chart coverage/update policy, consistent backup/restore and rollback,
+coordinated host recovery/reboot and scoped soak planning. Check iPhone/additional
+monitors when used, validate both existing VPN routes and full-site WAN loss,
+and replace the temporary certificates with internal-CA trust. qtVlm remains on
+hold. Review the current checklist and deployed revision before changing services;
+actual navigation feeds remain the final campaign after software acceptance.

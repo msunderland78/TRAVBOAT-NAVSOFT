@@ -19,6 +19,12 @@ see [native access evidence](testing/2026-12-05-direct-vnc.md). The browser brid
 also passes protocol/framebuffer regression; wider physical-device/performance
 checks remain open. Move both native and browser trust to the internal CA.
 
+The persistent OpenCPN desktop shortcut is installed. Restarting the desktop
+container after manual app close relaunched it and returned health in 11.7 seconds.
+A later missing-window report was resolved by selecting workspace 1 and restoring
+the minimized taskbar entry, with no restart. See [desktop operation](mac-vnc.md#desktop-quick-launch).
+These checks do not close the reboot, crash recovery, restore or soak gates.
+
 Next OpenCPN work: review needed chart coverage/update policy, perform consistent
 backup/restore and rollback drills, verify recovery before a coordinated host
 reboot, then run a scoped OpenCPN soak. Full-site WAN-loss and both VPN paths are
@@ -111,9 +117,9 @@ selected workflow; all navigation feeds and outputs remain disabled.
 | Runtime | OpenCPN 24.04 container selected for bench; qtVlm userspace/packaging and full application acceptance remain open |
 | Graphics and devices | V3D verified; current Mac route workflow rated 5/5; broader clients/charts, nighttime readability and sustained headless operation remain open; serial/USB integration is later |
 | Charts and data | Sources/licenses, offline coverage, storage/update/backup policy, GPX planned-speed loss and broader route/track exchange |
-| Remote access | Browser and RDP/VNC selection, client acceptance, session semantics, network bindings and authenticated access |
+| Remote access | Direct native TLS and single-login HTTPS selected/tested for the scoped bench; iPhone, further monitors, external VPN paths, observer access and optional RDP remain open |
 | Marine feeds | Shared Signal K endpoint/access, application input adapters, AIS source priority and freshness thresholds |
-| Operations | Persistent host paths, startup/recovery, health checks, resource budgets, retention and restore procedure |
+| Operations | Persistent host paths and focused app/container startup verified; host reboot/recovery, consistent restore/rollback, resource budgets, retention, certificate renewal and soak remain open |
 | Licensing | Scaffold license and applicable upstream/third-party distribution terms |
 
 The first inventory verified Pi 5/ARM64, Ubuntu 26.04.1, Docker 29.10.1, Compose
