@@ -253,6 +253,13 @@ input test after the software gate. Actual boat integration remains last.
 
 ### Remaining Step 05 work
 
+Later [OpenCPN follow-up](../../docs/testing/2026-12-05-opencpn-followup.md): the
+speed defect has a tested explicit-GPX workaround; focused isolated startup
+passes. Source `d3c6cf1db30c4e8bcb6214e709130eb7668f90eb` adds only a resizable
+display launcher to the retained V3D image. Parent private HTTPS supports mobile
+connection trials without device tunnels. qtVlm is now on hold at owner request.
+The following paragraph describes the earlier route checkpoint's remaining work.
+
 The V3D retest below confirms substantially improved Mac interaction. The later
 [route workflow record](../../docs/testing/2026-12-05-route-workflow.md) covers
 five-point editing, export/import geometry, app/container restart persistence,

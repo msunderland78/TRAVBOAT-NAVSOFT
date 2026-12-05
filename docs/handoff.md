@@ -1,6 +1,43 @@
 # Navigation session handoff
 
-Updated: 2026-12-05. Route workflow/restarts tested; owner rates Mac workflow 5/5.
+Updated: 2026-12-05. GPX workaround/offline check pass; resizing and private HTTPS enabled.
+
+## OpenCPN-only continuation
+
+The owner has put qtVlm on hold. Continue OpenCPN, adaptive monitor sizing and
+informal iPad/iPhone browser use. Do not require the full mobile usability matrix
+for the requested connection trial. See the
+[follow-up record](testing/2026-12-05-opencpn-followup.md) for results and limits.
+
+The GPX speed issue is diagnosed: 5.14.2 omits 5 knots on export and uses the
+receiver's configured default on import. The tested
+[explicit-speed helper](opencpn-display-and-exchange.md) preserves confirmed speed
+in a separate GPX. The temporary verification route was deleted; the original
+and hidden import copy remain at 5 knots. Stock re-export can omit speed again.
+
+Focused offline startup passed: both containers had no external default route,
+external TCP and DNS failed, and charts/routes survived a 9-second restart.
+This does not replace full-site WAN-loss, reboot, restore or soak tests.
+
+The selected display source is now `d3c6cf1db30c4e8bcb6214e709130eb7668f90eb`,
+a launcher-only image layer on the existing `a2b1dde...` V3D runtime. Image ID:
+`sha256:a051d4d2ac168dbff107a038e6f191804371933df74b284889bcf8050ea514a5`.
+Packages, rendering settings, device permissions and the web image are unchanged.
+Startup is 1600×900 with remote resizing enabled. Maximizing Mac TigerVNC changed
+the desktop to 2048×1182 and removed gray margins on the current monitor. Use
+one resizing viewer; mobile/secondary browsers use `resize=scale`.
+
+Parent `navigation-web.service` now provides direct private HTTPS, independent
+of the Mac tunnel, using NGINX 1.28.3-2ubuntu1.14 and temporary private certificate
+trust. Native VNC remains SSH-only. Both services are active/enabled, the distro
+NGINX service is masked, and raw VNC is not published. Browser URL and trust
+profile URL are in ignored `local/navigation-test-access.env`. Certificate trust
+is temporary (30 days); the owner's internal CA can sign later. The mobile trial
+URL has been sent; owner results remain pending at this checkpoint.
+
+Private evidence/selectors are indexed in
+`local/validation/2026-12-05-opencpn-followup/display-deployment.json`.
+Earlier checkpoint descriptions below remain historical where superseded.
 
 ## Route workflow checkpoint
 
@@ -37,8 +74,8 @@ feet and maximized, with the original route centered.
 Connections remain empty and the required graphics settings are unchanged.
 Private evidence is under `local/validation/2026-12-05-route-workflow/`, with
 creation evidence retained under `local/validation/2026-12-05-routes/`.
-Finish remaining Step 05 chart/offline checks and disposition of the planned-speed
-limitation, then proceed to qtVlm terms/installation. Full software gates remain open.
+The later follow-up above supplies the speed workaround and focused offline
+check. Full software gates remain open; qtVlm is postponed by the owner.
 
 ## GitHub co-authorship checkpoint
 
@@ -69,19 +106,21 @@ Continue Step 05 using the existing runtime and checklist below.
 ## Next-session checklist
 
 The GPU service remains active/enabled, and the current Mac tunnel/viewers are
-open. Application/container restart tests are complete; no host reboot, new
-deployment or unattended campaign was started. An idle interval is not a soak test.
+open. Application/container restarts and the display-only image update are
+complete; no host reboot or unattended campaign was started. An idle interval
+is not a soak test.
 
 1. Read both repositories' instructions/READMEs, this handoff and Git status.
-   The deployed child source is still `a2b1dde5540fb5d3a3cb7bf93edfafb6588c8da5`;
-   later commits record results and handoff context, not a different image.
+   The deployed display source is `d3c6cf1db30c4e8bcb6214e709130eb7668f90eb`,
+   layered on the prior V3D image. Later documentation does not imply redeployment.
 2. Reconnect using the existing Mac access settings. Native VNC is
    `127.0.0.1::15901`; Firefox is `https://localhost:16443/vnc.html`.
    The shared password is saved in ignored mode-0600
    `local/navigation-test-access.env`. The Mac tunnel may end during sleep or
    shutdown; if needed run `python3 scripts/nav-tunnel.py`, retaining key SSH
    and certificate/host-key verification. Do not create a duplicate listener.
-   Both clients share the fixed 1600×900 session; scaling does not change that
+   Native access still needs the tunnel; direct private HTTPS does not. Clients
+   share one resizable desktop; local browser scaling does not change its
    resolution. Close the viewer to disconnect, not the Xfce session.
 3. Check the existing service/health and current app window without restarting
    them. Preserve V3D, compositor-off and cached-pan-off settings below. Never
@@ -91,11 +130,12 @@ deployment or unattended campaign was started. An idle interval is not a soak te
    original and hidden import copy already exist; do not import more duplicates
    just to resume. Editing, export/import geometry, restart persistence and
    current Mac workflow feedback are recorded. Keep both routes inactive.
-5. Resolve or explicitly accept the GPX planned-speed limitation, and finish
-   remaining selected chart/offline tasks. Day/night function is checked, not
-   nighttime readability. Then resolve qtVlm packaging terms and continue the
-   workbook in order. iPad,
-   VPN, offline/recovery, combined operation and soak stay open. No feeds,
+5. Collect the informal mobile connection result and try resizing on the owner's
+   other monitors. Use the GPX speed helper for affected exports. Continue
+   OpenCPN backup/restore, recovery, wider chart coverage and soak planning;
+   coordinate a recovery path before host reboot. qtVlm stays on hold.
+   Day/night function is checked, not nighttime readability. Full mobile/VPN,
+   site WAN-loss, combined operation and soak gates remain open. No feeds,
    radar/AIS replay or physical outputs before the relevant gates.
 
 The owner already confirms the GPU result is much better in both clients, with
@@ -115,6 +155,7 @@ or a new timed graphics comparison.
 | `local/validation/2026-12-05-v3d/deployment.json` | Exact private service/settings/HOME/access/rollback selectors and runtime image IDs |
 | `local/validation/2026-12-05-v3d/` | GPU build/runtime evidence, package manifest, screenshots, corrected and failed benchmarks |
 | `local/validation/2026-12-05-route-workflow/` | Route edits/export/import, metadata discrepancy, settings/hash snapshots, restart timings and client screenshots |
+| `local/validation/2026-12-05-opencpn-followup/` | GPX workaround, isolated startup, display layer/selection, private HTTPS tests, temporary TLS material and trust profile |
 | `local/validation/2026-12-05-opencpn/`, `local/validation/2026-12-04-inventory/` | Earlier app/userspace and transport evidence |
 | `backups/opencpn/2026-12-05/opencpn-before-v3d.tar.gz` | Mode-0600 stopped software backup, independently copied and hash-verified; includes secrets |
 | `local/probe-access.json`, `local/navigation-test-access.env` | Current Mac tunnel endpoints and private login reference |
@@ -124,7 +165,7 @@ workspace. The temporary GPU comparison tunnel was stopped after selection;
 the original user tunnel was retained. Temporary Gitea askpass helpers are removed
 after synchronization. No password belongs in these committed records.
 
-## Current implementation checkpoint
+## V3D implementation checkpoint before the display layer
 
 **OpenCPN now uses the BOATPI5 V3D GPU.** The selected runtime source is
 `a2b1dde5540fb5d3a3cb7bf93edfafb6588c8da5`, using Ubuntu 24.04 ARM64,

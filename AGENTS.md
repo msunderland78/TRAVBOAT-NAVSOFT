@@ -34,18 +34,25 @@ Keep Xfce compositing off and OpenCPN `OpenGL=1`, `SmoothPanZoom=1`,
 `OpenGLExpert=1`, `UseAcceleratedPanning=0`. The cached-pan option caused persistent
 chart artifacts, and compositing caused intermittent graphics-probe failures.
 Only the inspected render node and numeric group are mapped; do not broaden access.
+The later display-only layer enables remote resize while retaining those packages
+and GPU settings. Read the current handoff for its source/image selector.
 
 The five-waypoint `BENCH-OPENCPN-01` edit/export/import and application/container
 restart tests now pass for route geometry and persistence; the owner rates the
 current Mac workflow 5/5. Export/import omitted planned speed (5 became the
 6-knot default); the retained hidden import copy was corrected to 5. Check speed
 after import and read the [route workflow record](docs/testing/2026-12-05-route-workflow.md)
-before repeating tests. Finish
-remaining Step 05 chart/offline checks and resolve or accept that limitation.
+before repeating tests. The [follow-up](docs/testing/2026-12-05-opencpn-followup.md)
+diagnoses the omission, tests an explicit-speed GPX helper, and proves focused
+startup with container external TCP/DNS unavailable. Stock export is not patched.
 Four NOAA Traverse City / Grand Traverse Bay ENC sets are
 installed. qtVlm is downloaded/static-inspected only, with packaging terms still
 unresolved. iPad, broader client gates, offline/recovery and soak remain open.
 All navigation feeds, replay and physical outputs remain disabled.
+The owner has put qtVlm on hold and prioritizes OpenCPN display scaling and
+informal iPad/iPhone browser connection checks, without the full mobile test matrix.
+Parent-owned private HTTPS now reaches the same desktop without a Mac/device SSH
+tunnel; temporary self-signed trust is approved, with internal CA signing later.
 
 - Deploy and integrate both OpenCPN and qtVlm; preserve the lowercase `l` in qtVlm.
 - Direct inspection verifies BOATPI5 as a Pi 5 Model B Rev 1.1 with 16 GB RAM,
@@ -110,7 +117,8 @@ architecture decisions in `docs/decisions/`, and milestones in `docs/handoff.md`
 - Existing Mac URLs/password are in ignored mode-0600
   `local/navigation-test-access.env`; read it as data, never shell-source it.
   `scripts/nav-tunnel.py` uses the existing SSH key. Both localhost endpoints
-  depend on that Mac tunnel and reach the same fixed 1600×900 session. Firefox
+  depend on that Mac tunnel and reach the same resizable session. A separate direct
+  private HTTPS URL in the access file does not need the tunnel. Firefox
   is the tested browser; Safari is not required. Closing a viewer is different
   from logging out of the Pi desktop. Private access details, backup archives
   and raw evidence are indexed by the handoff and must remain outside Git.

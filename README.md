@@ -15,9 +15,11 @@ with sluggish pan/zoom on the software baseline. V3D now passes focused chart/
 recreation tests with lower CPU use and quicker panning. The owner confirms
 both clients are much better with V3D, with TigerVNC perhaps slightly faster
 than Firefox. Route editing/export/import and restart persistence have now been
-tested; the owner rates the current Mac workflow 5/5. GPX planned-speed loss and
-the full client matrix remain open.
-qtVlm is prepared for review but not installed.
+tested; the owner rates the current Mac workflow 5/5. GPX planned-speed loss now
+has a tested explicit-speed workaround. Focused offline startup passes, native
+VNC can resize to the monitor, and private HTTPS permits mobile browser access
+without device SSH tunnels. Full acceptance remains open.
+**qtVlm is on hold at the owner's request.**
 
 ## Resume next session
 
@@ -28,17 +30,19 @@ The owner reports 5/5 and working properly. See the
 [route workflow record](docs/testing/2026-12-05-route-workflow.md).
 Start with the
 [handoff and next-session checklist](docs/handoff.md#next-session-checklist),
-then finish **Step 05's remaining chart/offline checks and the GPX planned-speed
-limitation**, before Step 06 qtVlm packaging review/installation. Export/import
-preserved route geometry but changed planned speed from 5 to 6 knots; the retained
-import copy was corrected to 5 knots and hidden. Check speed after future imports.
+then continue **OpenCPN monitor sizing, informal mobile connection checks and
+remaining recovery/chart work**. The [follow-up record](docs/testing/2026-12-05-opencpn-followup.md)
+describes the GPX workaround, isolated startup and display/HTTPS tests. The owner
+requested simple iPad/iPhone connection trials rather than the full mobile matrix.
 Do not rebuild or restart the working desktop
 just to resume testing. All navigation inputs remain disabled.
 
 The usual TigerVNC and Firefox URLs/password are saved in ignored mode-0600
-`local/navigation-test-access.env`. If the Mac SSH tunnel ended during sleep or
+`local/navigation-test-access.env`, including the new direct private browser URL.
+If the Mac SSH tunnel ended during sleep or
 shutdown, use `python3 scripts/nav-tunnel.py` as described in
-[Mac access](docs/mac-vnc.md). Both clients reach the same desktop. Close the
+[Mac access](docs/mac-vnc.md). Direct HTTPS does not need the Mac tunnel. Both
+paths reach the same desktop. Close the
 viewer to disconnect; do not log out of Xfce. No overnight soak or unattended
 test campaign has been started.
 

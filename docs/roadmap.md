@@ -1,5 +1,21 @@
 # Navigation roadmap
 
+## Current owner priority
+
+**qtVlm is on hold.** Continue OpenCPN only. The
+[follow-up record](testing/2026-12-05-opencpn-followup.md) covers the GPX speed
+workaround, focused isolated startup, adaptive display and direct private HTTPS.
+The current Mac monitor fills correctly at 2048×1182. Check other monitor sizes
+and collect informal iPad/iPhone connection feedback; the owner does not require
+the full mobile usability campaign for this trial.
+
+Next OpenCPN work: review needed chart coverage/update policy, perform consistent
+backup/restore and rollback drills, verify recovery before a coordinated host
+reboot, then run a scoped OpenCPN soak. Full-site WAN-loss and both VPN paths are
+still separate tests. Migrate the temporary browser certificate to the owner's
+internal CA before its 30-day expiry. Any plugins/weather/radar work needs a
+selected workflow; all navigation feeds and outputs remain disabled.
+
 ## Repository foundation
 
 - [x] Initialize independent Git/Gitea identity and application instructions.
@@ -46,10 +62,10 @@
    Automated Mac viewer clicks were unreliable; the owner explicitly authorized
    direct VNC control for the UI tests. Export omitted planned speed, so the copy
    imported at 6 knots instead of 5; it was corrected and retained hidden. Check
-   speed after import, and resolve or accept this limitation before closing the
-   workflow. Remaining selected chart/offline tasks are still open. See the
-   [workflow record](testing/2026-12-05-route-workflow.md).
-   qtVlm 6.0.1 remains downloaded/static-inspected only; its packaging terms,
+   speed after import; the later explicit-speed helper is a tested workaround.
+   Focused isolated startup also passes. See the
+   [workflow record](testing/2026-12-05-route-workflow.md) and follow-up above.
+   qtVlm 6.0.1 remains downloaded/static-inspected only and is on hold; its packaging terms,
    dependency/runtime checks and GRIB/polar selection remain open.
 
 ## First campaign: software usability without navigation inputs

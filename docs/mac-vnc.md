@@ -19,11 +19,31 @@ sleep/shutdown, restart it from this repository with `python3 scripts/nav-tunnel
 if it is still running, use it rather than starting a duplicate. These localhost
 addresses reach BOATPI5 through SSH, not a Mac-hosted navigation application.
 
-The shared remote session stays fixed at 1600×900; viewer scaling is separate.
+The shared session starts at 1600×900 and now accepts resizing. Mac TigerVNC
+1.16.2 has `RemoteResize` on by default: reconnect, then maximize the viewer.
+The tested desktop expanded to 2048×1182 with no gray margins. Other monitor
+dimensions still need owner verification. Keep secondary/mobile viewers on
+local scaling (`resize=scale`) so they do not resize the shared desktop.
 The desktop terminal belongs to the isolated container. The earlier missing
 `ping` command and absent external default route were expected bench limitations,
 not evidence of failed SSH. No container network change is needed to resume.
-The [handoff](handoff.md#next-session-checklist) identifies tomorrow's route test.
+The [handoff](handoff.md#next-session-checklist) identifies the remaining work.
+
+## Direct private browser access
+
+The access file now includes `DIRECT_BROWSER_URL` and a public trust-profile URL.
+This parent-owned HTTPS entry works through the owner's private routing without
+a Mac relay or SSH on iPad/iPhone. Use the existing VNC password; never put it in
+the URL. The owner accepts temporary self-signed certificate trust, with their
+internal CA planned later. The profile contains only the public temporary root.
+If needed, install it manually, then enable its trust in **Settings → General →
+About → Certificate Trust Settings**, following
+[Apple's guidance](https://support.apple.com/en-us/102390). The temporary chain
+expires after 30 days. Owner device trust actions and results are recorded separately.
+
+This is an informal mobile connection trial, not the full usability matrix.
+See the [display/exchange guide](opencpn-display-and-exchange.md) and
+[follow-up evidence](testing/2026-12-05-opencpn-followup.md).
 
 ## Install the viewer
 
@@ -70,7 +90,8 @@ remain running for either localhost endpoint to work.
 The tunnel encrypts the entire Mac-to-Pi path, including the LAN segment after
 an external VPN gateway. Plain VNC exists only on the isolated bench bridge and
 a mode-0600 Unix socket. SSH forwards that socket to Mac loopback; no Pi TCP
-port is published. Do not replace this with a LAN/all-interface bind.
+raw VNC port is published. The separate parent-owned HTTPS entry is described
+above; do not publish raw VNC on the LAN.
 The legacy VNC password is an additional session credential, not the network
 security boundary. Its [first eight characters are significant](https://tigervnc.org/doc/vncpasswd.html).
 

@@ -39,8 +39,10 @@ after verifying that tag's image ID; do not rebuild graphics packages to change
 display policy. Select the resulting pinned image and source through the usual
 private service settings. Keep the old image/settings for rollback.
 
-In TigerVNC enable **Resize remote session to the local window** (`RemoteResize`).
-Use one controlling viewer. Full-screen/window changes should then request the
+The installed Mac TigerVNC 1.16.2 reports `RemoteResize` enabled by default in
+`--help`; its Options dialog does not expose a resize checkbox. Reconnecting and
+maximizing requested 2048×1182 successfully. Use one controlling viewer.
+Full-screen/window changes should then request the
 corresponding desktop dimensions. Browser `resize=remote` also requests desktop
 changes; `resize=scale` fits the existing desktop locally and preserves its
 aspect ratio, so margins can remain when screen proportions differ. These

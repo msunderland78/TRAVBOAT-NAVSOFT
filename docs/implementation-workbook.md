@@ -6,6 +6,13 @@ Current evidence: [2026-12-04 bench record](testing/2026-12-04-desktop-probe.md)
 MacBook VNC/Firefox continuity is owner-confirmed; broader client acceptance
 remains open. The sequence and later gates remain in force.
 
+2026-12-05 owner scope update: postpone qtVlm and continue OpenCPN independently.
+The [latest follow-up](testing/2026-12-05-opencpn-followup.md) records the GPX speed
+workaround, isolated chart startup, adaptive display and direct private HTTPS.
+The requested iPad/iPhone trial is connection/informal use, not the full mobile
+usability matrix. Do not hold that trial behind every client test; keep the
+broader software/recovery gates explicitly open and all feeds disabled.
+
 This is the working procedure for turning the [high-level design](deployment-plan.md)
 into a usable OpenCPN and qtVlm installation. Use the design for the reasons behind
 the choices and this workbook for the order of work, tests, evidence, and decisions.
