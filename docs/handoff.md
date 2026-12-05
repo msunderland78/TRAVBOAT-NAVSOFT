@@ -35,13 +35,28 @@ silently absent; unauthenticated VNC health probes triggering the blacklist.
 Each was corrected and retested. The final health check verifies TLS page and DNS,
 while X/process health is separate; authentication and lockout remain enabled.
 
-**Next: follow [Mac VNC setup](mac-vnc.md).** TigerVNC Viewer 1.16.2 is the candidate;
-operator comfort/clipboard/timing, ten-minute disconnect, trusted browser switching,
-observer policy, RDP, iPad and VPN testing remain open. The owner reports an iPad
-Air M4 running 27.2.1 for later tests. Mac model/OS were directly read: Mac16,12,
-16 GiB, macOS 27.2.1. Neither OpenCPN nor qtVlm is installed; G1 must pass first.
-All navigation inputs stay disabled. Charts/GRIB/polar, host reboot, restore,
-offline and 24-hour soak are not yet tested.
+**Next: finish [Mac VNC setup](mac-vnc.md).** The owner reports native VNC is
+reliable and Firefox works well. Installed app metadata confirms TigerVNC
+1.16.2 and Firefox 161.0.1; Safari was not tested. Detailed comfort/clipboard/
+timing, ten-minute disconnect, unsaved-state browser switching, observer policy,
+RDP, iPad and VPN testing remain open. The owner planned a ten-minute absence;
+do not count it passed until they report the reconnect and retained state.
+The owner reports an iPad Air M4 running 27.2.1 for later tests. Mac model/OS
+were directly read: Mac16,12, 16 GiB, macOS 27.2.1. Test URLs and the shared
+session password are saved in ignored `local/navigation-test-access.env`,
+mode 0600, as requested. SSH remains key-based.
+
+While the desktop was left untouched, OpenCPN 5.14.2 resolute ARM64 package
+signatures, index/package hashes and binary architecture were verified without
+installation. [The preparation record](../deployment/opencpn/README.md) and
+package-selection JSON capture the exact artifacts; dependency resolution and
+runtime compatibility remain untested. The owner selected Traverse City,
+Michigan / Great Lakes. NOAA's district archive and four focused Traverse City /
+Grand Traverse Bay exchange sets are downloaded and ZIP-checked in ignored
+`charts/noaa-great-lakes/2026-12-05/` on the Mac, with dated manifests/hashes.
+No chart was loaded or copied to the Pi. Neither OpenCPN nor qtVlm is installed;
+G1 must pass first. All navigation inputs stay disabled. GRIB/polar selection,
+chart rendering, host reboot, restore, offline and 24-hour soak remain open.
 
 ## Historical planning checkpoints
 

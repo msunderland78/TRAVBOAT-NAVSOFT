@@ -39,6 +39,13 @@ Enter the separate bench VNC password saved in ignored
 `local/probe-vnc-password.txt`. It is not the Pi login password.
 Do not paste passwords into a command or a URL. Do not enable passwordless VNC.
 
+At the owner's request, the current test URLs, shared VNC/browser password,
+tunnel command and certificate path are also saved in ignored
+`local/navigation-test-access.env` with mode 0600. Open it as text; do not
+shell-source it. It contains no BOATPI5 sudo password or Gitea credentials.
+The browser URL works in Firefox; Safari is not a prerequisite. The tunnel must
+remain running for either localhost endpoint to work.
+
 The tunnel encrypts the entire Mac-to-Pi path, including the LAN segment after
 an external VPN gateway. Plain VNC exists only on the isolated bench bridge and
 a mode-0600 Unix socket. SSH forwards that socket to Mac loopback; no Pi TCP

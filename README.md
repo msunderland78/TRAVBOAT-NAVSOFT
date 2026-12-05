@@ -4,11 +4,13 @@ Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, as the
 navigation application within the larger **TRAVBOAT-OVERALL** boat system.
 Both applications remain in scope.
 
-**Status: first isolated desktop proof running on BOATPI5; MacBook acceptance pending.**
+**Status: isolated desktop running on BOATPI5; owner reports successful Mac VNC and Firefox use.**
 The [bench record](docs/testing/2026-12-04-desktop-probe.md) records direct host
 inventory, ARM64 builds, authenticated display smoke, isolation and persistence.
-Start the operator test with [Mac VNC setup](docs/mac-vnc.md). OpenCPN and qtVlm
-are not installed yet; the workbook requires the desktop gate first.
+Continue the operator checklist with [Mac VNC setup](docs/mac-vnc.md). Detailed
+client acceptance remains open. OpenCPN's ARM64 packages and Traverse City chart
+fixtures are [prepared](deployment/opencpn/README.md); OpenCPN and qtVlm are not
+installed yet. The workbook requires the desktop gate first.
 
 Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)
 to do the work in order and record results with its

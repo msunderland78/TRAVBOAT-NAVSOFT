@@ -21,14 +21,17 @@
 1. Implementation is authorized. [The first bench run](testing/2026-12-04-desktop-probe.md)
    directly inspected BOATPI5, prepared isolated storage/access, and deployed the
    desktop proof. Server/protocol/persistence smoke passes; G1 is still open.
-2. Complete [MacBook VNC](mac-vnc.md) interaction and reconnect tests, then trusted
-   browser switching and the broader Step 04 matrix. The owner reports an iPad
+2. The owner reports successful MacBook VNC and Firefox use. Complete remaining
+   [MacBook VNC](mac-vnc.md) interaction, ten-minute reconnect and unsaved-state
+   browser switching, then the broader Step 04 matrix. The owner reports an iPad
    Air M4 on 27.2.1 for later testing. RDP and observer permissions remain pending.
 3. Finish VPN route and onsite recovery checks before depending on them. No host
    reboot, physical device or actual navigation input was tested.
-4. After G1, validate current OpenCPN ARM64 packages, then qtVlm's artifact,
-   dependencies and applicable terms. Select licensed static charts/GRIB/polar
-   fixtures; both application installations remain NOT RUN.
+4. OpenCPN 5.14.2 ARM64 artifacts now pass signature/hash/architecture checks;
+   NOAA Traverse City / Grand Traverse Bay chart fixtures are downloaded on the
+   Mac. See [preparation](../deployment/opencpn/README.md). After G1, build and
+   exercise the app, then validate qtVlm's artifact, dependencies and applicable
+   terms. GRIB/polar selection remains open; both app installations are NOT RUN.
 
 ## First campaign: software usability without navigation inputs
 

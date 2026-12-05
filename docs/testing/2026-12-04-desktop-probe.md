@@ -5,9 +5,10 @@ the stored BOATPI5 password for sudo while retaining SSH key login. Tests ran
 on December 4 local time / December 5 UTC. No navigation application, chart,
 feed, replay, USB mapping or physical output was enabled.
 
-**Outcome: the isolated desktop is running and native protocol smoke tests pass.
-MacBook operator testing and browser acceptance are still pending. G1 has not
-passed; OpenCPN and qtVlm installation has not started.**
+**Outcome: the isolated desktop is running and protocol smoke tests pass.
+The owner reports reliable MacBook VNC and successful Firefox access. Detailed
+client acceptance remains incomplete; G1 has not passed. OpenCPN and qtVlm
+installation has not started.**
 
 ## Platform and scope
 
@@ -23,10 +24,11 @@ containers were present. Boot warnings were preserved for later commissioning;
 this is not a power/cooling/endurance certification. See the parent's
 [host inventory](../../../../docs/operations/boatpi5-bench-inventory.md).
 
-Mac16,12, 16 GiB RAM, macOS 27.2.1 were read directly. TigerVNC Viewer 1.16.2 is
-the first candidate; its installed version and human interaction remain pending.
-The owner reports an iPad Air M4 on iPadOS 27.2.1 for later testing. Static charts,
-GRIB and polar fixtures remain unselected and block application tasks.
+Mac16,12, 16 GiB RAM, macOS 27.2.1 were read directly. Installed application
+metadata identifies TigerVNC 1.16.2 (build 1.16.2f) and Firefox 161.0.1
+(build 16126.11.30). The owner reports an iPad Air M4 on iPadOS 27.2.1 for later
+testing. NOAA Traverse City / Grand Traverse Bay chart fixtures are now prepared
+on the Mac; GRIB and polar fixtures remain unselected.
 
 Workbook targets remain unchanged. This unit is limited to one controlling
 operator and the empty desktop, with 1600×900 resolution. Observer authorization,
@@ -60,7 +62,8 @@ HOME is separate from chart/other-app directories. Mode-0600 Unix access sockets
 are inside owner-only directories. SSH forwards them to Mac loopback; **no Pi
 TCP ports are published**. Both containers remain on the internal bridge and
 an outbound TCP test returned network-unreachable. The browser helper uses TLS,
-with pinned certificate verification in tools; Mac trust has not been changed.
+with pinned certificate verification in tools. Client certificate trust steps
+were supplied to the owner; the agent did not inspect the resulting trust store.
 
 The parent boot-start unit is enabled and was exercised with service stop/start.
 It starts retained images without builds or pulls. Host reboot is NOT RUN.
@@ -83,6 +86,10 @@ It starts retained images without builds or pulls. Host reboot is NOT RUN.
 | Saved-state recreation | PASS: new desktop container ID; saved editor file SHA-256 unchanged and reopened after recreation. |
 | Backup | Initial stopped backup copied to Mac; SHA-256 matched. It predates the final health-check correction and retains that older source configuration. Full restore and a release backup are NOT RUN. |
 | Resource spot check | Desktop 339.6 MiB, helper 44.66 MiB, about 14 GiB host MemAvailable, 54.55°C; not an app/soak result. |
+| Mac native operator feedback | Owner reports VNC is "pretty reliable". Exact timing, clipboard and full interaction checklist remain unmeasured. |
+| Mac browser operator feedback | Owner explicitly used Firefox and reports the browser "works great too". Safari was not tested; exact unsaved-state continuity across clients remains to confirm. |
+| Desktop resolution / terminal | Server remains 1600×900 with client resizing disabled; viewer scaling was not inspected. The desktop terminal is inside the isolated container. `ping` is absent and there is no external default route; this does not indicate failed SSH. |
+| Ten-minute viewer absence | Owner planned to reconnect after ten minutes. Result pending. During this interval no agent viewer connection, desktop restart or desktop change was made. |
 
 Raw evidence is in ignored `local/validation/2026-12-04-inventory/`. It includes
 the failed experiments, source hashes, package manifests, image IDs, screenshots,
@@ -90,7 +97,7 @@ Compose/runtime state, socket permissions, process IDs and file checksums.
 
 ## Next gate
 
-Follow [Mac VNC setup](../mac-vnc.md) and report actual viewer interaction,
+Continue [Mac VNC setup](../mac-vnc.md): record remaining interaction,
 readability, clipboard and reconnect results. Complete ten-minute disconnection,
 same-session native/browser switching with trusted browser TLS, observer policy,
 iPad testing and RDP evaluation before claiming G1. The Mac-only start does not
@@ -99,3 +106,10 @@ waive the later required client matrix.
 OpenCPN is the next application step **after G1**. qtVlm follows its independent
 artifact/license and software tests. No application, chart, offline boot,
 full restore, soak, VPN or marine-input acceptance is claimed by this record.
+
+Preparation during the viewer-absence interval verified signed OpenCPN ARM64
+package artifacts and downloaded NOAA charts for the owner's Traverse City /
+Great Lakes area. See [the preparation record](../../deployment/opencpn/README.md).
+Only temporary package inspection files were used on the Pi and removed; no
+package was installed or executed. The charts remain on the Mac. Saved test
+access details are in ignored `local/navigation-test-access.env`, mode 0600.
