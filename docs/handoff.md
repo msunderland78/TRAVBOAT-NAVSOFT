@@ -38,9 +38,12 @@ while X/process health is separate; authentication and lockout remain enabled.
 **Next: finish [Mac VNC setup](mac-vnc.md).** The owner reports native VNC is
 reliable and Firefox works well. Installed app metadata confirms TigerVNC
 1.16.2 and Firefox 161.0.1; Safari was not tested. Detailed comfort/clipboard/
-timing, ten-minute disconnect, unsaved-state browser switching, observer policy,
-RDP, iPad and VPN testing remain open. The owner planned a ten-minute absence;
-do not count it passed until they report the reconnect and retained state.
+timing, observer policy, RDP, iPad and VPN testing remain open. The owner now
+confirms both clients work after ten minutes, retaining the same windows and
+unsaved text. Both services subsequently inspected healthy with zero restarts.
+The Mac-only single-operator transport is accepted for Step 05, with full G1
+still open: iPad and observer capabilities blocked pending tests/implementation,
+optional RDP deferred while using the working VNC/browser pair for app tests.
 The owner reports an iPad Air M4 running 27.2.1 for later tests. Mac model/OS
 were directly read: Mac16,12, 16 GiB, macOS 27.2.1. Test URLs and the shared
 session password are saved in ignored `local/navigation-test-access.env`,
@@ -54,8 +57,9 @@ runtime compatibility remain untested. The owner selected Traverse City,
 Michigan / Great Lakes. NOAA's district archive and four focused Traverse City /
 Grand Traverse Bay exchange sets are downloaded and ZIP-checked in ignored
 `charts/noaa-great-lakes/2026-12-05/` on the Mac, with dated manifests/hashes.
-No chart was loaded or copied to the Pi. Neither OpenCPN nor qtVlm is installed;
-G1 must pass first. All navigation inputs stay disabled. GRIB/polar selection,
+OpenCPN build/Compose/autostart assets are now authored; runtime deployment is
+next. Neither OpenCPN nor qtVlm is installed yet. All navigation inputs stay
+disabled. GRIB/polar selection,
 chart rendering, host reboot, restore, offline and 24-hour soak remain open.
 
 The current qtVlm 6.0.1 Pi 5 archive was also downloaded on the Mac for static

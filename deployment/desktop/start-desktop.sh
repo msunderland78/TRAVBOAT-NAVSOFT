@@ -12,6 +12,9 @@ xauth -f "$XAUTHORITY" add "$DISPLAY" MIT-MAGIC-COOKIE-1 "$(python3 -c 'import s
 x_pid= session_pid=
 cleanup() {
     trap - TERM INT EXIT
+    if [[ -x /usr/local/bin/stop-navigation-app ]]; then
+        /usr/local/bin/stop-navigation-app || true
+    fi
     # Give the session a chance to save before its X server disappears.
     if [[ -n "$session_pid" ]]; then
         kill -TERM "$session_pid" 2>/dev/null || true

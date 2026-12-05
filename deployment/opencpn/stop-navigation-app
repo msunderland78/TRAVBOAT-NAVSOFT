@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+pgrep -x opencpn >/dev/null || exit 0
+timeout 8 /usr/bin/opencpn --remote --quit || true
+for _ in {1..10}; do
+    pgrep -x opencpn >/dev/null || exit 0
+    sleep 1
+done
+printf 'OpenCPN did not exit after its quit request; sending TERM\n' >&2
+pkill -TERM -x opencpn || true

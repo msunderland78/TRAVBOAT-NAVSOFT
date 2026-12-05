@@ -1,0 +1,7 @@
+Package: opencpn opencpn-data
+Pin: release o=LP-PPA-opencpn-opencpn
+Pin-Priority: 600
+
+Package: *
+Pin: release o=LP-PPA-opencpn-opencpn
+Pin-Priority: 100

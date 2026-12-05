@@ -7,8 +7,9 @@ feed, replay, USB mapping or physical output was enabled.
 
 **Outcome: the isolated desktop is running and protocol smoke tests pass.
 The owner reports reliable MacBook VNC and successful Firefox access. Detailed
-client acceptance remains incomplete; G1 has not passed. OpenCPN and qtVlm
-installation has not started.**
+client acceptance remains incomplete. The Mac-only, single-operator transport
+is accepted for the next software bench step; the full G1 client matrix remains
+open. OpenCPN build assets are being prepared; qtVlm is not installed.**
 
 ## Platform and scope
 
@@ -89,7 +90,7 @@ It starts retained images without builds or pulls. Host reboot is NOT RUN.
 | Mac native operator feedback | Owner reports VNC is "pretty reliable". Exact timing, clipboard and full interaction checklist remain unmeasured. |
 | Mac browser operator feedback | Owner explicitly used Firefox and reports the browser "works great too". Safari was not tested; exact unsaved-state continuity across clients remains to confirm. |
 | Desktop resolution / terminal | Server remains 1600×900 with client resizing disabled; viewer scaling was not inspected. The desktop terminal is inside the isolated container. `ping` is absent and there is no external default route; this does not indicate failed SSH. |
-| Ten-minute viewer absence | Owner planned to reconnect after ten minutes. Result pending. During this interval no agent viewer connection, desktop restart or desktop change was made. |
+| Ten-minute viewer absence | PASS, owner-reported: both VNC and Firefox work after the wait, with the same windows and unsaved text. No agent viewer connection, desktop restart or desktop change was made during the interval. Subsequent host inspection found both services healthy, zero restarts and no OOM. Reconnect duration was not measured. |
 
 Raw evidence is in ignored `local/validation/2026-12-04-inventory/`. It includes
 the failed experiments, source hashes, package manifests, image IDs, screenshots,
@@ -97,13 +98,21 @@ Compose/runtime state, socket permissions, process IDs and file checksums.
 
 ## Next gate
 
-Continue [Mac VNC setup](../mac-vnc.md): record remaining interaction,
-readability, clipboard and reconnect results. Complete ten-minute disconnection,
-same-session native/browser switching with trusted browser TLS, observer policy,
-iPad testing and RDP evaluation before claiming G1. The Mac-only start does not
-waive the later required client matrix.
+The owner confirmed the same windows and unsaved text after the ten-minute wait
+through both clients. VNC is selected for the single-operator Mac bench, with
+Firefox as fallback. This supports the next application step under the owner's
+Mac-first scope and Step 04's provision to explicitly record missing capabilities.
+It is not full G1/client-matrix acceptance: iPad acceptance is blocked pending
+the later actual-device test, observer access is unavailable until a server-side
+view-only policy is implemented/tested, and optional RDP is deferred while the
+working VNC/browser pair is used to test applications. RDP is not rejected or
+claimed equivalent. No second operator/observer is supported in this run.
 
-OpenCPN is the next application step **after G1**. qtVlm follows its independent
+Continue [Mac VNC setup](../mac-vnc.md) for detailed gestures, clipboard, numeric
+comfort ratings and timing. Complete those and the broader client/access matrix
+before software-release acceptance. None of these missing tests is waived.
+
+OpenCPN is the next application step for this scoped bench. qtVlm follows its independent
 artifact/license and software tests. No application, chart, offline boot,
 full restore, soak, VPN or marine-input acceptance is claimed by this record.
 

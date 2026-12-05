@@ -1,0 +1,95 @@
+# OpenCPN bench only: no navigation connections, devices or published host ports.
+x-runtime: &runtime
+  platform: linux/arm64
+  user: "1000:1000"
+  restart: "on-failure:3"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 256
+  stop_grace_period: 45s
+  logging:
+    driver: local
+    options:
+      max-size: 10m
+      max-file: "3"
+  networks: [bench]
+
+services:
+  opencpn-desktop:
+    <<: *runtime
+    image: ${NAV_DESKTOP_IMAGE:?Set the reviewed desktop image tag}
+    build:
+      context: .
+      dockerfile: deployment/opencpn/Dockerfile
+    shm_size: 256mb
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=256m,mode=1777
+    volumes:
+      - type: bind
+        source: ${NAV_DATA_ROOT:?Set the verified data root}/opencpn/home
+        target: /home/ubuntu
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${NAV_ACCESS_ROOT:?Set the verified socket directory}/vnc
+        target: /run/access
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${NAV_CHARTS_DIR:?Set the verified chart directory}
+        target: /charts/traverse-city
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${NAV_EXCHANGE_DIR:?Set the verified exchange directory}
+        target: /exchange
+        bind:
+          create_host_path: false
+    secrets: [vnc-password]
+    healthcheck:
+      test: [CMD, /usr/local/bin/opencpn-health.sh]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+  opencpn-web:
+    <<: *runtime
+    image: ${NAV_WEB_IMAGE:?Set the reviewed web image tag}
+    build:
+      context: deployment/desktop
+      target: web
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=32m,mode=1777
+    secrets: [web-cert, web-key]
+    environment:
+      NAV_VNC_HOST: opencpn-desktop
+    command: ["--ssl-only", "--cert=/run/secrets/web-cert", "--key=/run/secrets/web-key", "--web=/usr/share/novnc", "--unix-listen=/run/access/web.sock", "--unix-listen-mode=0600", "opencpn-desktop:5901"]
+    volumes:
+      - type: bind
+        source: ${NAV_ACCESS_ROOT:?Set the verified socket directory}/web
+        target: /run/access
+        bind:
+          create_host_path: false
+    depends_on:
+      opencpn-desktop:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python3, /usr/local/bin/web-health.py]
+      interval: 15s
+      timeout: 8s
+      start_period: 15s
+      retries: 3
+
+networks:
+  bench:
+    internal: true
+
+secrets:
+  vnc-password:
+    file: ${NAV_VNC_PASSWORD_FILE:?Set a mode-0600 TigerVNC password file}
+  web-cert:
+    file: ${NAV_WEB_CERT_FILE:?Set the localhost TLS certificate file}
+  web-key:
+    file: ${NAV_WEB_KEY_FILE:?Set the mode-0600 TLS key file}

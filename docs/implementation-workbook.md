@@ -3,7 +3,8 @@
 Prepared: 2026-12-04. **Implementation started; first desktop proof running.**
 
 Current evidence: [2026-12-04 bench record](testing/2026-12-04-desktop-probe.md).
-MacBook operator acceptance is pending. The sequence and later gates remain in force.
+MacBook VNC/Firefox continuity is owner-confirmed; broader client acceptance
+remains open. The sequence and later gates remain in force.
 
 This is the working procedure for turning the [high-level design](deployment-plan.md)
 into a usable OpenCPN and qtVlm installation. Use the design for the reasons behind
@@ -15,8 +16,11 @@ boat installation. Actual navigation data is the final stage.**
 Steps 00–02 now have a Mac-only disposable-proof baseline and Step 03 has
 server/protocol evidence. Runnable desktop assets and private installation
 settings exist. Human client acceptance and the broader route/recovery matrix
-remain open. Commands for later steps are still future procedures, not evidence
-of execution; application installation waits for G1.
+remain open. The owner's Mac-first, single-operator scope now has an accepted
+VNC/browser transport for Step 05. As allowed by the Step 04 exit, missing iPad
+and observer capabilities are explicitly blocked and optional RDP deferred in
+the dated record. This scoped progression is not full G1 or release acceptance.
+Commands for later steps remain future procedures until separately evidenced.
 
 ## 1. How to use this workbook
 
@@ -55,12 +59,12 @@ See the dated record for failures, fixes and remaining client tests.
 
 | Step | Work | Required before continuing | Current state |
 | --- | --- | --- | --- |
-| 00 | Agree test scope and prepare records | Client/task matrix and no-feed boundary recorded | PASS for Mac-only empty desktop; app fixtures pending |
+| 00 | Agree test scope and prepare records | Client/task matrix and no-feed boundary recorded | PASS for single-operator Mac bench; NOAA Traverse City charts prepared; GRIB/polar pending |
 | 01 | Read-only BOATPI5 inventory | G0: actual platform, capacity, ports, storage and recovery access known | PASS for disposable bench subset; VPN/onsite recovery pending |
 | 02 | Prepare isolated bench storage and access | Paths, ownership, network restrictions and private settings checked | PASS for isolated socket/SSH proof |
-| 03 | Build one persistent desktop proof | Desktop starts at boot, native/browser reach the same session | DEGRADED: server smoke passes; operator/browser trust and host boot pending |
-| 04 | Compare desktop protocols and interaction | G1: usable desktop transport selected; RDP result recorded | BLOCKED on real-client tests; G1 open |
-| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | NOT RUN |
+| 03 | Build one persistent desktop proof | Desktop starts at boot, native/browser reach the same session | DEGRADED: native/browser ten-minute continuity passes; host boot pending |
+| 04 | Compare desktop protocols and interaction | G1: usable desktop transport selected; RDP result recorded | Mac single-operator transport accepted for Step 05; full G1 open: iPad/observer blocked, optional RDP deferred |
+| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | IN PROGRESS: build assets prepared; runtime tasks pending |
 | 06 | Install and test qtVlm without feeds | G2: both applications independently usable | NOT RUN |
 | 07 | Test both together and tune graphics | Measured performance with both applications open | NOT RUN |
 | 08 | Validate real clients, VPN paths and access controls | Local and remote client matrix completed | NOT RUN |

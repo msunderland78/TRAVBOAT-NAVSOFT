@@ -69,7 +69,9 @@ National Oceanic and Atmospheric Administration, accessed 2026-12-05,
 
 ## Next execution step
 
-Finish workbook G1 first. Then build the OpenCPN desktop using the proved
+The [Mac-only transport checkpoint](../../docs/testing/2026-12-04-desktop-probe.md)
+now supports the first single-operator application bench; full G1 remains open.
+Build the OpenCPN desktop using the proved
 non-root, software-rendered, isolated desktop/access pattern with its own durable
 HOME and read-only chart mounts. Record the resolved dependency manifest, actual
 image digest and About-dialog version. Autostart must not download packages or
@@ -77,3 +79,27 @@ charts. Keep all inputs, plugins that contact live services, and outputs disable
 Exercise chart display, five-waypoint route editing/export/import, application
 restart and container recreation before adding qtVlm. OpenCPN is not installed
 yet; no chart rendering, route or application persistence result is claimed.
+
+The Dockerfile extends the retained desktop image
+`travboat/navigation-desktop:probe-00f21adf8c09dc7871102253633dd2ebb3dd1ce6`.
+Before building, require its local ID to equal
+`sha256:939d71736e09b21648b0c8353417549c880164e5612433ccf2c5d1e648ead25f`.
+The PPA key file contains public keys only. Signed APT metadata plus the selected
+package digests are checked during build. The full installed manifest is retained
+in `/usr/local/share/navigation/packages.tsv`; dependencies remain recorded,
+not completely locked. The root build context permits only listed build assets.
+
+`deployment/compose/navigation.yaml` uses its own application HOME, read-only
+chart directory, writable `/exchange`, internal network and the existing private
+socket/TLS boundary. Copy `config/opencpn.env.example` to ignored installation
+storage and fill only inspected paths. Stop the proof before reusing its sockets.
+The parent's new `navigation.service` selects a separate Compose project; it must
+not run alongside the proof when sharing the same access sockets.
+
+Xfce autostarts OpenCPN with OpenGL disabled initially. A new profile has no
+data connections and points to `/charts/traverse-city`. Existing settings are
+preserved; a nonempty data-connection configuration refuses the bench launch.
+The health check covers X/session and application process existence, not GUI
+responsiveness. Closing OpenCPN leaves its desktop available but makes the
+application health check fail until reopened. Shutdown requests a normal app
+quit before ending Xfce/X; runtime validation of that behavior is still pending.

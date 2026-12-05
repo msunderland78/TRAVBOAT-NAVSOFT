@@ -1,4 +1,5 @@
 """Verify the local TLS endpoint and backend name without failed VNC logins."""
+import os
 import socket
 import ssl
 
@@ -13,4 +14,4 @@ with socket.socket(socket.AF_UNIX) as connection:
 # failure blacklist. Never use an unauthenticated RFB connection as a heartbeat.
 # Desktop process/X health is checked separately; authenticated end-to-end
 # interaction belongs to the acceptance test, not a recurring probe.
-socket.getaddrinfo("desktop-probe", 5901, type=socket.SOCK_STREAM)
+socket.getaddrinfo(os.environ.get("NAV_VNC_HOST", "desktop-probe"), 5901, type=socket.SOCK_STREAM)

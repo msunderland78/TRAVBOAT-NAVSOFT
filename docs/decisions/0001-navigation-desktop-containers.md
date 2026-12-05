@@ -56,3 +56,15 @@ The prototype uses private Unix sockets forwarded through SSH because Docker
 did not publish requested loopback ports on an internal-only bridge. This keeps
 the runtime isolated and publishes no Pi TCP ports; the parent records that
 access boundary in ADR 0004.
+
+## Mac-only application bench checkpoint
+
+The owner now reports reliable TigerVNC and Firefox use and confirms that both
+return to the same windows and unsaved text after a ten-minute absence. Both
+services remained healthy with zero restarts. This supports retaining the
+1600×900 software-rendered desktop/access design for OpenCPN's first bench run.
+Numeric interaction timing and complete client acceptance are not yet measured.
+Under the owner's Mac-first scope, use one controlling operator, defer optional
+RDP while testing applications, and explicitly block untested iPad/observer
+capabilities. The Step 04 exit permits recording missing capabilities; this
+checkpoint does not claim full G1 or eliminate the later client/access matrix.

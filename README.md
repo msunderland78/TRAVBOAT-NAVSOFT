@@ -10,7 +10,8 @@ inventory, ARM64 builds, authenticated display smoke, isolation and persistence.
 Continue the operator checklist with [Mac VNC setup](docs/mac-vnc.md). Detailed
 client acceptance remains open. OpenCPN's ARM64 packages and Traverse City chart
 fixtures are [prepared](deployment/opencpn/README.md); OpenCPN and qtVlm are not
-installed yet. The workbook requires the desktop gate first.
+installed yet. The Mac-only transport checkpoint now supports the first
+single-operator OpenCPN bench; the full client matrix remains open.
 
 Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)
 to do the work in order and record results with its

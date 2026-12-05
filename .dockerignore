@@ -1,0 +1,17 @@
+# Root build context: allow only reviewed build assets, never local credentials/data.
+**
+!deployment/
+!deployment/desktop/
+!deployment/desktop/start-desktop.sh
+!deployment/opencpn/
+!deployment/opencpn/Dockerfile
+!deployment/opencpn/opencpn-archive.asc
+!deployment/opencpn/opencpn.sources
+!deployment/opencpn/apt-preferences
+!deployment/opencpn/package-selection.json
+!deployment/opencpn/check-packages.py
+!deployment/opencpn/start-opencpn.sh
+!deployment/opencpn/stop-navigation-app
+!deployment/opencpn/opencpn-health.sh
+!deployment/opencpn/initialize-profile.py
+!deployment/opencpn/opencpn-autostart.desktop

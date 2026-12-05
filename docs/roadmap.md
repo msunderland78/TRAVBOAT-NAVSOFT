@@ -22,15 +22,17 @@
    directly inspected BOATPI5, prepared isolated storage/access, and deployed the
    desktop proof. Server/protocol/persistence smoke passes; G1 is still open.
 2. The owner reports successful MacBook VNC and Firefox use. Complete remaining
-   [MacBook VNC](mac-vnc.md) interaction, ten-minute reconnect and unsaved-state
-   browser switching, then the broader Step 04 matrix. The owner reports an iPad
+   [MacBook VNC](mac-vnc.md) interaction/timing. The ten-minute reconnect and
+   unsaved-state browser switching now pass by owner report; broader Step 04
+   acceptance remains open. The owner reports an iPad
    Air M4 on 27.2.1 for later testing. RDP and observer permissions remain pending.
 3. Finish VPN route and onsite recovery checks before depending on them. No host
    reboot, physical device or actual navigation input was tested.
 4. OpenCPN 5.14.2 ARM64 artifacts now pass signature/hash/architecture checks;
    NOAA Traverse City / Grand Traverse Bay chart fixtures are downloaded on the
-   Mac. See [preparation](../deployment/opencpn/README.md). After G1, build and
-   exercise the app. The qtVlm 6.0.1 Pi 5 archive is downloaded and statically
+   Mac. See [preparation](../deployment/opencpn/README.md). The scoped Mac
+   transport checkpoint supports building and exercising OpenCPN now; assets
+   are authored and runtime deployment is next. The qtVlm 6.0.1 Pi 5 archive is downloaded and statically
    identified as ARM64; [its preparation record](../deployment/qtVlm/README.md)
    retains the unresolved packaging terms and dependency/runtime checks.
    GRIB/polar selection remains open; both app installations are NOT RUN.
