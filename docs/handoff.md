@@ -4,6 +4,15 @@ Updated: 2026-12-05. Direct native TLS implemented and owner-confirmed.
 
 ## Direct native TLS checkpoint
 
+Follow-up at 17:40 UTC: the owner manually closed OpenCPN, then requested a
+desktop-container restart. Before restart, the container was running/unhealthy
+and OpenCPN was absent. Restarting only that same container relaunched OpenCPN
+and returned it to healthy in 11.7 seconds, with its managed window and V3D
+verified. The image/container ID stayed unchanged; the web container was not
+restarted. Access services remained active. This is a container restart test,
+not a host reboot or crash-recovery test. Evidence is
+`local/validation/2026-12-05-direct-vnc/restart-after-manual-close.txt`.
+
 Native TigerVNC now connects directly without SSH, restricted to
 `192.168.0.0/16` on private TCP 5901. X509Plain verifies the certificate and checks
 the full owner-selected BOATPI5 username/password. The owner confirms **“Opens

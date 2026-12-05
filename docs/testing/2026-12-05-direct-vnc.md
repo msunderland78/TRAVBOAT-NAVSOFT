@@ -100,3 +100,15 @@ Additional monitors, iPhone, routed VPN trials, internal-CA migration, reboot,
 restore and soak remain open. No marine inputs, replay, physical outputs or qtVlm
 were enabled. See the [access guide](../direct-vnc.md) and
 [parent operations](../../../../docs/operations/navigation-native-vnc.md).
+
+## Follow-up: restart after the owner closed OpenCPN
+
+At 17:40 UTC the owner requested restarting the desktop container after closing
+OpenCPN. Inspection confirmed no OpenCPN process and a running/unhealthy desktop
+container. `docker restart --time 45` on that selected container relaunched the
+application automatically; health returned in **11.7 seconds**. The application
+health check verified its managed window and actual V3D renderer. Container ID
+and image were unchanged, and the web container's start time did not change.
+Navigation, native socket/proxy, HTTPS and credential-helper services were active.
+No host reboot, image rebuild or manual application launch was performed. Private
+evidence is `restart-after-manual-close.txt` in this record's evidence directory.
