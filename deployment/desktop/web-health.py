@@ -1,4 +1,4 @@
-"""Verify the pinned local TLS endpoint and the fixed VNC backend."""
+"""Verify the local TLS endpoint and backend name without failed VNC logins."""
 import socket
 import ssl
 
@@ -9,5 +9,8 @@ with socket.socket(socket.AF_UNIX) as connection:
     with context.wrap_socket(connection, server_hostname="localhost") as secured:
         secured.sendall(b"GET /vnc.html HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n")
         assert b"200 OK" in secured.recv(1024)
-with socket.create_connection(("desktop-probe", 5901), timeout=3) as connection:
-    assert connection.recv(12).startswith(b"RFB 003.")
+# Reading an RFB banner then disconnecting counts toward TigerVNC's security
+# failure blacklist. Never use an unauthenticated RFB connection as a heartbeat.
+# Desktop process/X health is checked separately; authenticated end-to-end
+# interaction belongs to the acceptance test, not a recurring probe.
+socket.getaddrinfo("desktop-probe", 5901, type=socket.SOCK_STREAM)
