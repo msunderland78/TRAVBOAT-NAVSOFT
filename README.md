@@ -4,15 +4,16 @@ Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, as the
 navigation application within the larger **TRAVBOAT-OVERALL** boat system.
 Both applications remain in scope.
 
-**Status: OpenCPN 5.14.2 is running on BOATPI5 with Traverse City charts.**
+**Status: OpenCPN 5.14.2 now renders Traverse City charts with BOATPI5’s V3D GPU.**
 The [application bench record](deployment/opencpn/README.md) captures verified
 About-dialog version, ENC rendering, isolated inputs and chart/view persistence
 after container recreation. Ubuntu 24.04 is selected for this application
 container after the 26.04 app startup stalled; the host remains 26.04.1.
 The owner confirms reliable Mac TigerVNC/Firefox access and ten-minute unsaved
 session continuity. The app works in both clients, but the owner rates it 7–8/10
-with sluggish pan/zoom; graphics/comfort acceptance remains open after CPU
-rendering comparisons. Step 05 route work and the full client matrix remain open.
+with sluggish pan/zoom on the software baseline. V3D now passes focused chart/
+recreation tests with lower CPU use and quicker panning; operator comfort and
+zoom behavior still need comparison. Step 05 routes and the full client matrix remain open.
 qtVlm is prepared for review but not installed.
 
 Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)

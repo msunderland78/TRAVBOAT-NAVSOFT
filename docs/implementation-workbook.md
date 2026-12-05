@@ -1,6 +1,6 @@
 # BOATPI5 implementation, test, and validation workbook
 
-Prepared: 2026-12-04. **Implementation started; first desktop proof running.**
+Prepared: 2026-12-04. **Implementation in progress; OpenCPN V3D bench running.**
 
 Current evidence: [2026-12-04 bench record](testing/2026-12-04-desktop-probe.md).
 MacBook VNC/Firefox continuity is owner-confirmed; broader client acceptance
@@ -64,7 +64,7 @@ See the dated record for failures, fixes and remaining client tests.
 | 02 | Prepare isolated bench storage and access | Paths, ownership, network restrictions and private settings checked | PASS for isolated socket/SSH proof |
 | 03 | Build one persistent desktop proof | Desktop starts at boot, native/browser reach the same session | DEGRADED: native/browser ten-minute continuity passes; host boot pending |
 | 04 | Compare desktop protocols and interaction | G1: usable desktop transport selected; RDP result recorded | Mac single-operator transport accepted for Step 05; full G1 open: iPad/observer blocked, optional RDP deferred |
-| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | IN PROGRESS: [OpenCPN 5.14.2 bench](../deployment/opencpn/README.md) deployed; Traverse City ENCs and chart/view recreation pass; interaction DEGRADED (owner 7–8/10); GPU comparison and route tasks open |
+| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | IN PROGRESS: [OpenCPN 5.14.2 bench](../deployment/opencpn/README.md) deployed; Traverse City ENCs and chart/view recreation pass; V3D rendering/recreation pass; prior comfort DEGRADED (7–8/10), GPU operator retest and routes open |
 | 06 | Install and test qtVlm without feeds | G2: both applications independently usable | NOT RUN |
 | 07 | Test both together and tune graphics | Measured performance with both applications open | NOT RUN |
 | 08 | Validate real clients, VPN paths and access controls | Local and remote client matrix completed | NOT RUN |

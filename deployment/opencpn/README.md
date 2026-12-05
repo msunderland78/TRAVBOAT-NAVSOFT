@@ -1,5 +1,10 @@
 # OpenCPN deployment and bench record
 
+**Current runtime: V3D GPU bench.** The final section records the selected image,
+settings and limits; earlier deployment and CPU comparisons below are retained
+as historical evidence and the software rollback baseline.
+
+
 ## Initial package preparation — 2026-12-04 local / December 5 UTC
 
 The [official download page](https://opencpn.org/OpenCPN/info/downloadopencpn.html)
@@ -257,35 +262,127 @@ or practical navigation operation. Full offline/WAN-loss startup, host reboot,
 restore, rollback and soak are later steps. qtVlm remains separate and
 uninstalled pending its packaging terms and Step 05 progress. G2/G3 remain open.
 
-### V3D comparison assets — implementation in progress
+### V3D implementation and comparison — 2026-12-04 local / 2026-12-05 UTC
 
-The owner explicitly requested V3D GPU rendering after the degraded operator
-result. [navigation-v3d.yaml](../compose/navigation-v3d.yaml) extends the existing
-isolated app services with only an inspected render node and its numeric group.
-Its startup verifies V3D through GLX before starting the desktop. The app launcher
-disables Xfce compositing before OpenCPN probes graphics: this comparison found
-intermittent wxGTK probe failures with compositing on, resolved in repeated
-probes with it off. Health additionally requires the actual V3D renderer in the
-latest OpenCPN startup log. Chart correctness, access and persistence must still
-be tested for each selected image.
-Use separate HOME/access paths for the comparison and retain the software stack.
-For a cloned GPU profile, set `OpenGL=1`, `SmoothPanZoom=1`, `OpenGLExpert=1`
-and `UseAcceleratedPanning=0` while the application is stopped. New GPU profiles
-receive these defaults. The cached accelerated-pan path produced persistent
-fading/ghosting of soundings during repeated drags; disabling that optimization
-removed the defect in the repeated workload while retaining actual V3D OpenGL.
-The expert setting is required because OpenCPN otherwise re-enables the cache
-automatically. Do not enable that optimization without a new correctness test.
+The owner requested actual V3D GPU rendering. The selected bench now uses
+[navigation-v3d.yaml](../compose/navigation-v3d.yaml), retaining the same Mac
+SSH tunnel, VNC password, Firefox URL and 1600×900 session. The software baseline
+above remains stopped with its own intact HOME/image/settings for rollback.
+This is a graphics implementation checkpoint; operator comfort and the full
+software acceptance gates remain open.
 
-[Dockerfile.v3d](Dockerfile.v3d) extends the retained local OpenCPN image; require
-its ID to match `sha256:a7ec49622ddb201560125e380287ef1a2419c840f530357817007008ede79646`
-before building. It replaces the Ubuntu 1.13.1 TigerVNC packages with the
-[upstream ARM64 Ubuntu 24.04 package](https://sourceforge.net/projects/tigervnc/files/stable/1.16.2/ubuntu-24.04LTS/arm64/),
-version 1.16.2-1ubuntu1. [The selection](tigervnc-selection.json) pins its length
-and SHA-256. This is an official HTTPS download with a locally recorded digest,
-not a publisher signature. Ubuntu dependency installation retains signed APT
-metadata validation; resolved dependencies are recorded in the image manifest.
-Package metadata and maintainer scripts were inspected before installation;
-ARM64 ELF and GPL/component notices are verified and preserved. No host package
-installation or image redistribution is involved. Build/runtime validation is
-pending; the current running stack remains the software baseline.
+| Component | Recorded selection |
+| --- | --- |
+| Child runtime source | `a2b1dde5540fb5d3a3cb7bf93edfafb6588c8da5` |
+| Desktop image ID | `sha256:c10cf351f81f6afba91cebc77fdfef73d7dcf005406c5916740ef4d9ff18e311` |
+| TLS helper image ID | `sha256:72ff2bcf7b03de2f8600cd1aabd09e59e4ab336fa0db858e73a5ac33c9a89154` (unchanged) |
+| OpenCPN | `1:5.14.2+dfsg-1~bpo24.04~ppa1`, ARM64 |
+| TigerVNC | upstream Ubuntu 24.04 ARM64 `1.16.2-1ubuntu1` |
+| Mesa / libgbm | `25.2.8-0ubuntu0.24.04.5` |
+| Actual OpenCPN renderer | `V3D 7.1.10.2`; OpenGL 3.1 / GLSL 1.40; vertex/framebuffer objects |
+| Device | inspected `/dev/dri/renderD128`, mode 0660, numeric group 990, V3D platform driver |
+| Container permission | that render node only, `rw`, supplementary group 990; UID/GID 1000 |
+| App settings | `OpenGL=1`, `SmoothPanZoom=1`, `OpenGLExpert=1`, `UseAcceleratedPanning=0` |
+| Window manager | Xfce compositing disabled before OpenCPN's graphics probe |
+
+[Dockerfile.v3d](Dockerfile.v3d) extends the retained local baseline; require its
+ID `sha256:a7ec49622ddb201560125e380287ef1a2419c840f530357817007008ede79646`
+before building. It replaces TigerVNC 1.13.1 with the
+[upstream ARM64 Ubuntu 24.04 package](https://sourceforge.net/projects/tigervnc/files/stable/1.16.2/ubuntu-24.04LTS/arm64/).
+[The selection manifest](tigervnc-selection.json) pins 1,805,576 bytes and SHA-256
+`d20c746bb7e0b2cca7c24229e9a6de2050674a550ea767ee6669f75f47e0a068`.
+This is an official HTTPS download with a locally recorded digest, not a
+publisher signature. Signed Ubuntu APT metadata validation remains enabled;
+resolved dependencies are in `/usr/local/share/navigation/packages.tsv` and
+private evidence. ARM64 ELF, maintainer scripts and GPL/component notices were
+inspected. No host package installation or image redistribution occurred.
+[TigerVNC's GPU support](https://github.com/TigerVNC/tigervnc/releases/tag/v1.14.0)
+and [render-node option](https://tigervnc.org/doc/Xvnc.html) motivated the trial;
+actual application logs, rather than those capabilities alone, prove its use here.
+
+The comparison first used separate HOME, exchange and socket directories, with
+read-only shared chart sources. It maps no card node, whole DRI directory,
+serial device or USB. Read-only roots, dropped capabilities, no-new-privileges,
+internal bridge, no published host ports and bounded restarts/logs remain.
+No host group membership, device permissions, routing or VPN settings changed.
+
+#### Failures retained and corrections tested
+
+- The first Compose extension resolved its inherited file from the explicit
+  project root, then inherited an unsuitable build context. Both failed before
+  deployment. The committed extension now explicitly supplies those paths;
+  Compose validation and the ARM64 build passed.
+- GLX reported V3D while OpenCPN fell back to software with `Missing GL version`.
+  With Xfce compositing on, repeated app-probe tests were intermittent. With it
+  off, five consecutive probes passed, followed by successful app starts and
+  container recreations. The launcher applies that setting before the probe.
+  The underlying wxGTK/window-manager timing cause is not established.
+- OpenCPN's accelerated-pan cache caused persistent faded/ghosted soundings after
+  repeated drags. Disabling `UseAcceleratedPanning` with `OpenGLExpert=1` removed
+  that defect in the repeated workload while retaining V3D. The expert flag is
+  necessary: [OpenCPN otherwise re-enables the optimization](https://github.com/OpenCPN/OpenCPN/blob/Release_5.14.2/gui/src/gl_chart_canvas.cpp).
+  Do not re-enable it without a new correctness test. Fresh GPU profiles get
+  these defaults; existing profiles are preserved and must be reviewed/changed
+  while stopped. No upstream root-cause fix is claimed.
+- A no-viewer run produced delayed desktop updates and is retained separately.
+  Measurements with a continuously connected read-only RFB viewer better match
+  an interactive session. Earlier cache-enabled runs are diagnostic only,
+  including an initially encouraging 48 ms median final zoom redraw that did
+  not hold across repeats and had the chart defect.
+
+#### Focused results and remaining limits
+
+The same benchmark script, cached Traverse City harbor view at 1:12,000,
+1600×900 display, ten alternating toolbar zooms and ten 90-pixel drags were used.
+The corrected run kept a read-only raw-RFB viewer connected; the earlier baseline
+had the operator clients, so encoding load was not identical. Timings end at the
+last observed chart change, include image-sampling overhead and exclude network/
+client display latency. Do not treat this small sample as FPS or broad acceptance.
+
+| Configuration | Zoom median / worst | Pan median / worst | OpenCPN CPU-seconds, 10 zooms / 10 pans |
+| --- | --- | --- | --- |
+| Original software canvas | 0.192 / 0.230 s | 0.597 / 0.692 s | 1.45 / 3.13 |
+| V3D, corrected settings | 0.312 / 0.341 s | 0.378 / 0.418 s | 0.35 / 2.01 |
+
+Both corrected action sets observed 10/10 changes. Median first visible change
+was 0.048 s for zoom and 0.082 s for pan. Pan's last change occurred about 0.036 s
+after release, median, versus 0.200 s in the baseline. Panning and CPU use improved;
+final zoom redraw was **not faster** in this run. Soundings, symbols, labels and
+coastline remained legible after the repeated corrected drags. Temperature was
+58.95°C after that run; this is not a cooling/soak test. Wheel-specific behavior,
+operator comfort and future moving-target/radar load remain unmeasured.
+
+The selected image recreated successfully: clean stop 3 seconds, both services
+healthy 17 seconds after starting recreation. The maximized chart view, OpenGL
+settings and all four SENC/index hashes persisted. Actual V3D renderer logging
+survived recreation, with zero restarts/no OOM. The strengthened health check
+requires both GLX V3D and the renderer in the latest app startup log; a deliberate
+software-canvas launch was correctly rejected, then restored. Fresh-profile
+GPU defaults and byte-for-byte preservation of an existing profile also passed.
+Health still does not prove chart correctness or GUI responsiveness.
+
+A post-selection idle spot check showed desktop 287 MiB / 1.16% CPU, helper
+44.64 MiB / 0.01% CPU and Pi 56.2°C; this does not measure sustained load.
+
+Native authentication, wrong-password rejection, pinned TLS HTML and authenticated
+WebSocket access passed on the existing Mac tunnel endpoints. The parent `navigation.service` selects this GPU project
+on the existing access sockets; the old project is stopped, the empty proof stays
+disabled, and no host reboot has been performed. All inputs remain empty and no
+radar/AIS plugin/feed was enabled. Ask the owner to compare both usual Mac clients;
+retain the earlier DEGRADED comfort result until that retest is reported.
+
+Before comparison, a stopped software-profile/config/source/secret backup was
+copied independently to the Mac: 1,323,459 bytes, SHA-256
+`d7da8bc4a19ec74d42c5b833760f232aadea697c6c659604210e52f77f1d1cae`.
+Its mode-0600 archive is in ignored `backups/opencpn/2026-12-05/`; the IPC socket
+was intentionally omitted by tar. This verifies transfer, not a restore drill.
+Private `local/validation/2026-12-05-v3d/` holds raw records, failed variants,
+screenshots, resolved packages and deployment metadata.
+
+For rollback, stop `navigation.service` and the GPU project, restore the saved
+software service selectors to `/etc/travboat/navigation.env`, then start
+`navigation.service`. Do not run both projects against the existing sockets.
+Keep the separate GPU HOME for diagnosis; do not overwrite the software HOME.
+The reviewed private selectors/settings and image tags are recorded in the
+local deployment metadata. Full rollback, host reboot, offline/restore/soak,
+route workflows and qtVlm still require their workbook tests.

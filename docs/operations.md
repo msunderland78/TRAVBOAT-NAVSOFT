@@ -107,23 +107,32 @@ Its initial SHA-256 is
 It is a conversation-style research note, not executable or accepted deployment
 documentation. Use it in the next phase and keep validated procedures separate.
 
-## Current desktop proof
+## Current application service and retained proof
 
-The parent-owned `navigation-probe.service` starts a retained, reviewed source
-release with no build/pull at startup. Source and settings paths are recorded in
-the private mode-0600 unit environment file. Use `sudo systemctl status`, `start`
-or `stop navigation-probe.service` through the approved administration channel.
-Full host reboot is not yet tested. There are no navigation applications or feeds.
+The parent-owned `navigation.service` starts the selected OpenCPN V3D bench
+from retained images with no build/pull at startup. Private root-owned mode-0600
+selectors name the source release, Compose project and settings. Use
+`sudo systemctl status navigation.service`, or its `start`/`stop` operations, through the authorized
+administration channel. The former software app and `navigation-probe.service`
+are stopped; the empty proof service is also disabled. Never start those against
+the same sockets while the GPU service is active. Full host reboot is untested.
 
-The proof uses an internal Docker bridge and separate mode-0600 Unix sockets
-under owner-only directories. No host TCP publication exists. Run
-`python3 scripts/nav-tunnel.py` on the Mac; its ignored private JSON selects
-local TCP ports and remote socket paths, and it preserves SSH host-key checking.
-The VNC credential and bench TLS certificate are in ignored local files. Browser
-trust must be established before operator browser acceptance; do not bypass TLS.
+The runtime uses an internal Docker bridge, owner-only Unix sockets, one scoped
+GPU render node and no host TCP publication. Run `python3 scripts/nav-tunnel.py`
+on the Mac; its private JSON selects endpoints and preserves SSH host-key checks.
+The existing TigerVNC and Firefox logins/password are in ignored mode-0600
+`local/navigation-test-access.env`. TLS trust remains pinned; do not bypass it.
+All navigation inputs and physical outputs stay disabled.
 
-The first stopped profile/config/secret/certificate backup was copied to this
-Mac's ignored `backups/probe/` and its SHA-256 verified. It contains secrets:
-retain mode 0600 and do not publish it. Restore remains untested. No local helper
-contains a stored BOATPI5 or Gitea password/token. The global file is never
-shell-sourced or copied to the Pi/container.
+The [application record](../deployment/opencpn/README.md) documents GPU settings,
+image IDs, actual renderer checks, retained failure experiments and rollback.
+Keep `OpenGLExpert=1` and `UseAcceleratedPanning=0`: the cached-pan path caused
+persistent chart artifacts in this bench. The launcher disables Xfce compositing
+to avoid intermittent GL-probe failure. Do not mistake a healthy process/GLX
+renderer for chart correctness; health and visual tests serve different purposes.
+
+Stopped proof and pre-GPU application backups were independently copied to this
+Mac's ignored `backups/` and their hashes verified. They include credentials;
+retain mode 0600. Restore and a complete rollback drill remain untested. Real
+settings and source selectors remain private; GLOBAL.env is never shell-sourced
+or copied to the Pi/container.

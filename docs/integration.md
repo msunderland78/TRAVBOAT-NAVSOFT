@@ -1,7 +1,7 @@
 # Navigation integration boundaries
 
-Status: isolated desktop proof running; application/data interfaces remain planned.
-No navigation feed has been connected. See the [bench record](testing/2026-12-04-desktop-probe.md).
+Status: isolated OpenCPN V3D bench running; navigation-data interfaces remain planned.
+No navigation feed has been connected. See the [application record](../deployment/opencpn/README.md).
 
 The [deployment plan](deployment-plan.md) now proposes separate persistent
 navigation desktops with native VNC, noVNC browser fallback, and an optional

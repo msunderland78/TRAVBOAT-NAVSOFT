@@ -104,3 +104,22 @@ comparing a GPU-capable desktop server with verified V3D rendering. This does
 not select a new server/image or authorize early navigation input integration.
 The prospective radar/AIS workload reinforces graphics validation; radar
 selection/transport remains with the separate radar project and parent.
+
+## V3D bench selection
+
+The owner explicitly requested GPU rendering. Select upstream TigerVNC 1.16.2
+on the proved Ubuntu 24.04 app base, with only the inspected render node and
+numeric render group. Actual OpenCPN reports V3D 7.1.10.2; source/image/package
+pins and evidence are in the [deployment record](../../deployment/opencpn/README.md).
+Parent ADR 0004 owns the device/access boundary. Preserve the software baseline
+in a stopped, separate profile for rollback and keep the current Mac endpoints.
+
+Disable Xfce compositing before the app probe and disable OpenCPN's cached
+accelerated-pan optimization using its expert setting. These avoid observed
+probe failures and persistent chart artifacts, respectively; GPU drawing itself
+remains enabled. Require actual V3D in the latest app log for health, beyond GLX
+availability. Focused chart correctness, authentication, profile preservation
+and recreation pass. Panning and CPU use improved in the small benchmark;
+final zoom redraw did not. This selects a bench runtime, not full software or
+navigation acceptance. Operator retest, broader charts, radar/AIS, offline/
+recovery and soak remain open; no feeds or physical outputs are enabled.

@@ -1,99 +1,95 @@
 # Navigation session handoff
 
-Updated: 2026-12-04.
+Updated: 2026-12-04 local / 2026-12-05 UTC.
 
 ## Current implementation checkpoint
 
-The owner authorized implementation and chose MacBook testing first. The Pi was
-accessed with existing SSH keys and strict host-key checks. After a permission
-failure, the owner authorized its GLOBAL.env password for sudo only; no Docker
-group, sudoers, SSH trust, host routing or VPN change was made.
+**OpenCPN now uses the BOATPI5 V3D GPU.** The selected runtime source is
+`a2b1dde5540fb5d3a3cb7bf93edfafb6588c8da5`, using Ubuntu 24.04 ARM64,
+OpenCPN 5.14.2, upstream TigerVNC 1.16.2 and Mesa 25.2.8. Actual OpenCPN logs
+report `V3D 7.1.10.2`, OpenGL 3.1 / GLSL 1.40 and framebuffer/vertex buffers.
+See the [application bench record](../deployment/opencpn/README.md) for image
+IDs, pins, sources, failed variants, measurements and rollback details.
 
-Pi 5 Model B Rev 1.1, Ubuntu 26.04.1/ARM64, kernel 7.0.0-1024-raspi, Engine
-29.10.1, Compose 5.8.1 and NVMe storage are now directly verified. See the
-[bench record](testing/2026-12-04-desktop-probe.md) and parent inventory for evidence.
+The owner authorized implementation, MacBook-first testing and then V3D work.
+SSH remains key-based with strict host-key verification; the GLOBAL.env password
+is authorized for sudo only. Direct inventory verifies Pi 5 Model B Rev 1.1,
+Ubuntu 26.04.1 ARM64, kernel 7.0.0-1024-raspi, Docker 29.10.1, Compose 5.8.1 and
+NVMe storage. No host packages, group membership, sudoers, device permissions,
+routing or VPN settings were changed for GPU work.
 
-OpenCPN 5.14.2 is now running from child source
-`3d954bd41bf695784d5166f9433c6bdc5109673d`; parent service source is
-`40789132e10e3efebfdb8c0701d3e09da9163730`. See the complete
-[application bench record](../deployment/opencpn/README.md) for image IDs,
-package pins, failed experiments and focused results. The Ubuntu 26.04 app
-container built but stalled before displaying its main window. The selected
-Ubuntu 24.04 ARM64 app container displays its About dialog and Traverse City ENC
-charts. Host Ubuntu remains 26.04.1. The health check now requires a managed app
-window as well as X/session/process existence; it does not prove responsiveness.
+Parent `navigation.service` is active/enabled and selects `nav-gpu-bench` on the
+existing owner-only SSH-forwarded access sockets. Its unit source remains
+`40789132e10e3efebfdb8c0701d3e09da9163730`; parent ADR 0004 authorizes only the
+inspected render node. The desktop maps `/dev/dri/renderD128` read/write with
+numeric supplementary group 990. It remains UID/GID 1000, root filesystem
+read-only, capabilities dropped, no-new-privileges, internal bridge and no host
+TCP publication. No card, USB or navigation device is mapped. OpenCPN's peer
+REST listener is internal only, not forwarded/published or paired.
 
-Parent `navigation.service` is active/enabled for `nav-applications`.
-`navigation-probe.service` is stopped/disabled with its HOME, unit and images
-retained for rollback. Do not run both against the same access sockets. The
-successful app has a separate durable HOME from both the empty proof and failed
-26.04 profile. Exact paths/unit selectors are private in
-`local/validation/2026-12-05-opencpn/deployment.json` and host settings. Containers
-use UID/GID 1000, read-only roots, an internal bridge, no devices and no published
-host TCP ports. SSH still forwards the same owner-only Unix sockets. OpenCPN's
-built-in REST listener is internal only, not published/forwarded or paired.
+The working software baseline (`nav-applications`, source
+`3d954bd41bf695784d5166f9433c6bdc5109673d`) is stopped with its separate HOME,
+image and private service selectors retained. `navigation-probe.service` stays
+stopped/disabled; its empty-desktop proof and the failed Ubuntu 26.04 application
+profile are also retained. Never run any two stacks against the shared sockets.
+Exact settings, HOME, image IDs and rollback selectors are in ignored
+`local/validation/2026-12-05-v3d/deployment.json` and private host configuration.
 
-The owner confirms reliable MacBook TigerVNC and Firefox use and that both
-returned to the same windows and unsaved text after ten minutes away. Installed
-metadata: TigerVNC 1.16.2, Firefox 161.0.1, Mac16,12 / 16 GiB / macOS 27.2.1.
-The Mac-only single-operator transport is accepted for Step 05. Full G1 stays
-open: iPad and observer capabilities blocked pending tests/implementation,
-optional RDP deferred. The owner reports an iPad Air M4 on 27.2.1 for later
-work. Detailed comfort/clipboard/timing and VPN paths remain open. Safari was
-not tested. Existing URLs/password remain in ignored mode-0600
-`local/navigation-test-access.env`; SSH remains key-based.
+Two GPU corrections are required. The launcher disables Xfce compositing before
+the OpenCPN graphics probe; otherwise that probe intermittently reports `Missing
+GL version` despite working V3D GLX. App settings are `OpenGL=1`,
+`SmoothPanZoom=1`, `OpenGLExpert=1`, `UseAcceleratedPanning=0`. The cached panning
+optimization produced persistent faded/ghosted soundings; disabling it removed
+the defect in repeated chart drags while retaining hardware rendering. New GPU
+profiles receive these defaults; existing profiles are preserved. Do not
+re-enable the panning cache without a fresh correctness test.
 
-Four complete NOAA Traverse City / Grand Traverse Bay ENC exchange sets are
-mounted read-only and indexed. The UI shows harbor details, coastline, labels,
-symbols and soundings. About confirms 5.14.2; Connections is empty. A center-view
-and repeated zoom exercise reached Traverse City at 1:35,000. Stopping the
-service took 3 seconds with desktop exit 0; removing/recreating that desktop
-returned healthy in 12 seconds. Maximized window, chart view/path, OpenGL-off
-setting and all four SENC/index hashes persisted. Both containers had zero
-restarts/no OOM, and native authentication plus verified TLS/WebSocket smoke
-passed after recreation. OpenGL is disabled in the app; available GLX renderer
-is Mesa 25.2.8 llvmpipe, not hardware acceleration. A resource spot check was
-302.3 MiB / 6.58% CPU for desktop and 43.93 MiB / 0.01% for helper, Pi 57.3°C;
-this is not a timed performance or soak result.
+The selected image passed managed-window startup, actual V3D rendering, Traverse
+City ENC display, native authentication, wrong-password rejection and pinned TLS/
+WebSocket smoke on the usual Mac endpoints. Clean stop took 3 seconds; recreation
+returned both services healthy in 17 seconds. Maximized chart view/settings and
+all four SENC/index hashes persisted. Health now requires the latest OpenCPN
+startup to report V3D; an intentional software-canvas launch was rejected and
+then restored. Health does not prove chart correctness or responsiveness. No
+host reboot, full restore, long soak or actual input test has been performed.
 
-The proof was backed up while stopped immediately before app deployment; its
-complete archive on the Mac matches the Pi SHA-256 recorded in the app record.
-This does not prove restore of the new application profile. Failed 26.04
-startup diagnostics and its stopped profile backup are retained privately.
-No host packages were installed for debugging; temporary GDB dependencies were
-extracted under the user's cache and are removed after diagnosis.
+The owner previously confirmed reliable TigerVNC and **Firefox**, ten-minute
+reconnect with the same windows and unsaved text, and rated chart interaction
+7–8/10 with similar sluggishness in both clients. Mac metadata: TigerVNC 1.16.2,
+Firefox 161.0.1, Mac16,12 / 16 GiB / macOS 27.2.1. The new GPU operator retest is
+pending; retain **DEGRADED** comfort until reported. The same URLs/password remain
+in ignored mode-0600 `local/navigation-test-access.env`, now also identifying the
+GPU runtime. The existing tunnel is unchanged. Safari was not tested.
 
-**Performance checkpoint:** the owner now confirms OpenCPN works in both Mac
-clients but rates it 7–8/10, with similarly sluggish scrolling/zooming in each.
-Record chart interaction as DEGRADED, not comfortable/accepted. Direct desktop
-sampling measured baseline zoom median/worst 0.192/0.230 s; a short drag finished
-at 0.597/0.692 s from input start (about 0.200 s after release, median). These are
-instrumented local desktop observations, not client latency/frame-rate scores.
-Smoothing alone made little difference; llvmpipe OpenGL used more CPU and did
-not improve final redraw times, including a compositor-off comparison. See the
-[full method and table](../deployment/opencpn/README.md). The original graphics
-settings and committed launch wrapper are restored; charts display and inputs
-remain empty. No image, host package, device, network or boot change was made.
+Corrected GPU desktop measurements: ten zooms median/worst final change
+0.312/0.341 s, ten short drags 0.378/0.418 s; baseline 0.192/0.230 and
+0.597/0.692 s respectively. Median first change was 0.048 s for zoom and 0.082 s
+for pan; pan settled about 0.036 s after release versus 0.200 s previously.
+OpenCPN CPU-seconds for the two action sets fell from 1.45/3.13 to 0.35/2.01.
+Panning and CPU use improved; final zoom redraw did not. These are small,
+instrumented desktop samples with differing viewer encoding loads, not client
+latency/FPS or acceptance under radar/AIS load. Earlier cache-enabled or
+no-viewer runs remain recorded, not promoted as the corrected result.
 
-**Next: GPU-backed chart comparison before accepting comfort.** The Pi exposes
-V3D, but this TigerVNC 1.13.1 instance has no DRI3/render-node option. Evaluate a
-pinned ARM64 server with GPU support in an isolated comparison; verify V3D in
-the actual app renderer, retest chart correctness, Mac interaction and
-persistence, and retain the working baseline for rollback. The owner anticipates
-radar/AIS later. Radar transport/selection stays in RAYMARINE-RADAR; no input or
-plugin test is enabled early. Do not infer practical navigation readiness or
-Pi hardware insufficiency from this CPU-rendered bench.
+Four complete NOAA Traverse City / Grand Traverse Bay ENC sets remain mounted
+read-only; Connections is empty. Ownship's default South Carolina position is
+not a live fix. The stopped pre-GPU software-profile/config/source/secret backup
+was copied to the Mac and its SHA-256 verified; archive details are in the bench
+record. This is independent backup transfer evidence, not a restore test.
 
-The five-waypoint `BENCH-OPENCPN-01` edit/export/import and route persistence,
-day/night and remaining timing/comfort tests remain open. Do not count Step 05
-or G2/G3 complete yet.
+Continue Step 05: owner comparison on the existing Mac clients, five-waypoint
+`BENCH-OPENCPN-01` edit/save/export/import and route persistence, day/night,
+wheel-specific interaction, timing and comfort. Mac single-operator transport
+supports Step 05; full G1 stays open (iPad/observer blocked, optional RDP deferred).
+The owner reports an iPad Air M4 on 27.2.1 for later tests. qtVlm 6.0.1 is still
+Mac-downloaded/static-inspected only; packaging/redistribution terms remain
+unresolved. Both VPN paths, combined operation, GRIB/polar, offline startup,
+reboot, restore, rollback and 24-hour soak remain open.
 
-qtVlm 6.0.1 remains downloaded/static-inspected on the Mac only; AArch64 and hash
-are recorded, with no execution or Pi installation. Its packaging/redistribution
-terms remain unresolved; see [qtVlm preparation](../deployment/qtVlm/README.md).
-GRIB/polar, host reboot, full offline/WAN-loss startup, restore, rollback and
-24-hour soak remain open. All navigation inputs, replay and outputs stay
-disabled; actual boat integration is last.
+All navigation inputs, replay and outputs stay disabled. Software acceptance
+precedes isolated replay; actual navigation feeds and boat integration are last.
+Radar transport/selection stays in RAYMARINE-RADAR. V3D success does not establish
+radar/plugin compatibility or navigation readiness.
 
 ## Historical planning checkpoints
 
@@ -213,8 +209,8 @@ the parent's shared Git guidance. No BOATPI5 access or changes were part of this
 
 ## Next useful work
 
-Compare actual GPU-backed chart rendering to the recorded CPU baseline, then
-complete the OpenCPN chart/route operator exercise and remaining Step 05 tasks
+Collect the owner GPU comfort retest, then complete the OpenCPN chart/route
+operator exercise and remaining Step 05 tasks
 using the running application and existing Mac logins. Preserve the scoped
 Mac-only checkpoint and broader open client requirements. Review both Git
 states and the recorded deployed revision before changing services. Actual
