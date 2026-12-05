@@ -64,14 +64,22 @@ require the deferred full mobile matrix for informal use. Chart coverage and boa
 preferences are owner-handled; further access/VPN checks are deferred to the owner.
 A clean host reboot now passes (HTTPS back in 46.5 seconds), with saved objects,
 charts and automatic app startup verified. It did not test power removal or restore.
-Continue file/object management and a disposable restore/rollback drill. See the
+Finder sharing and a disposable same-version object restore now pass; see the
+[file/restore record](docs/testing/2026-12-05-files-transfer.md). Parent Samba
+exports only the exchange folder, encrypted SMB3/TCP 445, existing BOATPI5 login,
+and owner-approved `192.168.0.0/16`. That explicit credential authorization extends
+to this SMB passdb; do not change Linux/SSH credentials. Native/browser performance
+is again smooth by owner report, with no further tuning. Temporary/persistent layer
+operations passed with visibility/list selections resetting on restart. Keep layer
+GPX separately from object `.bkp`; full archive restore and upgrade rollback remain
+open. See the earlier
 [recovery/file record](docs/testing/2026-12-05-recovery-and-files.md). Reimporting an
 already-loaded test track produced duplicate UI entries; deleting one removed the
 stored track. It was recovered from GPX and restart-verified. Do not repeat this
 workflow with owner data or assume duplicate deletion is safe. Original routes
 remain unchanged; a hidden test mark and three-point static track are retained.
 Use [the file guide](docs/opencpn-file-management.md) and `scripts/nav-exchange.py`.
-Full-site WAN-loss, restore and soak remain open. Follow `docs/roadmap.md`;
+Full-site WAN-loss, full archive restore and soak remain open. Follow `docs/roadmap.md`;
 do not repeat completed route tests or import duplicates merely to resume.
 
 ## Access and desktop operation — 2026-12-05

@@ -93,8 +93,8 @@ See the dated record for failures, fixes and remaining client tests.
 | 07 | Test both together and tune graphics | Measured performance with both applications open | Combined run deferred with qtVlm; OpenCPN-only V3D/display evidence recorded |
 | 08 | Validate real clients, VPN paths and access controls | Local and remote client matrix completed | IN PROGRESS: direct TLS/full-password/CIDR/resize and browser handoff checks pass; Mac and informal iPad accepted; further access checks owner-deferred; iPhone/wider matrix unconfirmed |
 | 09 | Validate persistence and offline startup | Recreate and coordinated reboot retain state; no WAN dependency | IN PROGRESS: app/container persistence and startup with external container TCP/DNS unavailable pass; clean host reboot passes; full-site WAN loss open |
-| 10 | Practice failure recovery, restore and rollback | Recovery is demonstrated, not just documented | IN PROGRESS: manual-close/container and clean-host restart pass; consistent archive and object backup checked. Restore, hard power/failure and rollback drills open |
-| 11 | Evaluate optional mobile/file/share workflows | Selected features pass; others explicitly deferred | IN PROGRESS: keyed-SSH GPX transfer/object backup download checked; broader sharing/layers open |
+| 10 | Practice failure recovery, restore and rollback | Recovery is demonstrated, not just documented | IN PROGRESS: clean restart and disposable same-version object restore/deletion recovery pass; full archive, hard power/storage faults and image/state upgrade rollback open |
+| 11 | Evaluate optional mobile/file/share workflows | Selected features pass; others explicitly deferred | IN PROGRESS: Finder encrypted SMB and keyed-SSH transfers pass; layer lifecycle tested with visibility reset on restart. Broader clients/load open |
 | 12 | Run soak and software acceptance | G3: software accepted for later integration; no navigation feeds yet | NOT RUN |
 | 13 | Test isolated synthetic/replayed inputs | G4: input behavior understood before any actual feed | NOT RUN |
 | 14 | Integrate actual navigation data, last | G5: separately evidenced live-input/boat acceptance | NOT RUN |
@@ -591,9 +591,10 @@ internet services can fail clearly without preventing these software tasks.
 **Prerequisite:** Step 09 and a known-good saved baseline.
 
 A stopped full-stack archive and a final object `.bkp` were copied off the Pi and
-verified on December 5. Actual archive/database restore remains untested. One
-static track was recovered from GPX after a duplicate-import/deletion problem;
-that recovery does not prove the full restore procedure below.
+verified on December 5. A later [isolated restore](testing/2026-12-05-files-transfer.md)
+recovered the full object database using the pinned image and separate HOME,
+including reversal of a test-mark deletion from the Mac backup. Full archive,
+image/state upgrade rollback and storage-failure drills remain open.
 
 1. Write a short recovery runbook naming the service, symptoms, useful logs,
    expected recovery time and escalation. Add the verified paths and image pins
@@ -640,6 +641,12 @@ that depends on the original profile blocks software acceptance.
 ### Step 11 — Optional mobile, file exchange and network storage
 
 **Location:** UI/P/parent. **Prerequisite:** local storage and recovery are proven.
+
+The owner selected a Finder share. Parent encrypted SMB3 exports only the existing
+local exchange directory; it adds no remote-storage dependency to OpenCPN. Actual
+Mac bidirectional hashes, permissions, login/source restrictions, service stop/start
+and reconnect pass. Temporary/persistent layer lifecycle is recorded with restart
+visibility limitations. See [the dated evidence](testing/2026-12-05-files-transfer.md).
 
 Perform selected capabilities before Step 12. Otherwise record them DEFERRED;
 they are not prerequisites for the initial local-storage release. Future additions

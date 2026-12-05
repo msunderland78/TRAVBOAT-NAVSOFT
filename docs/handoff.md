@@ -1,5 +1,47 @@
 # Navigation session handoff
 
+## Current Finder and object-recovery checkpoint
+
+The owner selected Finder sharing and approved the existing BOATPI5 login with
+`192.168.0.0/16` access. Parent `navigation-smb.service` now exports only
+`OpenCPN-Exchange` on private TCP 445, requiring SMB3 encryption/signing. Finder
+shows the existing files; actual Mac SMB 3.1.1 transfers, hashes, ownership,
+full-password checks and source filtering pass. Exact connection details are in
+ignored `local/OPENCPN-ACCESS.md`; see [the file guide](opencpn-file-management.md)
+and [parent service operations](../../../docs/operations/navigation-smb.md).
+The share remains local storage inside OpenCPN as `/exchange`; it is independent
+of desktop startup. No password was saved in Mac Keychain.
+
+A fresh complete object backup was saved and independently copied to the Mac.
+Restoration into a separate offline container using the exact current desktop
+image passed, including visible routes/mark/track and every database row. After
+deleting the clone's test mark and restarting, restoration from the Mac backup
+recovered it and all original rows. This closes the same-version object-database
+restore subset, not full-host archive recovery or upgrade rollback.
+
+Temporary/persistent layer creation, list contents, read-only properties, restart
+and deletion were exercised only in the clone. Temporary layers disappeared;
+persistent GPX reloaded, but hidden/list selections reset. Recheck layer controls
+after restart and keep source GPX separately from `.bkp`. A prefixed-namespace
+generated fixture loaded zero items; preserving the default GPX namespace worked.
+The earlier duplicate-track issue remains open; avoid reimporting loaded tracks.
+
+The clone container/socket/tunnel are removed; stopped profiles remain in private
+host `config/object-drill-20261205/` for audit. Raw evidence is
+`local/validation/2026-12-05-files-transfer/`. The complete object backup remains
+`backups/opencpn/2026-12-05/BENCH-OBJECTS-2026-12-05-before-files.bkp` and has the
+same verified hash as `-final.bkp`. A separate protected SMB installation backup
+is indexed by the test record; the earlier preboot archive predates this service.
+Live desktop identity/settings/objects and charts were preserved. SMB service
+stop/start and Mac reconnect passed while OpenCPN stayed healthy.
+
+The owner clarified **“both are smooth again”** after the brief later native-VNC
+concern. No performance configuration changed. Read the
+[file/restore record](testing/2026-12-05-files-transfer.md). Next recovery work is
+full archive/image-state rollback, storage failure handling and revised-service
+boot/soak; qtVlm remains on hold and all marine inputs/replay/outputs remain off.
+Earlier checkpoints below are historical where superseded here.
+
 ## Current browser performance checkpoint
 
 The owner reported slow pan/zoom in Firefox and Chrome while native VNC stayed
@@ -313,15 +355,16 @@ campaign was started; an idle interval is not a soak test.
    cached-pan-off settings below. Never
    start the retained software/proof stacks on the active sockets. The owner
    explicitly approved the GLOBAL.env Pi password for sudo and subsequently the
-   bench HTTPS/VNC login; SSH stays keyed.
+   bench HTTPS/VNC and selected SMB login; SSH stays keyed.
 4. Read the route workflow record before repeating tests. The five-waypoint
    original and hidden import copy already exist; do not import more duplicates
    just to resume. Editing, export/import geometry, restart persistence and
    current Mac workflow feedback are recorded. Keep both routes inactive.
 5. Read the recovery/file record and preserve the retained hidden mark/track.
    Avoid importing an already-loaded track; duplicate deletion lost the stored
-   test track. Use verified GPX/object backups and the exchange helper. Next
-   recovery work is a disposable restore/rollback drill; do not repeat reboot
+   test track. Use the Finder share or retained SSH helper and verified backups.
+   Same-version object restore and layer lifecycle now have disposable evidence.
+   Next recovery work is full archive/image-state rollback; do not repeat reboot
    merely to resume. Chart coverage/preferences and further access checks are
    owner-handled/deferred. The renewed device trust profile needs owner install.
    qtVlm stays on hold. Day/night function is checked, not nighttime readability.

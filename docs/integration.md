@@ -51,6 +51,13 @@ autopilot command. Initial work uses static charts and invented routes without
 position input; later data integration is observation/simulation. Physical output
 is outside this scaffold.
 
+The owner-selected Finder transfer path now uses parent-owned
+[encrypted SMB](../../../docs/operations/navigation-smb.md) to this application's
+existing exchange directory. Inside the container it remains local `/exchange`.
+The child owns object import/export and backup validation; the parent owns the
+SMB service, credentials and network policy. Live profiles/charts are unshared,
+and SMB availability is not required for local OpenCPN operation.
+
 ## Display and portal
 
 The accepted bench now has [direct native TLS](direct-vnc.md) and private HTTPS

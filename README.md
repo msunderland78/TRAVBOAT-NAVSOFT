@@ -19,6 +19,14 @@ addresses and username, without the password. These local files are not in Gitea
 | **TigerVNC on the Mac** | Open the installed viewer; its saved default is configured. `DIRECT_NATIVE_VNC_SERVER` has the explicit-port form `<BOATPI5_IP>::5901`. | BOATPI5 username and full password; verified X509Plain TLS. Maximize to resize the remote desktop. Native sources are restricted to `192.168.0.0/16`. |
 | **Browser on Mac, iPad or iPhone** | Open `DIRECT_BROWSER_URL`, of the form `https://<BOATPI5_IP>:7843/`. | One HTTPS username/full-password login, then automatic VNC connection. Local scaling is the default; no query string or second VNC prompt is needed. |
 
+For file transfers, use **Finder → Go → Connect to Server** (Command-K) with
+`smb://<BOATPI5_IP>/OpenCPN-Exchange`, then Registered User and the same BOATPI5
+login. The exact address is in `local/OPENCPN-ACCESS.md`. This encrypted SMB3 share
+requires no tunnel and permits `192.168.0.0/16` sources. It appears as `/exchange`
+inside OpenCPN. Copy GPX files there, then import through Route & Mark Manager;
+save exports/backups there to copy onto the Mac. See the
+[file and object guide](docs/opencpn-file-management.md) for the tested workflow.
+
 The login username is saved as `DIRECT_NATIVE_VNC_USERNAME` /
 `DIRECT_BROWSER_USERNAME`; the owner selected the same full password as
 `BOATPI5_PASSWORD` in the parent's ignored `GLOBAL.env`. Never put passwords in
@@ -91,7 +99,7 @@ after the browser update. See [fallback instructions](docs/mac-vnc.md#connect-th
 | Desktop operation/recovery | Restart after manual app close passed; persistent shortcut installed; minimized window recovered by switching workspace and using the taskbar. [Handoff](docs/handoff.md). |
 | Certificate renewal and clean reboot | Bench certificates renewed through December 31, 2028; automatic startup and saved-state checks pass. [Recovery record](docs/testing/2026-12-05-recovery-and-files.md). |
 | Browser pan/zoom repair | Removed secondary screen capture from the browser path; primary-stream delivery is close to native. Owner confirms **“Smooth again.”** Single login/scaling retained. [Performance record](docs/testing/2026-12-05-browser-performance.md). |
-| Files and objects | Mark/track export, file transfer, restored-track persistence and full object backup checked. Repeated track import has an unresolved duplicate/deletion issue. [Operator guide](docs/opencpn-file-management.md). |
+| Files and objects | Finder encrypted share and bidirectional transfers pass. Complete object backup restored in a separate offline session, including recovery after test-mark deletion. Layer lifecycle tested with visibility reset on restart. Duplicate-track import/deletion remains unresolved. [Test record](docs/testing/2026-12-05-files-transfer.md), [operator guide](docs/opencpn-file-management.md). |
 | Repository attribution | Owner-approved shared co-authorship repair and future commit-helper policy recorded; Git identities preserved. [Operations](docs/operations.md#git-and-attribution). |
 
 ## Resume next session
@@ -103,8 +111,9 @@ to reconnect.** The selected release is `fast-web-20261205`, using
 rollback/evidence locations are in the handoff. A newer documentation commit does
 not imply a runtime deployment.
 
-Continue OpenCPN file/object management and a disposable backup restore/rollback
-drill. Avoid reimporting an already-loaded track until the observed duplicate
+Finder transfer and disposable object-database restore are now tested. Full
+archive restoration and image/state upgrade rollback remain open. Avoid
+reimporting an already-loaded track until the observed duplicate
 issue is resolved. Chart coverage and boat preferences are owner-handled; further
 access/VPN checks are deferred to the owner. Clean host reboot now passes. Hard
 power recovery, full-site WAN-loss and soak remain untested; no unattended soak

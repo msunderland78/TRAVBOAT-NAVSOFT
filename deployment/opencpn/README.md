@@ -1,5 +1,11 @@
 # OpenCPN deployment and bench record
 
+File operations update: [Finder exchange and isolated object restoration](../../docs/testing/2026-12-05-files-transfer.md)
+now pass on the existing desktop image. Parent Samba exports only `/exchange`;
+no image, live desktop, chart, display setting or marine input changed. Temporary/
+persistent layers were tested in a disposable clone, with visibility/list state
+resetting on restart. Full archive/upgrade rollback remains open.
+
 Current browser layer: [primary-framebuffer adapter](../../docs/decisions/0002-browser-primary-framebuffer.md),
 release `fast-web-20261205`, profile `navigation-fast-web.yaml`. Only web was replaced;
 the desktop/native image below is preserved. The selected web image is

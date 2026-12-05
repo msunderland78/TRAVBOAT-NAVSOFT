@@ -27,14 +27,18 @@ A later missing-window report was resolved by selecting workspace 1 and restorin
 the minimized taskbar entry, with no restart. See [desktop operation](mac-vnc.md#desktop-quick-launch).
 A later [clean host reboot](testing/2026-12-05-recovery-and-files.md) passed with
 SSH back in 25.1 seconds and verified HTTPS in 46.5 seconds. Automatic app startup,
-V3D and saved routes/charts passed; power interruption, restore and soak remain open.
+V3D and saved routes/charts passed; power interruption, full archive restore and
+soak remain open.
 
-Current work is file/object management and a disposable restore/rollback drill.
-Mark and static-track exports, transfer, persistence and object backup now have
-evidence. Reimporting an existing track produced duplicate UI entries; deleting
+Finder exchange and same-version object-database restoration in a disposable
+offline container now pass, including recovery after test-mark deletion. Temporary
+and persistent layer operations were exercised; visibility/list settings reset on
+restart. See the [file/restore record](testing/2026-12-05-files-transfer.md).
+Full archive restore and image/state upgrade rollback remain open. Reimporting
+an existing track produced duplicate UI entries; deleting
 one removed the stored track. The test track was restored and restart-verified,
 but this workflow remains DEGRADED. Avoid duplicate track import/deletion with
-owner data. See the [file guide](opencpn-file-management.md). Layers remain untested.
+owner data. See the [file guide](opencpn-file-management.md).
 
 Chart coverage and boat preferences are owner-handled. Further access/VPN checks
 are deferred to the owner. Full-site WAN loss remains separate. Bench root, native,
