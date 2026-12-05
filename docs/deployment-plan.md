@@ -1,6 +1,10 @@
 # BOATPI5 navigation desktop deployment and acceptance plan
 
-Prepared: 2026-12-04. Status: **proposed design; implementation has not begun**.
+Prepared: 2026-12-04. Status: **design baseline; isolated desktop proof now implemented**.
+
+The planning observations below retain their original context. Current execution
+evidence is in the [bench record](testing/2026-12-04-desktop-probe.md); application,
+client and navigation acceptance are not implied by the desktop proof.
 
 This is the high-level design and requirements guide for OpenCPN and qtVlm. It incorporates
 the owner's requirements and reviews the Gemini-generated

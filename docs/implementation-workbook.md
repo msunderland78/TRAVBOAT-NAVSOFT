@@ -1,6 +1,9 @@
 # BOATPI5 implementation, test, and validation workbook
 
-Prepared: 2026-12-04. **Planning only; every execution step is NOT RUN.**
+Prepared: 2026-12-04. **Implementation started; first desktop proof running.**
+
+Current evidence: [2026-12-04 bench record](testing/2026-12-04-desktop-probe.md).
+MacBook operator acceptance is pending. The sequence and later gates remain in force.
 
 This is the working procedure for turning the [high-level design](deployment-plan.md)
 into a usable OpenCPN and qtVlm installation. Use the design for the reasons behind
@@ -9,10 +12,11 @@ The owner's latest sequencing requirement takes precedence: **prove the software
 and its usability on the bench before connecting navigation data or moving toward
 boat installation. Actual navigation data is the final stage.**
 
-No BOATPI5 inspection, installation, image build, or client test has been performed.
-Commands below describe future implementation work; this document does not execute
-them. There are no runnable deployment assets yet. Host paths, ports, addresses,
-image pins, and service settings must come from the early steps, not guesses.
+Steps 00–02 now have a Mac-only disposable-proof baseline and Step 03 has
+server/protocol evidence. Runnable desktop assets and private installation
+settings exist. Human client acceptance and the broader route/recovery matrix
+remain open. Commands for later steps are still future procedures, not evidence
+of execution; application installation waits for G1.
 
 ## 1. How to use this workbook
 
@@ -46,16 +50,16 @@ client versions, test data, steps, actual results, and remaining issues.
 
 ### Gates and execution tracker
 
-This table is the initial tracker, not a claim of completed work. Update it with
-links to dated evidence as implementation progresses.
+This tracker distinguishes scoped bench progress from complete gate acceptance.
+See the dated record for failures, fixes and remaining client tests.
 
-| Step | Work | Required before continuing | Initial state |
+| Step | Work | Required before continuing | Current state |
 | --- | --- | --- | --- |
-| 00 | Agree test scope and prepare records | Client/task matrix and no-feed boundary recorded | NOT RUN |
-| 01 | Read-only BOATPI5 inventory | G0: actual platform, capacity, ports, storage and recovery access known | NOT RUN |
-| 02 | Prepare isolated bench storage and access | Paths, ownership, network restrictions and private settings checked | NOT RUN |
-| 03 | Build one persistent desktop proof | Desktop starts at boot, native/browser reach the same session | NOT RUN |
-| 04 | Compare desktop protocols and interaction | G1: usable desktop transport selected; RDP result recorded | NOT RUN |
+| 00 | Agree test scope and prepare records | Client/task matrix and no-feed boundary recorded | PASS for Mac-only empty desktop; app fixtures pending |
+| 01 | Read-only BOATPI5 inventory | G0: actual platform, capacity, ports, storage and recovery access known | PASS for disposable bench subset; VPN/onsite recovery pending |
+| 02 | Prepare isolated bench storage and access | Paths, ownership, network restrictions and private settings checked | PASS for isolated socket/SSH proof |
+| 03 | Build one persistent desktop proof | Desktop starts at boot, native/browser reach the same session | DEGRADED: server smoke passes; operator/browser trust and host boot pending |
+| 04 | Compare desktop protocols and interaction | G1: usable desktop transport selected; RDP result recorded | BLOCKED on real-client tests; G1 open |
 | 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | NOT RUN |
 | 06 | Install and test qtVlm without feeds | G2: both applications independently usable | NOT RUN |
 | 07 | Test both together and tune graphics | Measured performance with both applications open | NOT RUN |
@@ -801,6 +805,6 @@ only intended files, commit through `scripts/commit-ai.sh`, inspect CODEX author
 committer and AI trailer, and sync each owning Gitea repository independently.
 Verify the remote commit. GitHub synchronization stays with the owner.
 
-The immediate next implementation unit, when requested, is **Steps 00–01:
-prepare the run record and inspect BOATPI5 read-only**. Its output determines the
-real paths, versions and bindings needed to make Step 02 concrete.
+The next task is the [MacBook VNC test](mac-vnc.md), followed by trusted browser
+switching and Step 04 client/protocol evaluation. See the current
+[bench record](testing/2026-12-04-desktop-probe.md) before repeating host work.

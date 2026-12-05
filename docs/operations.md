@@ -6,25 +6,28 @@ Use the [implementation workbook](implementation-workbook.md) for ordered bench
 setup, application/client tests, failure diagnosis, recovery and acceptance. Copy
 its [test record](testing/test-record-template.md) for each run. The
 [design plan](deployment-plan.md) supplies architecture rationale and sources.
-No deployment has occurred. Keep navigation inputs disabled until software
+The [first desktop proof](testing/2026-12-04-desktop-probe.md) is running;
+[Mac access](mac-vnc.md) and real-client acceptance are next. Keep navigation inputs disabled until software
 acceptance; actual feeds and USB/boat integration are the last stage.
 
 ## BOATPI5 and shared configuration
 
-The owner reports BOATPI5 is a Raspberry Pi 5 with 16 GB RAM running Ubuntu
-Server 26.04 with Docker and Compose configured. This workstation already has
-SSH public-key access. Initialization did not connect to or change BOATPI5.
+The first implementation run directly verified Pi 5, Ubuntu 26.04.1 ARM64,
+Docker Engine 29.10.1, Compose 5.8.1, NVMe storage and key-based SSH. Docker
+requires sudo; the owner authorized the BOATPI5 password from GLOBAL.env for
+sudo only. Supply it through protected stdin, never arguments or Compose.
+No Docker group/sudoers change was made. See the dated bench record for scope.
 
 The parent's local `GLOBAL.env` is two levels above this repository root. The
 keys `BOATPI5_IP` and `BOATPI5_USERNAME` are available for connection discovery;
 prefer the existing SSH key and preserve host-key verification. Read only the
-values needed by the current task as data. A password key is present, but no
-password is needed for this scaffold or the intended key-based workflow.
+values needed by the current task as data. The BOATPI5 password key is authorized for sudo only;
+SSH continues to use the existing key-based workflow.
 Do not print credentials, shell-source the file, copy it here, or pass it wholesale
 to Compose. Do not assume `BOATPI5` is a configured DNS name or SSH alias merely
 because it is the device's name.
 
-Before deployment, inspect and record the actual OS/kernel/architecture,
+Before additional deployment, review the recorded OS/kernel/architecture,
 Docker/Compose versions, existing services, storage/permissions, resource use,
 and needed devices. Shared OS/network changes belong in the overall repository;
 navigation-specific installation assets belong here.
@@ -103,3 +106,24 @@ Its initial SHA-256 is
 `d88d9ab7fe372eb450fc69da4a7b99668ae57d7d0e9a493ee2c5ae93fe742c0d`.
 It is a conversation-style research note, not executable or accepted deployment
 documentation. Use it in the next phase and keep validated procedures separate.
+
+## Current desktop proof
+
+The parent-owned `navigation-probe.service` starts a retained, reviewed source
+release with no build/pull at startup. Source and settings paths are recorded in
+the private mode-0600 unit environment file. Use `sudo systemctl status`, `start`
+or `stop navigation-probe.service` through the approved administration channel.
+Full host reboot is not yet tested. There are no navigation applications or feeds.
+
+The proof uses an internal Docker bridge and separate mode-0600 Unix sockets
+under owner-only directories. No host TCP publication exists. Run
+`python3 scripts/nav-tunnel.py` on the Mac; its ignored private JSON selects
+local TCP ports and remote socket paths, and it preserves SSH host-key checking.
+The VNC credential and bench TLS certificate are in ignored local files. Browser
+trust must be established before operator browser acceptance; do not bypass TLS.
+
+The first stopped profile/config/secret/certificate backup was copied to this
+Mac's ignored `backups/probe/` and its SHA-256 verified. It contains secrets:
+retain mode 0600 and do not publish it. Restore remains untested. No local helper
+contains a stored BOATPI5 or Gitea password/token. The global file is never
+shell-sourced or copied to the Pi/container.

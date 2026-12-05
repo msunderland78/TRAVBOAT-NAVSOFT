@@ -1,0 +1,101 @@
+# First BOATPI5 desktop proof — 2026-12-04
+
+The owner authorized implementation, selected the MacBook first, and authorized
+the stored BOATPI5 password for sudo while retaining SSH key login. Tests ran
+on December 4 local time / December 5 UTC. No navigation application, chart,
+feed, replay, USB mapping or physical output was enabled.
+
+**Outcome: the isolated desktop is running and native protocol smoke tests pass.
+MacBook operator testing and browser acceptance are still pending. G1 has not
+passed; OpenCPN and qtVlm installation has not started.**
+
+## Platform and scope
+
+The verified board is Raspberry Pi 5 Model B Rev 1.1, Ubuntu 26.04.1 LTS,
+kernel `7.0.0-1024-raspi`, ARM64. Docker Engine 29.10.1 and Compose 5.8.1 target
+the local Unix socket. The initial SSH account needed sudo for Docker; the
+owner authorized that method. No group, sudoers or SSH trust change was made.
+
+The 465.8 GiB NVMe contains the ext4 root with 436 GiB free before build. About
+15 GiB RAM is usable, with no swap. The 60-second idle sample was 93–100% idle,
+mostly 100%; temperature was 55.1°C initially and 51.25°C at its end. No existing
+containers were present. Boot warnings were preserved for later commissioning;
+this is not a power/cooling/endurance certification. See the parent's
+[host inventory](../../../../docs/operations/boatpi5-bench-inventory.md).
+
+Mac16,12, 16 GiB RAM, macOS 27.2.1 were read directly. TigerVNC Viewer 1.16.2 is
+the first candidate; its installed version and human interaction remain pending.
+The owner reports an iPad Air M4 on iPadOS 27.2.1 for later testing. Static charts,
+GRIB and polar fixtures remain unselected and block application tasks.
+
+Workbook targets remain unchanged. This unit is limited to one controlling
+operator and the empty desktop, with 1600×900 resolution. Observer authorization,
+RDP evaluation, iPad, VPNs and optional extensions are not passed by implication.
+
+## Implemented boundary and versions
+
+The deployed source archive is `00f21adf8c09dc7871102253633dd2ebb3dd1ce6`.
+It was transferred over verified SSH with a locally recorded archive checksum;
+no Gitea credentials or workstation private key were transferred. Real paths,
+credentials, certificates, manifests and raw logs remain ignored/private.
+
+| Component | Version or image identity |
+| --- | --- |
+| Ubuntu base | 26.04, `sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd` |
+| Xfce session / TigerVNC | 4.20.4-1 / 1.15.0+dfsg-2build1 |
+| noVNC / websockify | 1:1.6.0-2 / 0.13.0+dfsg1-2ubuntu1 |
+| Desktop image | `sha256:939d71736e09b21648b0c8353417549c880164e5612433ccf2c5d1e648ead25f` |
+| Web image | `sha256:8d48b627155ff59597f354cc8429bb3e1b52878501a344fd328b029a24afaaf9` |
+| Renderer | Mesa 26.2.4, llvmpipe LLVM 22.1.2; software, no acceleration |
+
+Direct dependencies are pinned and APT signature validation was retained.
+Complete package manifests and packaged copyright files are retained inside
+the images; transitive versions are recorded, not fully reproducibly locked.
+[Build sources and licenses](../../deployment/desktop/README.md) describe that
+limit. Images are local to the Pi and have not been distributed.
+
+Both services use UID/GID 1000, read-only roots, dropped capabilities,
+no-new-privileges, no device mounts, bounded logs and `on-failure:3`. Desktop
+HOME is separate from chart/other-app directories. Mode-0600 Unix access sockets
+are inside owner-only directories. SSH forwards them to Mac loopback; **no Pi
+TCP ports are published**. Both containers remain on the internal bridge and
+an outbound TCP test returned network-unreachable. The browser helper uses TLS,
+with pinned certificate verification in tools; Mac trust has not been changed.
+
+The parent boot-start unit is enabled and was exercised with service stop/start.
+It starts retained images without builds or pulls. Host reboot is NOT RUN.
+
+## Results and retained failures
+
+| Test | Result and evidence |
+| --- | --- |
+| Read-only inventory / G0 bench subset | PASS for this Mac-only disposable proof. External VPN routes and onsite recovery remain unverified; no host reboot was attempted. |
+| First Docker command | FAIL: socket permissions. Resolved through explicit owner-authorized sudo; no access-group change. |
+| First Xvnc startup | FAIL: unsupported `-Disconnect=0`; bounded retries stopped. Removed that flag after checking installed options; shared display starts healthy. |
+| First host port publication | FAIL: Docker accepted loopback mappings on an internal-only bridge but created no listeners. Replaced with supported Unix sockets, preserving network isolation. |
+| Native RFB authentication | PASS: only VncAuth offered; wrong password rejected; correct password accepted through SSH. |
+| Render/input/reconnect smoke | PASS: 1600×900 framebuffer inspected, keyboard input delivered to Mousepad, unsaved text visible after reconnect. This is an automated protocol client, not the Mac viewer usability test. |
+| TLS/noVNC static page | PASS with pinned certificate/hostname verification; local browser assets served. |
+| WebSocket transport | PASS after fixing the health check: authenticated TLS WebSocket reaches the 1600×900 display after ten repeated health checks and helper restart. |
+| Browser health check | FAIL initially: reading an RFB banner then closing counted as a security failure and eventually blacklisted the helper. Replaced with verified TLS-page and DNS checks; desktop has its own X/process health. Authentication and blacklist protection remain enabled. |
+| Helper isolation | PASS: restarting only the web helper retained X server, session and editor PIDs. |
+| Graceful stop | PASS: both containers exited 0 without OOM, about two seconds for the observed stop. |
+| Saved-state recreation | PASS: new desktop container ID; saved editor file SHA-256 unchanged and reopened after recreation. |
+| Backup | Initial stopped backup copied to Mac; SHA-256 matched. It predates the final health-check correction and retains that older source configuration. Full restore and a release backup are NOT RUN. |
+| Resource spot check | Desktop 339.6 MiB, helper 44.66 MiB, about 14 GiB host MemAvailable, 54.55°C; not an app/soak result. |
+
+Raw evidence is in ignored `local/validation/2026-12-04-inventory/`. It includes
+the failed experiments, source hashes, package manifests, image IDs, screenshots,
+Compose/runtime state, socket permissions, process IDs and file checksums.
+
+## Next gate
+
+Follow [Mac VNC setup](../mac-vnc.md) and report actual viewer interaction,
+readability, clipboard and reconnect results. Complete ten-minute disconnection,
+same-session native/browser switching with trusted browser TLS, observer policy,
+iPad testing and RDP evaluation before claiming G1. The Mac-only start does not
+waive the later required client matrix.
+
+OpenCPN is the next application step **after G1**. qtVlm follows its independent
+artifact/license and software tests. No application, chart, offline boot,
+full restore, soak, VPN or marine-input acceptance is claimed by this record.

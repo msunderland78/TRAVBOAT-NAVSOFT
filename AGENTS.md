@@ -13,9 +13,14 @@ In the standard workspace, the parent is `../..`. Read its `AGENTS.md`,
 The README links all parent references and the Gitea location for standalone use.
 Read `docs/deployment-plan.md` for design context and
 `docs/implementation-workbook.md` for the step-by-step execution/testing sequence.
-Its desktop recommendation and ADR 0001 are proposed, not deployed hardware evidence.
+ADR 0001 is accepted for the isolated desktop prototype; application/client and
+boat acceptance still require workbook evidence.
 
 ## Scope and established context
+
+Current implementation evidence is in [the first bench record](docs/testing/2026-12-04-desktop-probe.md).
+Pi platform/tool versions are now directly verified. The isolated desktop proof
+runs; Mac/iPad usability and G1 remain open, and navigation apps/feeds are absent.
 
 - Deploy and integrate both OpenCPN and qtVlm; preserve the lowercase `l` in qtVlm.
 - The owner reports BOATPI5 is a Raspberry Pi 5 with 16 GB RAM running Ubuntu

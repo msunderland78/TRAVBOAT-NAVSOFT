@@ -4,11 +4,11 @@ Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, as the
 navigation application within the larger **TRAVBOAT-OVERALL** boat system.
 Both applications remain in scope.
 
-**Status: design and implementation workbook ready; deployment not started.** The
-[deployment and acceptance plan](docs/deployment-plan.md) recommends separate
-persistent desktops for OpenCPN and qtVlm, native VNC with browser fallback, and
-an optional RDP gateway to validate against the same session. These are proposed choices;
-packages, graphics, clients, and hardware have not been tested on BOATPI5.
+**Status: first isolated desktop proof running on BOATPI5; MacBook acceptance pending.**
+The [bench record](docs/testing/2026-12-04-desktop-probe.md) records direct host
+inventory, ARM64 builds, authenticated display smoke, isolation and persistence.
+Start the operator test with [Mac VNC setup](docs/mac-vnc.md). OpenCPN and qtVlm
+are not installed yet; the workbook requires the desktop gate first.
 
 Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)
 to do the work in order and record results with its
@@ -24,7 +24,7 @@ data and boat integration are the final stage**.
 | Registry identity | `navigation`; proposed portal route `/navigation/` |
 | Primary host | BOATPI5: Raspberry Pi 5, 16 GB RAM, Ubuntu Server 26.04 |
 | Host tooling | Docker and Docker Compose configured; workstation SSH public-key access available |
-| Evidence | Host details reported by the owner on 2026-12-04; not inspected in this initialization |
+| Evidence | Directly inspected 2026-12-04: Pi 5, Ubuntu 26.04.1, Engine 29.10.1, Compose 5.8.1, NVMe |
 | Synchronization | Independent Git history; push to Gitea only. The owner manages GitHub synchronization. |
 
 Start each session with [the handoff](docs/handoff.md), [AGENTS.md](AGENTS.md),
@@ -103,9 +103,9 @@ data/ charts/ captures/       Ignored runtime state and licensed/private inputs
 logs/ backups/ tmp/           Ignored operational files
 ```
 
-Deployment directories still contain purpose notes, with no runnable Compose
-services, container builds or device mappings. The workbook includes future command
-examples that depend on inventory and implementation assets not yet created.
+`deployment/desktop/` and `deployment/compose/desktop-probe.yaml` now contain
+the tested disposable proof. SSH forwards private Unix sockets; no Pi TCP ports
+or navigation devices are exposed. Application deployment files remain future work.
 
 ## Working locally
 
@@ -116,8 +116,8 @@ make bootstrap    # Create missing ignored local directories only
 make check        # Check repository boundary, documentation links, and exclusions
 ```
 
-Start implementation with Steps 00–01 of the
-[workbook](docs/implementation-workbook.md): test records and read-only inventory.
+Continue from Step 03/04 of the
+[workbook](docs/implementation-workbook.md): the MacBook operator test and browser/client acceptance.
 Keep the [high-level plan](docs/deployment-plan.md) as design context.
 [The supplied guide](<Deploy OpenCPN on Ubuntu Webtop.txt>) remains a Gemini
 reference. Its Webtop/RDP/VNC examples are research inputs, not approved

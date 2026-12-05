@@ -2,6 +2,52 @@
 
 Updated: 2026-12-04.
 
+## Current implementation checkpoint
+
+The owner authorized implementation and chose MacBook testing first. The Pi was
+accessed with existing SSH keys and strict host-key checks. After a permission
+failure, the owner authorized its GLOBAL.env password for sudo only; no Docker
+group, sudoers, SSH trust, host routing or VPN change was made.
+
+Pi 5 Model B Rev 1.1, Ubuntu 26.04.1/ARM64, kernel 7.0.0-1024-raspi, Engine
+29.10.1, Compose 5.8.1 and NVMe storage are now directly verified. See the
+[bench record](testing/2026-12-04-desktop-probe.md) and parent inventory for evidence.
+
+The Xfce/TigerVNC and TLS noVNC services run from source commit
+`00f21adf8c09dc7871102253633dd2ebb3dd1ce6`, with local image IDs recorded in the
+bench report. The parent `navigation-probe.service` is enabled and service
+stop/start was tested; host reboot was not. Containers use UID/GID 1000,
+read-only roots, an internal bridge, no devices and no published host TCP ports.
+SSH forwards mode-0600 Unix sockets. Source/config/data/access paths and ports
+are recorded privately in `local/validation/2026-12-04-inventory/deployment.json`,
+`local/probe-access.json`, and the Pi unit/settings files. Do not invent replacements.
+
+Focused tests passed: password rejection and authenticated native framebuffer,
+RFB keyboard input and reconnect retaining unsaved text, verified TLS static
+assets plus authenticated WebSocket VNC, helper restart preserving the desktop,
+graceful stop, and saved-file persistence after desktop recreation. Software
+llvmpipe rendering is confirmed. Resource spot checks were modest; this is not
+an application load/soak result. First stopped backup is on the Mac with matching
+SHA-256; it predates the last health-check fix and is not a release restore proof.
+
+Retained failures: unsupported Xvnc flag; Docker internal-network port publication
+silently absent; unauthenticated VNC health probes triggering the blacklist.
+Each was corrected and retested. The final health check verifies TLS page and DNS,
+while X/process health is separate; authentication and lockout remain enabled.
+
+**Next: follow [Mac VNC setup](mac-vnc.md).** TigerVNC Viewer 1.16.2 is the candidate;
+operator comfort/clipboard/timing, ten-minute disconnect, trusted browser switching,
+observer policy, RDP, iPad and VPN testing remain open. The owner reports an iPad
+Air M4 running 27.2.1 for later tests. Mac model/OS were directly read: Mac16,12,
+16 GiB, macOS 27.2.1. Neither OpenCPN nor qtVlm is installed; G1 must pass first.
+All navigation inputs stay disabled. Charts/GRIB/polar, host reboot, restore,
+offline and 24-hour soak are not yet tested.
+
+## Historical planning checkpoints
+
+The following sections describe earlier documentation-only work and initialization;
+the implementation checkpoint above supersedes their NOT RUN statements.
+
 ## Implementation workbook checkpoint
 
 The owner endorsed the high-level goals and requested a separate step-by-step
@@ -47,7 +93,7 @@ records this discrepancy and packaging/license, graphics, and client validation
 gates. No navigation binaries were executed and BOATPI5 was not contacted. The
 original Gemini file remains unchanged; downloaded reference material is not committed.
 
-## Current state
+## Historical initialization state
 
 `TRAVBOAT-NAVSOFT` is initialized as an independent repository on `main` at
 `PROJECTS/OpenCPN-qtVlm`, with Gitea origin
@@ -115,11 +161,8 @@ the parent's shared Git guidance. No BOATPI5 access or changes were part of this
 
 ## Next useful work
 
-When the owner requests implementation, begin with [workbook](implementation-workbook.md)
-Steps 00–01: prepare a run record and inspect BOATPI5 read-only. Use those results
-to select concrete paths/ports/versions before creating deployment assets. Then
-prove desktop access, both apps and software usability/recovery with no feeds.
-Retain both OpenCPN and qtVlm. Actual navigation data is the final campaign,
-not a prerequisite for the first software acceptance milestone.
-Open decisions remain in the [roadmap](roadmap.md). Shared Signal K, VPN routing,
-host mounts, and portal integration stay coordinated by the parent.
+Complete the Mac operator test and Step 03/04 client gate using the existing
+proof. See the current checkpoint and dated record above; do not repeat initial
+inventory or install applications until G1 is supported by client evidence.
+Review image/Compose and both repository states before further changes. Actual
+navigation feeds remain the final campaign, after software acceptance.

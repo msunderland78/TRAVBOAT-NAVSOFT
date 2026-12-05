@@ -18,18 +18,17 @@
   [test-record template](testing/test-record-template.md), with separate software,
   isolated-input and actual-data acceptance gates.
 
-1. The owner endorsed the high-level goals and requested an execution/testing
-   plan, not deployment. Use workbook Steps 00–01 when implementation is requested:
-   prepare the test record and read-only inventory. All execution remains NOT RUN.
-2. Inspect BOATPI5 over the existing SSH key connection. Record OS/kernel/ARM64,
-   Docker/Compose versions, existing services, storage, graphics/serial devices,
-   resource headroom, and management access without changing the host baseline.
-3. Prove one persistent desktop on Mac/iPad with native and browser access;
-   evaluate RDP access to that same display before adopting it.
-4. Validate candidate ARM64 packages, qtVlm's version/dependencies and applicable
-   license/redistribution terms; freeze versions only after the plan's gates pass.
-   Coordinate shared host/network work with the parent and update the ADR status
-   when a choice is accepted.
+1. Implementation is authorized. [The first bench run](testing/2026-12-04-desktop-probe.md)
+   directly inspected BOATPI5, prepared isolated storage/access, and deployed the
+   desktop proof. Server/protocol/persistence smoke passes; G1 is still open.
+2. Complete [MacBook VNC](mac-vnc.md) interaction and reconnect tests, then trusted
+   browser switching and the broader Step 04 matrix. The owner reports an iPad
+   Air M4 on 27.2.1 for later testing. RDP and observer permissions remain pending.
+3. Finish VPN route and onsite recovery checks before depending on them. No host
+   reboot, physical device or actual navigation input was tested.
+4. After G1, validate current OpenCPN ARM64 packages, then qtVlm's artifact,
+   dependencies and applicable terms. Select licensed static charts/GRIB/polar
+   fixtures; both application installations remain NOT RUN.
 
 ## First campaign: software usability without navigation inputs
 
@@ -69,6 +68,7 @@
 | Operations | Persistent host paths, startup/recovery, health checks, resource budgets, retention and restore procedure |
 | Licensing | Scaffold license and applicable upstream/third-party distribution terms |
 
-BOATPI5's Raspberry Pi 5/16 GB/Ubuntu Server 26.04 and configured Docker/Compose
-are owner-reported context, not undecided product choices. Their exact installed
-versions and operation still need direct inspection.
+The first inventory verified Pi 5/ARM64, Ubuntu 26.04.1, Docker 29.10.1, Compose
+5.8.1 and NVMe storage. Software desktop proof is distinct from full host,
+application, client and boat acceptance. The dated record preserves failed
+startup/network/health-check experiments and their successful focused retests.

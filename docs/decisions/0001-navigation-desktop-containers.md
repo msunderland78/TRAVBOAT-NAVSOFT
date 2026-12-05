@@ -1,6 +1,6 @@
 # ADR 0001 — separate persistent navigation desktops
 
-- Status: proposed; implementation and acceptance pending
+- Status: accepted for the isolated desktop prototype; application/release acceptance pending
 - Date: 2026-12-04
 
 ## Context
@@ -9,7 +9,8 @@ The owner requests a researched plan for containerized OpenCPN and qtVlm on
 BOATPI5, with native remote desktop access and browser fallback, persistent
 charts/state, network or optional USB inputs, and future SMB/NFS integration.
 Existing Tailscale and Cisco DMVPN hardware outside BOATPI5 supplies VPN access.
-The owner explicitly requested no implementation in this phase.
+The owner initially requested no implementation in the planning phase, then
+authorized implementation and MacBook-first testing on 2026-12-04.
 The owner subsequently endorsed the high-level goals and requested the
 [implementation workbook](../implementation-workbook.md): prove software usability
 on the bench first, then isolated inputs, with actual navigation data last.
@@ -25,7 +26,7 @@ Webtop's current browser transport does not establish shared native RDP access.
 Two app containers allow different userspace/dependencies and independent
 updates; their resource overhead remains to be measured on BOATPI5.
 
-## Proposed decision
+## Prototype decision
 
 Prototype separate persistent desktop containers, one application/profile each,
 with native VNC and noVNC attached to the same display. Evaluate a fixed-target
@@ -48,5 +49,10 @@ Use the workbook's separate software and integration gates. A passed desktop/
 chart/offline test is not evidence of actual feed handling or boat readiness.
 
 Adopt a different transport/base only with recorded evidence from the plan's
-acceptance gates. Keep this ADR proposed until implementation direction is
-accepted; do not treat the plan or its example settings as deployment authority.
+acceptance gates. The owner has now authorized the prototype direction.
+[Measured proof results](../testing/2026-12-04-desktop-probe.md) support the current
+implementation; they do not accept untested application/client/data behavior.
+The prototype uses private Unix sockets forwarded through SSH because Docker
+did not publish requested loopback ports on an internal-only bridge. This keeps
+the runtime isolated and publishes no Pi TCP ports; the parent records that
+access boundary in ADR 0004.

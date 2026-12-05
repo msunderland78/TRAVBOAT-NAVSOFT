@@ -1,12 +1,13 @@
 # Navigation integration boundaries
 
-Status: inherited requirements and planned interfaces. No service or data feed
-has been connected by this repository.
+Status: isolated desktop proof running; application/data interfaces remain planned.
+No navigation feed has been connected. See the [bench record](testing/2026-12-04-desktop-probe.md).
 
 The [deployment plan](deployment-plan.md) now proposes separate persistent
 navigation desktops with native VNC, noVNC browser fallback, and an optional
 xrdp gateway to validate against the same display. See the
-[proposed ADR](decisions/0001-navigation-desktop-containers.md); no runtime is installed.
+[ADR](decisions/0001-navigation-desktop-containers.md); the desktop proof is implemented,
+while application architecture acceptance still awaits the workbook gates.
 
 The [overall architecture](../../../docs/architecture.md),
 [integration conventions](../../../docs/integration.md), and
