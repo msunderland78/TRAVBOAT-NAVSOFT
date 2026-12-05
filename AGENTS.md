@@ -35,10 +35,16 @@ Keep Xfce compositing off and OpenCPN `OpenGL=1`, `SmoothPanZoom=1`,
 `OpenGLExpert=1`, `UseAcceleratedPanning=0`. The cached-pan option caused persistent
 chart artifacts, and compositing caused intermittent graphics-probe failures.
 Only the inspected render node and numeric group are mapped; do not broaden access.
-The selected release is `direct-vnc-20261205`, using
-`deployment/compose/navigation-direct-vnc.yaml`; its image ID is in the handoff.
-It retains the display layer's resize support and adds the dedicated native TLS
-authentication path. Earlier display-only/V3D releases are rollback context.
+The selected release is `fast-web-20261205`, using
+`deployment/compose/navigation-fast-web.yaml`. The desktop image is preserved
+from `direct-vnc-20261205`; only the web image/helper changed. Browser access now
+uses the primary framebuffer through a private verified-TLS adapter; the parent
+helper must use `NAV_BROWSER_AUTH=plain` for full username/password handoff.
+The owner confirms pan/zoom is “Smooth again” after slow Firefox/Chrome use was
+traced to secondary capture. Read [ADR 0002](docs/decisions/0002-browser-primary-framebuffer.md)
+and [the test record](docs/testing/2026-12-05-browser-performance.md).
+Earlier profiles/images remain rollback context; restore helper mode and web
+image together. No new host port or desktop restart was needed.
 
 The five-waypoint `BENCH-OPENCPN-01` edit/export/import and application/container
 restart tests now pass for route geometry and persistence; the owner rates the
@@ -83,9 +89,9 @@ do not repeat completed route tests or import duplicates merely to resume.
   See the [single-login record](docs/testing/2026-12-05-single-login.md).
 - Neither direct path needs SSH on the Mac, iPad or iPhone. Clients share one
   Xfce/OpenCPN session, including mouse, windows, dialogs and workspace selection.
-  Primary Xtigervnc permits native resize; secondary x0vncserver serves the browser
-  and legacy SSH path with resizing disabled. Keep one resizing controller;
-  browsers scale locally. The current Mac reached **2048×1182** without gray
+  Primary Xtigervnc now serves direct native and browser clients. Both can request
+  remote resize; keep one resizing controller and browsers on default local scale.
+  Secondary x0vncserver serves legacy native SSH access with resize disabled. The current Mac reached **2048×1182** without gray
   margins. UI/font scaling and other physical monitors remain separate checks.
 - Keep temporary self-signed/private bench trust for now, as authorized. Both
   direct paths and their self-signed root now expire December 31, 2028 at
@@ -180,7 +186,9 @@ architecture decisions in `docs/decisions/`, and milestones in `docs/handoff.md`
   `NAV_TEST_*` addresses are the older localhost fallback. A readable private
   quick reference is `local/OPENCPN-ACCESS.md`. Only the localhost paths depend on
   `scripts/nav-tunnel.py` and the existing SSH key. Legacy VncAuth checks eight
-  characters; native TLS and HTTPS check the full password. Rotate the HTTPS hash,
+  characters; native TLS and both browser authentication layers check the full password.
+  The localhost browser now reaches the new web helper and requires a manual full
+  username/password login; it bypasses the parent automatic handoff. Rotate the HTTPS hash,
   native PAM hash and legacy VNC secret together when changing it. Firefox is the
   tested Mac browser; physical iPad use is owner-confirmed. Private access details,
   backup archives and raw evidence remain outside Git.

@@ -73,7 +73,9 @@ do not start a duplicate tunnel. Then use TigerVNC `127.0.0.1::15901` or Firefox
 these localhost addresses need the Mac tunnel.** The legacy VNC bridge checks
 only the first eight password characters and cannot resize the desktop; its
 transport is protected by SSH. The direct browser's automatic login handoff does
-not apply to the localhost browser. See [fallback instructions](docs/mac-vnc.md#connect-through-the-existing-ssh-key).
+not apply to the localhost browser. That browser now uses the primary stream
+and requires the full username/password manually; this fallback was not retried
+after the browser update. See [fallback instructions](docs/mac-vnc.md#connect-through-the-existing-ssh-key).
 
 ## What was completed on 2026-12-05
 
@@ -88,6 +90,7 @@ not apply to the localhost browser. See [fallback instructions](docs/mac-vnc.md#
 | Direct secure TigerVNC | Verified certificate/full-password login, requested `192.168.0.0/16` restriction, resizing and browser regression checks. Owner confirmed it opens and fills the window. [Native record](docs/testing/2026-12-05-direct-vnc.md). |
 | Desktop operation/recovery | Restart after manual app close passed; persistent shortcut installed; minimized window recovered by switching workspace and using the taskbar. [Handoff](docs/handoff.md). |
 | Certificate renewal and clean reboot | Bench certificates renewed through December 31, 2028; automatic startup and saved-state checks pass. [Recovery record](docs/testing/2026-12-05-recovery-and-files.md). |
+| Browser pan/zoom repair | Removed secondary screen capture from the browser path; primary-stream delivery is close to native. Owner confirms **“Smooth again.”** Single login/scaling retained. [Performance record](docs/testing/2026-12-05-browser-performance.md). |
 | Files and objects | Mark/track export, file transfer, restored-track persistence and full object backup checked. Repeated track import has an unresolved duplicate/deletion issue. [Operator guide](docs/opencpn-file-management.md). |
 | Repository attribution | Owner-approved shared co-authorship repair and future commit-helper policy recorded; Git identities preserved. [Operations](docs/operations.md#git-and-attribution). |
 
@@ -95,8 +98,8 @@ not apply to the localhost browser. See [fallback instructions](docs/mac-vnc.md#
 
 Read [AGENTS.md](AGENTS.md), the [handoff checklist](docs/handoff.md#next-session-checklist)
 and `git status`. **Resume the existing desktop; do not rebuild or restart just
-to reconnect.** The selected release is `direct-vnc-20261205`, using
-`deployment/compose/navigation-direct-vnc.yaml`; exact runtime image IDs and
+to reconnect.** The selected release is `fast-web-20261205`, using
+`deployment/compose/navigation-fast-web.yaml`; exact runtime image IDs and
 rollback/evidence locations are in the handoff. A newer documentation commit does
 not imply a runtime deployment.
 
@@ -105,7 +108,8 @@ drill. Avoid reimporting an already-loaded track until the observed duplicate
 issue is resolved. Chart coverage and boat preferences are owner-handled; further
 access/VPN checks are deferred to the owner. Clean host reboot now passes. Hard
 power recovery, full-site WAN-loss and soak remain untested; no unattended soak
-has started. qtVlm stays deferred; it remains in the eventual project scope.
+has started. The revised browser helper still needs recovery/soak coverage; the
+clean reboot preceded that change. qtVlm stays deferred; it remains in the eventual project scope.
 
 Use the [workbook](docs/implementation-workbook.md) and [roadmap](docs/roadmap.md)
 for remaining gates. Synthetic/replay input follows software acceptance; **actual
@@ -197,7 +201,7 @@ logs/ backups/ tmp/           Ignored operational files
 
 `deployment/desktop/` and `deployment/compose/desktop-probe.yaml` now contain
 the stopped disposable proof. The current
-`deployment/compose/navigation-direct-vnc.yaml` selects OpenCPN with persistent
+`deployment/compose/navigation-fast-web.yaml` selects OpenCPN with persistent
 HOME, read-only charts and one scoped GPU render node. The parent provides private
 TLS 5901 and HTTPS 7843 listeners; Docker publishes no ports. Earlier
 display/V3D image layers and the `navigation-v3d.yaml` profile are retained.

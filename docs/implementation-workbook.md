@@ -1,5 +1,11 @@
 # BOATPI5 implementation, test, and validation workbook
 
+Current browser update: the owner reported pan/zoom regression in Firefox and
+Chrome after the native TLS split. The primary-framebuffer adapter restores
+smoothness by owner confirmation; [the focused test record](testing/2026-12-05-browser-performance.md)
+contains measurements and authentication checks. This does not complete soak or
+recovery of the revised web helper; the earlier clean reboot used the prior image.
+
 Prepared: 2026-12-04. **Implementation in progress; OpenCPN V3D bench running.**
 
 Current evidence is indexed by the [handoff](handoff.md) and

@@ -1,5 +1,13 @@
 # Navigation Compose definitions
 
+Current selection is [navigation-fast-web.yaml](navigation-fast-web.yaml): the
+direct-native desktop plus a primary-framebuffer browser adapter. It extends the
+base directly to avoid nested relative `extends` resolution. Use reviewed
+[fast-web settings](../../config/fast-web.env.example) on top of direct-native
+settings; parent handoff mode must be `plain`. No Docker ports are published.
+See [ADR 0002](../../docs/decisions/0002-browser-primary-framebuffer.md) for mounts,
+certificate verification, full authentication, deployment and coordinated rollback.
+
 [desktop-probe.yaml](desktop-probe.yaml) is the retained ARM64 disposable proof (currently stopped):
 separate persistent Xfce/TigerVNC and TLS noVNC services on an internal bridge.
 No host ports or devices are published. SSH forwards private Unix sockets.

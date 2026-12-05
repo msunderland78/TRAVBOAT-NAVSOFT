@@ -28,9 +28,10 @@ may not support OpenCPN-specific GPX metadata.
 
 ## Desktop sizing
 
-The selected `direct-vnc-20261205` runtime starts at 1600×900 and permits resizing
-through the primary native TLS endpoint. The secondary browser/legacy SSH bridge
-has resizing disabled; use local browser scaling. The current Mac fills its
+The selected `fast-web-20261205` runtime retains the direct-native desktop,
+starts at 1600×900 and permits resizing through primary native TLS and browser
+connections. Browser local scaling remains the default. Only the legacy native
+SSH secondary server has resizing disabled. The current Mac fills its
 viewer at 2048×1182. See [direct access](direct-vnc.md) for the current profile.
 
 The following display-layer settings describe the retained base/rollback profile;
@@ -50,8 +51,8 @@ The installed Mac TigerVNC 1.16.2 reports `RemoteResize` enabled by default in
 `--help`; its Options dialog does not expose a resize checkbox. Reconnecting and
 maximizing requested 2048×1182 successfully. Use one controlling viewer.
 Full-screen/window changes should then request the
-corresponding desktop dimensions. noVNC offers `resize=remote`, but the current
-secondary bridge does not accept those requests. Use `resize=scale` to fit the
+corresponding desktop dimensions. noVNC's `resize=remote` now reaches the primary
+server and can resize the shared session. Prefer default `resize=scale` to fit the
 existing desktop locally and preserve its aspect ratio; margins can remain when
 screen proportions differ. These
 settings are documented by [TigerVNC](https://tigervnc.org/doc/vncviewer.html)

@@ -8,7 +8,8 @@ bootstrap:
 check:
 	$(PYTHON) scripts/check.py
 	$(PYTHON) scripts/test-nav-exchange.py
-	bash -n scripts/commit-ai.sh scripts/sync.sh
+	$(PYTHON) scripts/test-browser-vnc-bridge.py
+	bash -n scripts/commit-ai.sh scripts/sync.sh deployment/desktop/start-fast-web.sh
 
 sync:
 	bash scripts/sync.sh

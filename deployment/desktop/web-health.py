@@ -1,5 +1,6 @@
 """Verify the local TLS endpoint and backend name without failed VNC logins."""
 import os
+from pathlib import Path
 import socket
 import ssl
 
@@ -15,3 +16,10 @@ with socket.socket(socket.AF_UNIX) as connection:
 # Desktop process/X health is checked separately; authenticated end-to-end
 # interaction belongs to the acceptance test, not a recurring probe.
 socket.getaddrinfo(os.environ.get("NAV_VNC_HOST", "desktop-probe"), 5901, type=socket.SOCK_STREAM)
+if os.environ.get("NAV_FAST_WEB") == "1":
+    pids = Path('/tmp/web-pids').read_text().splitlines()
+    assert len(pids) == 2
+    for pid in pids:
+        os.kill(int(pid), 0)
+    assert Path('/tmp/browser-vnc.sock').is_socket()
+    assert Path('/run/native/direct-vnc.sock').is_socket()

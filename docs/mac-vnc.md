@@ -1,5 +1,14 @@
 # OpenCPN access from the Mac and mobile browsers
 
+Browser pan/zoom was subsequently repaired by sharing the primary framebuffer;
+the owner confirms **“Smooth again.”** See [the performance record](testing/2026-12-05-browser-performance.md).
+Hard-refresh an already-open browser after the update (Mac: Cmd–Shift–R). Single
+HTTPS login and local scaling remain. Primary browser remote-resize is now
+possible if explicitly selected; keep one resizing controller. Legacy native SSH
+still uses eight-character VncAuth without resizing. The localhost browser now
+uses the new helper and needs full username/password manually; that fallback was
+not retried after this update.
+
 The preferred native path is now **direct X509Plain TLS**, without an SSH tunnel.
 The installed Mac viewer's default selects it, using a scoped trusted CA and the
 full BOATPI5 username/password. The owner confirms it opens and fills the window
@@ -127,8 +136,11 @@ prompts and this client's usability are recorded during the operator test.
 This is the legacy fallback only. Run the tunnel, then connect TigerVNC to
 `127.0.0.1::15901` or Firefox to `https://localhost:16443/vnc.html`. Both require
 the Mac tunnel to remain running. The localhost browser bypasses the parent
-HTTPS login/handoff/defaults and retains its own VNC prompt and client settings.
-Neither legacy endpoint can change the shared desktop resolution.
+HTTPS login/handoff/defaults and retains its own prompt and client settings.
+With fast-web it requires the full username/password and reaches the resizable
+primary stream; keep local scaling. Only the legacy native VNC endpoint is
+limited to eight-character authentication and cannot resize. The localhost
+browser fallback has not been retested since this update.
 
 The installation record creates ignored `local/probe-access.json` with local
 integer ports `local_vnc_port` and `local_web_port`, plus absolute remote paths

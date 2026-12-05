@@ -1,0 +1,11 @@
+# Preserve the inspected noVNC/websockify packages; add no dependencies.
+ARG NAV_FAST_WEB_BASE
+FROM ${NAV_FAST_WEB_BASE}
+USER root
+COPY deployment/desktop/browser-vnc-bridge.py deployment/desktop/start-fast-web.sh deployment/desktop/patch-novnc-username.py deployment/desktop/web-health.py /usr/local/bin/
+RUN python3 /usr/local/bin/patch-novnc-username.py \
+    && chmod 755 /usr/local/bin/start-fast-web.sh
+USER 1000:1000
+ENV NAV_FAST_WEB=1
+ENTRYPOINT ["/usr/bin/tini", "-g", "--", "/usr/local/bin/start-fast-web.sh"]
+CMD []

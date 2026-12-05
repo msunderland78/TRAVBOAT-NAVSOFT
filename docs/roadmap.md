@@ -15,9 +15,11 @@ physical monitor sizes can be checked when used.
 
 Direct native TLS is implemented and owner-confirmed, restricted to the requested
 192.168/16 source range. Full-password/certificate/filtering/resize tests pass;
-see [native access evidence](testing/2026-12-05-direct-vnc.md). The browser bridge
-also passes protocol/framebuffer regression; wider physical-device/performance
-checks remain open. Move both native and browser trust to the internal CA.
+see [native access evidence](testing/2026-12-05-direct-vnc.md). A later browser
+pan/zoom regression was traced to secondary capture and repaired with the primary
+stream. The owner confirms “Smooth again”; [performance/authentication evidence](testing/2026-12-05-browser-performance.md)
+is recorded. Recovery/soak of that revised web helper remains open; the previous
+clean reboot predates it. Internal-CA migration remains available later.
 
 The persistent OpenCPN desktop shortcut is installed. Restarting the desktop
 container after manual app close relaunched it and returned health in 11.7 seconds.

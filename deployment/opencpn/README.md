@@ -1,11 +1,19 @@
 # OpenCPN deployment and bench record
 
+Current browser layer: [primary-framebuffer adapter](../../docs/decisions/0002-browser-primary-framebuffer.md),
+release `fast-web-20261205`, profile `navigation-fast-web.yaml`. Only web was replaced;
+the desktop/native image below is preserved. The selected web image is
+`sha256:6d2d46a8bb78ffe47cf8fa2f1009f99e5ebaec98633cada2aa0d4a7b23a21dc2`.
+The owner confirms browser pan/zoom is “Smooth again.” Read the
+[measurements, authentication checks and rollback](../../docs/testing/2026-12-05-browser-performance.md).
+Earlier browser capture/image descriptions below are historical.
+
 Latest access layer: [direct native TLS](../../docs/direct-vnc.md), with
 [2026-12-05 evidence](../../docs/testing/2026-12-05-direct-vnc.md). Selected image
 `sha256:825b80e77ac07b49201417ddb9f2f44c0a4af879f71cbe7414d6421fb53d3e96`
 adds only a pinned PAM module and launcher/health changes to the display image.
-The primary VNC server accepts X509Plain; the internal browser bridge shares its
-X display. Both access paths preserve actual V3D rendering. The earlier runtime
+The primary VNC server accepts X509Plain; the new browser adapter shares its
+framebuffer stream. Both access paths preserve actual V3D rendering. The earlier runtime
 checkpoints below remain historical.
 
 **Current runtime: V3D GPU bench with the direct TLS access layer above.**

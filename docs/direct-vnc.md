@@ -49,7 +49,7 @@ There are no Docker published ports, wildcard host listeners or IPv6 listeners.
 The owner-selected `192.168.0.0/16` restriction applies to this native entry;
 the previously accepted HTTPS source policy is unchanged.
 
-The child [direct Compose profile](../deployment/compose/navigation-direct-vnc.yaml)
+The selected [fast-web Compose profile](../deployment/compose/navigation-fast-web.yaml)
 uses the existing TigerVNC 1.16.2 primary X server with **X509Plain only**. This
 means a certificate-authenticated encrypted connection followed by username/full
 password authentication; it does not offer an unencrypted Plain or legacy VncAuth
@@ -57,17 +57,22 @@ fallback. `libpam-pwdfile` checks a dedicated mode-0600 SHA-512 crypt hash file.
 `PlainUsers` permits only the selected bench username. No host shadow file, host
 PAM change, extra capability, sudoers change or password-based SSH is involved.
 
-The existing TigerVNC `x0vncserver` shares that X display on the isolated Compose
-network at port 5901 and the original `vnc.sock`. It supplies VncAuth for noVNC,
-which cannot negotiate this native TLS mode. This internal endpoint remains
-behind HTTPS authentication or SSH. The browser credential handoff is unchanged;
-its eight-character VNC mechanism is still protected by full-password HTTPS.
-The legacy SSH VNC connection remains usable, but its secondary server does not
-change desktop resolution. Use direct native access for resizing.
+The browser now uses the same primary framebuffer through a private adapter
+that negotiates noVNC's VeNCrypt Plain inside HTTPS and verified X509Plain
+upstream. It authenticates the full username/password against the same PAM store.
+See [ADR 0002](decisions/0002-browser-primary-framebuffer.md). Default browser
+scaling stays local; an explicit remote-resize option can resize the shared
+primary desktop, so retain one resizing controller.
+
+The existing TigerVNC `x0vncserver` still shares the X display on the isolated
+network at port 5901 and original `vnc.sock` for legacy native SSH access. Its
+VncAuth checks eight characters and it does not resize. Do not expose it on the
+host network. The localhost browser reaches the new primary-stream web helper,
+without parent handoff, so it requires the full username/password manually.
 
 The primary server deliberately uses `-rfbport -1` (not zero) to disable its TCP
-socket inside the container. The browser bridge owns internal TCP 5901. All three
-processes (X server, Xfce session, browser bridge) are supervised and checked.
+socket inside the container. The legacy capture server owns internal TCP 5901. All three
+processes (X server, Xfce session, legacy capture server) are supervised and checked.
 The optional mode leaves the earlier Compose profiles available for rollback.
 
 ## Build and configuration
@@ -97,7 +102,8 @@ The parent operations record covers socket activation and filtering checks.
 Rotate HTTPS hash, native PAM hash and legacy VNC secret together when the shared
 password changes. Recreate the desktop after replacing mounted secret files so
 it sees the new inodes. Renew the mounted certificate/key and restart the desktop;
-reload the web entry as needed. Keep the CA private key off BOATPI5.
+recreate the fast-web container to update its mounted public native trust anchor,
+and reload the web entry as needed. Keep the CA private key off BOATPI5.
 
 ## Rollback and remaining work
 

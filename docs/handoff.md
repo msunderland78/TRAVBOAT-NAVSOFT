@@ -1,5 +1,37 @@
 # Navigation session handoff
 
+## Current browser performance checkpoint
+
+The owner reported slow pan/zoom in Firefox and Chrome while native VNC stayed
+smooth. Secondary X-display capture was the bottleneck. Browser now consumes the
+primary framebuffer through a private verified-TLS adapter; the owner confirms
+**“Smooth again.”** Actual Chrome auto-connected without a second prompt.
+
+Selected release: `fast-web-20261205`, profile `navigation-fast-web.yaml`, private
+`config/opencpn-fast-web.env`. Web image is
+`sha256:6d2d46a8bb78ffe47cf8fa2f1009f99e5ebaec98633cada2aa0d4a7b23a21dc2`.
+Desktop remains `sha256:825b80e77ac07b49201417ddb9f2f44c0a4af879f71cbe7414d6421fb53d3e96`
+from the direct-native layer; container/start time/app PID were unchanged. Only
+web was recreated (healthy in 7.0 seconds). Parent credential helper now uses
+`NAV_BROWSER_AUTH=plain` and returns the full username/password in memory.
+
+Live measurements: browser 30.45 / native 31.85 region updates per second, versus
+19.59 / 28.26 before. These are RFB delivery samples, not browser-rendered FPS.
+TLS/full-password/pinning/isolation checks pass. No listeners, filters, graphics
+settings, certificates or route objects changed. Local browser scaling remains
+default; an explicit remote-resize selection now reaches the primary server, so
+keep one resizing controller. Legacy native SSH uses the old secondary server;
+the localhost browser uses the new helper and needs manual full credentials.
+
+Read [ADR 0002](decisions/0002-browser-primary-framebuffer.md) and the
+[test/rollback record](testing/2026-12-05-browser-performance.md). Raw evidence is
+`local/validation/2026-12-05-browser-performance/`; host rollback files are in
+`config/fast-web-before-20261205/`. Final deployed code hashes match source.
+Private comparison processes/socket/tunnel are stopped. The earlier clean host
+reboot predates this web profile; revised-helper recovery and soak remain open.
+Continue file/restore work next. Earlier checkpoints below are historical where
+superseded by this section.
+
 Updated: 2026-12-05. Certificates extended through December 31, 2028; clean
 host reboot passed; file/object workflow recorded, including a track-import issue.
 
@@ -253,12 +285,14 @@ Continue Step 05 using the existing runtime and checklist below.
 
 The selected GPU service was left active/enabled after a successful clean host
 reboot, with OpenCPN maximized on workspace 1 at 1600×900. Direct native TLS is the
-current release; the legacy Mac tunnel ended during reboot. Recheck live state
+the retained desktop layer; the selected `fast-web-20261205` release replaces
+only its browser helper. The legacy Mac tunnel ended during reboot. Recheck live state
 on resume instead of assuming viewers/tunnels survived sleep. No unattended
 campaign was started; an idle interval is not a soak test.
 
 1. Read both repositories' instructions/READMEs, this handoff and Git status.
-   The current direct-native release/image is recorded above. Its base display
+   The current fast-web release and preserved desktop image are recorded above.
+   Its base display
    source is `d3c6cf1db30c4e8bcb6214e709130eb7668f90eb`. Later documentation
    does not imply redeployment.
 2. Prefer the configured direct TigerVNC default or direct private HTTPS; neither

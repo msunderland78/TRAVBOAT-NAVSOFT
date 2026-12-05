@@ -1,5 +1,12 @@
 # Navigation configuration templates
 
+[direct-vnc.env.example](direct-vnc.env.example) adds native certificate/PAM
+settings. [fast-web.env.example](fast-web.env.example) adds the selected browser
+image/base and verified native certificate name. Merge these into private reviewed
+settings; never copy `GLOBAL.env` as a container environment. The parent helper
+must use `NAV_BROWSER_AUTH=plain` with `navigation-fast-web.yaml`; retain `vnc`
+mode only with the prior browser image.
+
 Add reviewed, non-secret defaults and `*.env.example` files here as application
 configuration is selected. Keep OpenCPN and qtVlm settings distinguishable.
 [navigation.env.example](navigation.env.example) documents safe placeholders for
