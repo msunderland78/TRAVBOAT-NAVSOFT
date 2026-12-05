@@ -7,15 +7,17 @@ at the owner's request. All navigation feeds, replay and physical outputs remain
 disabled; software and boat acceptance are still open.
 
 **Chart Downloader now has normal internet access.** The owner-requested online
-profile fixes the former bench network's DNS/default-route block. The NOAA Lake
-Michigan catalog update succeeds and shows 195 charts; select the charts you want
+profile fixes the former bench network's DNS/default-route block. NOAA catalog
+updates succeed; select the charts you want
 under Options → Charts → Chart Downloader. Downloads use persistent HOME storage.
 See [the tested correction](docs/testing/2026-12-05-chart-download.md).
 
 Dense ENC soundings are restored after removing an incorrectly registered chart
 cache folder. Quilting is enabled and detailed harbor-chart selection on zoom
-passes. Overlapping NOAA catalog downloads currently contain duplicate files;
-consolidation remains proposed. See the [chart display record](docs/testing/2026-12-05-enc-soundings.md).
+passes. All six installed ENC downloader catalogs now share
+`/home/ubuntu/Charts/ENC/Shared`, with one active copy of each chart ID and its
+complete updates/companion files. See the [shared-library record](docs/testing/2026-12-05-enc-library.md)
+and [chart display record](docs/testing/2026-12-05-enc-soundings.md).
 
 ## Open OpenCPN
 

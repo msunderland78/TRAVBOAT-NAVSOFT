@@ -124,13 +124,32 @@ or its `SENC` directory: these contain application state/generated cache data.
 That mistaken registration was removed after cached charts interfered with
 soundings; see the [repair record](testing/2026-12-05-enc-soundings.md).
 
-Chart Downloader's current Michigan and Lake Michigan destinations are separate,
-so they contain separate copies of 150 identical base-chart IDs. Both also hold
-unique charts. One common NOAA ENC destination and selecting New/Updated charts
-is the proposed prevention approach; it has not yet been configured/tested here.
-Keep distinct harbor and regional chart IDs even when their footprints overlap.
-Any consolidation must preserve the newest complete edition/update chain and
-companion files, plus a rollback copy of the current catalogs/metadata.
+All six installed ENC catalogs now download into **`/home/ubuntu/Charts/ENC/Shared`**:
+Lake Michigan, Michigan, Virginia, Maryland, USACE inland and Great Lakes. The
+shared library has one active directory per chart ID, including its complete
+edition/update chain and companion files. All 1,429 unique cell sets were retained;
+repeated copies were byte-identical. The raster library stays in its separate
+Finder folder described above.
+
+In **Chart Downloader**, select a catalog, **Update** its catalog, then download
+the **New/Updated** selections. Already-current overlapping charts are recognized
+in the shared folder: all six retained catalogs showed zero new/updated entries
+after consolidation. A deliberate manual selection can still redownload a chart
+to the same destination. This does not prevent downloading distinct harbor and
+regional chart IDs whose footprints overlap; those supply different detail.
+
+When adding another ENC catalog, set its **Chart Directory** to the exact shared
+path above before downloading. The stock plugin still proposes a catalog-specific
+folder for a newly added source; changing existing sources does not change that
+default. Register only the Shared library under Chart Files, alongside the RNC
+Charts folder. Do not register the broad HOME, Charts parent, or application cache.
+
+Old folders are retained outside chart scan roots in the protected host rollback
+directory `config/enc-library-before-20261205/`. Original read-only bench charts
+remain untouched but are no longer separately indexed. The
+[migration record](testing/2026-12-05-enc-library.md) describes verification and
+rollback. The index includes every previously indexed chart; 31 stored base files
+that were already unindexed still fail initialization and need separate review.
 
 ### Keyed-SSH helper — retained fallback
 

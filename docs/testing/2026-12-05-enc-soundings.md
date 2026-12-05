@@ -67,6 +67,10 @@ directory as a rollback. The source charts remain available for a clean index.
 
 ## Overlapping catalog inventory
 
+This is the initial inventory. The owner subsequently authorized and completed
+[shared-library consolidation](2026-12-05-enc-library.md); the proposed status
+below describes the earlier checkpoint.
+
 The owner asked whether Michigan and Great Lakes downloads share one copy.
 Actual `US_MI` contains 499 base charts and `US_REGION13` contains 295. They share
 150 chart IDs, and all 150 pairs of `.000` files are byte-identical (27,238,724

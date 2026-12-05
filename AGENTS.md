@@ -90,9 +90,15 @@ that mistaken registration restored dense soundings in the quilt. Keep quilting
 enabled for automatic detailed-chart selection; see the
 [ENC repair record](docs/testing/2026-12-05-enc-soundings.md). An app exit during
 the full index rebuild was recovered with Normal start; its cause is unresolved.
-The owner's overlapping catalog folders contain 150 identical base-chart pairs;
-shared-destination consolidation has not been performed. Preserve unique cells,
-harbor/regional geographic overlap and complete update chains.
+All six configured ENC catalogs now use `/home/ubuntu/Charts/ENC/Shared`, including
+USACE inland charts. The library holds 1,429 unique complete cell sets; overlapping
+copies were byte-identical. Old download folders and chart files mistakenly placed
+in `.opencpn` are archived outside scan roots. The four original bench charts are
+retained read-only but no longer separately registered. New catalogs must explicitly
+use the shared destination; the plugin still proposes catalog-specific defaults.
+Preserve unique cells, harbor/regional geographic overlap and complete update chains.
+See the [consolidation record](docs/testing/2026-12-05-enc-library.md) for checks,
+rollback and 31 previously unindexed base files retained for later investigation.
 The owner-requested legacy NOAA RNC library now has Finder folders
 `Charts/NOAA-RNC/Archives` and `Charts/NOAA-RNC/Charts` within that exchange share.
 Only the latter is registered as `/exchange/Charts/NOAA-RNC/Charts` in OpenCPN.

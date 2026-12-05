@@ -5,9 +5,12 @@
 The [ENC sounding repair](testing/2026-12-05-enc-soundings.md) restored detailed
 chart quilting after removing an accidentally registered cache directory. Follow
 up the unexpected app exit during full index rebuild before treating bulk import
-as accepted. Shared NOAA catalog storage/deduplication is proposed; actual
-Michigan/Lake Michigan copies share 150 identical base-chart IDs. Preserve
-different-scale geographic overlap and unique cells during any consolidation.
+as accepted. The subsequent [shared ENC library](testing/2026-12-05-enc-library.md)
+consolidation and normal chart scan passed: six catalogs use one destination,
+complete files and all previously indexed IDs are retained. Thirty-one stored
+base files failed initialization and were also unindexed before migration;
+investigate those separately. Preserve different-scale geographic overlap and
+choose the Shared destination explicitly when adding catalogs.
 
 Prepare/import the owner's legacy NOAA RNC collection. The Finder destination
 and registered extracted-chart directory are ready; the approximately 5.7 GB

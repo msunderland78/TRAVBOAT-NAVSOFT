@@ -1,5 +1,35 @@
 # Navigation session handoff
 
+## Current shared ENC library checkpoint
+
+The owner authorized consolidating all downloads into one folder. All six existing
+catalogs (Lake Michigan, Michigan, Virginia, Maryland, USACE inland and Great Lakes)
+now use `/home/ubuntu/Charts/ENC/Shared`. There are 1,429 unique complete cell sets,
+including 1,320 NOAA and 109 USACE cells. All repeated cell directories were
+byte-identical, including updates/companions. Original catalog/status files were
+preserved and per-cell update metadata merged; every catalog shows zero new/updated
+charts against its retained catalog. No bulk redownload was needed.
+
+Old catalog folders and the Great Lakes charts mistakenly downloaded into
+`.opencpn` were moved into protected host `config/enc-library-before-20261205/`.
+The four original read-only bench charts are untouched but no longer separately
+registered. Chart Files now contains only Shared and the prepared RNC Charts
+folder. Normal Scan Charts and Update Database completed without an app exit.
+The index contains 1,398 unique charts, including all 1,087 previously indexed
+IDs plus 311 newly available IDs. Thirty-one retained base files fail initialization
+and were also absent from the old index; investigate separately, without claiming
+all stored charts render. Detailed Traverse City soundings remain visible.
+A normal close/reopen retained the shared paths/index and detailed display.
+Objects and original chart hashes match; graphics/inputs and both container
+identities/start times are unchanged, and both containers are healthy.
+
+Raw evidence is `local/validation/2026-12-05-enc-library/`; see the
+[consolidation record](testing/2026-12-05-enc-library.md) and
+[operator instructions](opencpn-file-management.md#enc-chart-selection-and-overlapping-catalogs).
+For newly added catalogs, explicitly choose the shared destination: plugin defaults
+still propose separate catalog folders. The RNC download/import remains pending.
+Earlier checkpoints below describe historical state where superseded here.
+
 ## Current ENC display checkpoint
 
 The owner reported missing dense soundings at Traverse City. An incorrectly
@@ -15,9 +45,9 @@ passes, and inputs remain off. Rebuild-exit cause remains unresolved.
 
 The owner asked about duplicate downloads: Michigan and Lake Michigan folders
 contain 150 identical overlapping base-chart IDs. Both folders also contain
-unique coverage. Shared NOAA download-folder consolidation is proposed, not
-implemented. Do not delete overlapping geographic coverage or an entire catalog
-folder. See the [repair/inventory record](testing/2026-12-05-enc-soundings.md).
+unique coverage. The subsequent shared-library consolidation is recorded above.
+Do not delete distinct charts merely because geographic coverage overlaps.
+See the [repair/inventory record](testing/2026-12-05-enc-soundings.md).
 The RNC archive below is still pending.
 
 ## Current legacy RNC staging checkpoint
