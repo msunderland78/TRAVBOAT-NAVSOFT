@@ -52,11 +52,22 @@ helper read only the existing Gitea token without exposing or persisting it.
 The command process now runs directly under VS Code instead of the old shared
 daemon. CLI/VS Code restarts alone had left that daemon running.
 
-Use direct CLI mode on this workstation for ongoing work and future children.
-The shared daemon's network behavior remains undiagnosed; no claim is made that
-its permissions were repaired. `make sync` uses normal Git and requires protected
+The shared daemon was subsequently repaired on the same date. A direct
+`command/exec` probe through its Unix WebSocket reproduced the TCP/Git failure;
+`thread/loaded/list` reported no loaded sessions. Running the supported
+`codex app-server daemon restart` from the working VS Code terminal replaced
+the serving process. The same probe then connected successfully, and authenticated
+Git ref checks, fetches, and push dry-runs passed for both repositories through
+that daemon, with TLS verification enabled. CLI and daemon versions were both
+0.174.0. This tested daemon execution directly without starting a model turn.
+
+Normal daemon mode now works; use `codex --yolo` or `codex --yolo resume` for
+the owner's requested permissions. `--no-daemon` remains a diagnostic fallback,
+not the required startup. The exact OS permission/filter reason for the old
+process's failure is not established; no trust, credential, global Git identity,
+firewall, or Codex configuration change was needed. `make sync` requires protected
 authentication separately from `GLOBAL.env`. See [operations](operations.md) and
-the parent's shared Git guidance. No BOATPI5 access or changes were part of this retest.
+the parent's shared Git guidance. No BOATPI5 access or changes were part of this repair.
 
 ## Next useful work
 

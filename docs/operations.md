@@ -55,26 +55,31 @@ credentials out of remote URLs and Git configuration. The parent Gitea token
 authenticates as the existing account; that is separate from CODEX author and
 committer fields. No dedicated bot credential was supplied.
 
-## Known workstation transport issue
+## Workstation Git access and recovery
 
-**Working mode verified on 2026-12-04:** start from this repository in VS Code's
-terminal with `codex --no-daemon`, or `codex --no-daemon resume` to continue a
-conversation. Normal authenticated `ls-remote`, fetch, and push dry-runs then
-succeeded for both navigation and the overall repository, with TLS verification
-enabled. The temporary askpass helper read only `GITEA_TOKEN` as data and used
-username `sundema`, without exposing the token or persisting it in Git settings.
+**Normal shared-daemon access restored on 2026-12-04:** start from this repository
+in VS Code's terminal with `codex --yolo`, or `codex --yolo resume` to continue a
+conversation with the owner's requested permissions. `--no-daemon` is no longer
+required. Authenticated `ls-remote`, fetch, and push dry-runs succeeded for both
+navigation and the overall repository through the restarted daemon, with TLS
+verification enabled. The temporary askpass helper read only `GITEA_TOKEN` as
+data and used username `sundema`, without exposing the token or persisting it in
+Git settings. Push authentication remains separate from CODEX commit attribution.
 
 Git does not automatically read `GLOBAL.env`. Supply credentials through a
 trusted helper or a temporary askpass helper for unattended `make sync`.
 
 The previous shared Codex daemon failed before TLS with `No route to host` while
 the owner's Terminal and macOS curl reached Gitea. That background service
-survived CLI/VS Code restarts. Direct CLI mode produced a fresh process ancestry
-and working Git; the daemon's underlying permission/filter issue remains
-undiagnosed. No global Codex configuration change was made. The parent's
+survived CLI/VS Code restarts. After confirming no loaded daemon sessions,
+`codex app-server daemon restart` from the working VS Code terminal replaced
+the serving process and restored its TCP/Git access. CLI and daemon versions
+were both 0.174.0. The exact OS permission/filter cause is not established;
+no global Codex configuration or OS security setting was changed. The parent's
 [shared startup/authentication guidance](../../../docs/operations/git-and-secrets.md#known-workstation-connection-issue)
 applies to all sub-projects on this workstation. Use that guide before diagnosing
-a recurrence; do not infer a CA or token failure.
+a recurrence; coordinate any daemon restart with active sessions. Do not infer
+a CA or token failure from a pre-TLS connection error.
 
 The historical smart-HTTP fallback must preserve history, guard the old remote
 SHA, require successful unpack/ref status, and confirm the resulting commit via

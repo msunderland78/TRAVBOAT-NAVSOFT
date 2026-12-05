@@ -58,7 +58,7 @@ clone, use the same paths in that Gitea repository.
 | [Architecture](../../docs/architecture.md), [integration](../../docs/integration.md), [contracts](../../contracts/README.md) | Shared infrastructure, ownership, data quality and interface conventions |
 | [Roadmap](../../docs/roadmap.md), [Pi commissioning](../../docs/operations/pi-commissioning.md) | Whole-system open work and host acceptance |
 | [ADR 0001](../../docs/decisions/0001-repository-boundaries.md), [ADR 0002](../../docs/decisions/0002-cerbo-node-red-runtime.md), [ADR 0003](../../docs/decisions/0003-shared-signal-k-integration.md) | Independent repositories, Cerbo Node-RED, shared Signal K |
-| [Git and secrets](../../docs/operations/git-and-secrets.md), [AI attribution](../../docs/operations/ai-attribution.md) | Credentials, known workstation transport issue, CODEX identity |
+| [Git and secrets](../../docs/operations/git-and-secrets.md), [AI attribution](../../docs/operations/ai-attribution.md) | Credentials, workstation Git recovery, CODEX identity |
 
 ## Layout
 
@@ -117,9 +117,11 @@ make sync
 
 The helper attributes author and committer to `CODEX <noreply@openai.com>` and
 adds `AI-Generated-By: OpenAI Codex`, without changing human Git configuration.
-`make sync` uses standard Git and only this repository. On this Mac, start Codex
-with `codex --no-daemon` or `codex --no-daemon resume`; normal authenticated Git
-access was verified in that mode. See operations for protected credential handling
-and the remaining shared-daemon connection issue.
+`make sync` uses standard Git and only this repository. Normal shared-daemon
+access was restored on this Mac with `codex app-server daemon restart` and
+verified for both repositories. Start with `codex --yolo` or
+`codex --yolo resume` for the owner's requested permissions; `--no-daemon` is
+no longer required. See operations for protected credential handling and the
+verified recovery procedure.
 Chart/software licenses remain separate; no license for this scaffold has been
 selected, and third-party binaries or chart data are not vendored here.
