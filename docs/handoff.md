@@ -58,6 +58,11 @@ No chart was loaded or copied to the Pi. Neither OpenCPN nor qtVlm is installed;
 G1 must pass first. All navigation inputs stay disabled. GRIB/polar selection,
 chart rendering, host reboot, restore, offline and 24-hour soak remain open.
 
+The current qtVlm 6.0.1 Pi 5 archive was also downloaded on the Mac for static
+inspection: AArch64 confirmed, hash and launcher recorded, no execution. Its
+packaging/redistribution terms remain unresolved; see
+[qtVlm preparation](../deployment/qtVlm/README.md).
+
 ## Historical planning checkpoints
 
 The following sections describe earlier documentation-only work and initialization;

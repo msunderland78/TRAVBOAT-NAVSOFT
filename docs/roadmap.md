@@ -30,8 +30,10 @@
 4. OpenCPN 5.14.2 ARM64 artifacts now pass signature/hash/architecture checks;
    NOAA Traverse City / Grand Traverse Bay chart fixtures are downloaded on the
    Mac. See [preparation](../deployment/opencpn/README.md). After G1, build and
-   exercise the app, then validate qtVlm's artifact, dependencies and applicable
-   terms. GRIB/polar selection remains open; both app installations are NOT RUN.
+   exercise the app. The qtVlm 6.0.1 Pi 5 archive is downloaded and statically
+   identified as ARM64; [its preparation record](../deployment/qtVlm/README.md)
+   retains the unresolved packaging terms and dependency/runtime checks.
+   GRIB/polar selection remains open; both app installations are NOT RUN.
 
 ## First campaign: software usability without navigation inputs
 
