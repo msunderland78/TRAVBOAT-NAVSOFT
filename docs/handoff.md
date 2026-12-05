@@ -1,34 +1,44 @@
 # Navigation session handoff
 
-Updated: 2026-12-05. Mac tunnel reopened; five-waypoint bench route created.
+Updated: 2026-12-05. Route workflow/restarts tested; owner rates Mac workflow 5/5.
 
-## Route creation checkpoint
+## Route workflow checkpoint
 
 The existing key-based SSH tunnel is running again, with TigerVNC and Firefox
 connected to the same OpenCPN session. `navigation.service` is active/enabled;
-both GPU containers are healthy and the proof service is inactive. No application,
-container or host restart, package change or redeployment occurred.
+both GPU containers are healthy and the proof service is inactive. Deliberate
+application/container restarts were tested; no host restart, package change,
+image build or redeployment occurred.
 
 `BENCH-OPENCPN-01` now exists with five waypoints, `BENCH-01` through `BENCH-05`,
-on the Grand Traverse Bay charts. It was created through OpenCPN's supported
-`--remote --open` GPX import after automated viewer clicks failed to operate
-controls reliably. The owner could dismiss the chart dialog with their own mouse;
-the automation limitation is not evidence that manual mouse control failed.
-Both viewers visibly show all five labels and the same route shape/order.
+on the Grand Traverse Bay charts. After initial GPX creation, the owner explicitly
+authorized the existing direct VNC control script. Move, temporary insert/delete,
+rename/save/reopen, application GPX export and import-copy geometry checks pass.
+The owner subsequently rated the current Mac workflow **5/5**, saying it is
+working properly after being asked to try both viewers. Separate per-client
+scores were not supplied. Both viewers show matching route properties.
 
-Read-only SQLite inspection confirms exactly one route/five points in the
-persistent `~/.opencpn/navobj.db`, matching the source GPX names, coordinates and
-order; integrity check passed. The fixture is `/exchange/BENCH-OPENCPN-01.gpx`.
-This is a generated/imported fixture, **not an export from OpenCPN**. A database
-backup was made before import. Raw evidence and screenshots are ignored under
-`local/validation/2026-12-05-routes/`; see the
-[sanitized test record](testing/2026-12-05-route-creation.md).
+Read-only SQLite checks confirm two routes of five points each in persistent
+`~/.opencpn/navobj.db`, no standalone marks and integrity `ok`. The original is
+visible; `BENCH-OPENCPN-01-IMPORT` is hidden. Both are inactive at 5 knots.
+The actual app export is `/exchange/BENCH-OPENCPN-01-export.gpx`; unlike the
+earlier generated fixture, this file came from Route Manager. It omitted planned
+speed: import used the 6-knot default. The copy was corrected to 5 in Properties.
+**Check planned speed after import; the round trip is not lossless.**
 
-The route remains an inactive software bench fixture. Connections are still empty
-and the four required graphics settings are unchanged. Next, use the existing
-route for the manual move/insert/delete/rename/reopen/export/import workflow,
-then application/container restart persistence. Creation/import and database
-storage pass; full Step 05 and restart persistence remain open.
+Routes and five chart/index hashes survived normal application and container
+restarts; health returned in about 3 and 13 seconds respectively. Changed depth
+units and outer window geometry persisted. Internal canvas dimensions changed
+after container restart; final maximized frame-position fields also changed on
+relaunch. The [workflow record](testing/2026-12-05-route-workflow.md) details these
+limits. Day/dusk/night and server wheel handling worked. Final view is daylight,
+feet and maximized, with the original route centered.
+
+Connections remain empty and the required graphics settings are unchanged.
+Private evidence is under `local/validation/2026-12-05-route-workflow/`, with
+creation evidence retained under `local/validation/2026-12-05-routes/`.
+Finish remaining Step 05 chart/offline checks and disposition of the planned-speed
+limitation, then proceed to qtVlm terms/installation. Full software gates remain open.
 
 ## GitHub co-authorship checkpoint
 
@@ -59,8 +69,8 @@ Continue Step 05 using the existing runtime and checklist below.
 ## Next-session checklist
 
 The GPU service remains active/enabled, and the current Mac tunnel/viewers are
-open. No service stop/restart, reboot, new deployment or unattended test was
-started. An overnight idle interval alone is not the workbook's soak test.
+open. Application/container restart tests are complete; no host reboot, new
+deployment or unattended campaign was started. An idle interval is not a soak test.
 
 1. Read both repositories' instructions/READMEs, this handoff and Git status.
    The deployed child source is still `a2b1dde5540fb5d3a3cb7bf93edfafb6588c8da5`;
@@ -77,14 +87,14 @@ started. An overnight idle interval alone is not the workbook's soak test.
    them. Preserve V3D, compositor-off and cached-pan-off settings below. Never
    start the retained software/proof stacks on the active sockets. The owner
    explicitly approved the GLOBAL.env Pi password for sudo only; SSH stays keyed.
-4. Continue workbook Step 05, item 6 with the existing five-waypoint
-   `BENCH-OPENCPN-01`; do not import a duplicate just to resume. Move one, insert/delete one,
-   rename/save, reopen, export to the configured exchange mount and import a
-   copy. Compare names, coordinates, order and units in TigerVNC and Firefox.
-   Keep it a bench route and do not activate navigation output. After saving,
-   test route persistence across deliberate application/container restarts.
-5. Follow with day/night, remaining chart/interaction tasks and workflow ratings.
-   Then resolve qtVlm packaging terms and continue the workbook in order. iPad,
+4. Read the route workflow record before repeating tests. The five-waypoint
+   original and hidden import copy already exist; do not import more duplicates
+   just to resume. Editing, export/import geometry, restart persistence and
+   current Mac workflow feedback are recorded. Keep both routes inactive.
+5. Resolve or explicitly accept the GPX planned-speed limitation, and finish
+   remaining selected chart/offline tasks. Day/night function is checked, not
+   nighttime readability. Then resolve qtVlm packaging terms and continue the
+   workbook in order. iPad,
    VPN, offline/recovery, combined operation and soak stay open. No feeds,
    radar/AIS replay or physical outputs before the relevant gates.
 
@@ -92,6 +102,8 @@ The owner already confirms the GPU result is much better in both clients, with
 TigerVNC perhaps slightly faster than Firefox. Do not repeat the graphics
 comparison or ask again for that qualitative result without a new issue. The
 earlier 7–8/10 rating describes the software baseline, not a new GPU score.
+The later 5/5 rating applies to this route workflow, not every remaining client
+or a new timed graphics comparison.
 
 ### Saved context and private evidence
 
@@ -102,6 +114,7 @@ earlier 7–8/10 rating describes the software baseline, not a new GPU score.
 | [Mac access](mac-vnc.md), [operations](operations.md) | Reconnection, administration, storage and Git procedures |
 | `local/validation/2026-12-05-v3d/deployment.json` | Exact private service/settings/HOME/access/rollback selectors and runtime image IDs |
 | `local/validation/2026-12-05-v3d/` | GPU build/runtime evidence, package manifest, screenshots, corrected and failed benchmarks |
+| `local/validation/2026-12-05-route-workflow/` | Route edits/export/import, metadata discrepancy, settings/hash snapshots, restart timings and client screenshots |
 | `local/validation/2026-12-05-opencpn/`, `local/validation/2026-12-04-inventory/` | Earlier app/userspace and transport evidence |
 | `backups/opencpn/2026-12-05/opencpn-before-v3d.tar.gz` | Mode-0600 stopped software backup, independently copied and hash-verified; includes secrets |
 | `local/probe-access.json`, `local/navigation-test-access.env` | Current Mac tunnel endpoints and private login reference |
@@ -190,9 +203,10 @@ not a live fix. The stopped pre-GPU software-profile/config/source/secret backup
 was copied to the Mac and its SHA-256 verified; archive details are in the bench
 record. This is independent backup transfer evidence, not a restore test.
 
-Continue Step 05 after the positive Mac GPU comparison: five-waypoint
-`BENCH-OPENCPN-01` edit/save/export/import and route persistence, day/night,
-wheel-specific interaction, timing and comfort. Mac single-operator transport
+The later route workflow checkpoint above records edit/save/export/import,
+restart persistence, display-mode tests and owner 5/5 feedback. Planned-speed
+round-trip loss and remaining chart/offline tasks still need disposition.
+Mac single-operator transport
 supports Step 05; full G1 stays open (iPad/observer blocked, optional RDP deferred).
 The owner reports an iPad Air M4 on 27.2.1 for later tests. qtVlm 6.0.1 is still
 Mac-downloaded/static-inspected only; packaging/redistribution terms remain

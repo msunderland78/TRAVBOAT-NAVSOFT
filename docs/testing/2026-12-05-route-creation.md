@@ -5,6 +5,10 @@ The owner requested reopening SSH/VNC/browser access and authorized Codex to
 create the five-waypoint test route for review. All navigation inputs and outputs
 remain disabled. This record does not close Step 05 or a software acceptance gate.
 
+Subsequent work completed editing and restart tests; see the
+[route workflow record](2026-12-05-route-workflow.md). The NOT RUN entries below
+describe this earlier creation checkpoint.
+
 ## Existing runtime and access
 
 Key-based SSH with strict host-key checking succeeded. The two documented Mac

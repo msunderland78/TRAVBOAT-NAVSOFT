@@ -39,13 +39,16 @@
    chart correctness and recreation verified. The owner now confirms both clients
    are much better, with TigerVNC perhaps slightly faster than Firefox. Preserve
    that qualitative result alongside the benchmark, whose final zoom redraw was
-   not faster. The five-point `BENCH-OPENCPN-01` fixture is now imported, visible
-   in both viewers and verified in the persistent SQLite database. Complete its
-   manual edit/save/reopen/export/import workflow, restart persistence and formal
-   workflow ratings; no new numeric score was supplied. Automated viewer clicks
-   were unreliable during creation; the owner's mouse worked, and the supported
-   GPX import command provided the fixture. See the
-   [route creation record](testing/2026-12-05-route-creation.md).
+   not faster. The five-point `BENCH-OPENCPN-01` edit/save/reopen/export/import
+   geometry and app/container persistence checks now pass. Day/dusk/night and
+   server wheel events work, and both viewers display matching route properties.
+   The owner rates the current Mac workflow 5/5 and reports it working properly.
+   Automated Mac viewer clicks were unreliable; the owner explicitly authorized
+   direct VNC control for the UI tests. Export omitted planned speed, so the copy
+   imported at 6 knots instead of 5; it was corrected and retained hidden. Check
+   speed after import, and resolve or accept this limitation before closing the
+   workflow. Remaining selected chart/offline tasks are still open. See the
+   [workflow record](testing/2026-12-05-route-workflow.md).
    qtVlm 6.0.1 remains downloaded/static-inspected only; its packaging terms,
    dependency/runtime checks and GRIB/polar selection remain open.
 
@@ -80,8 +83,8 @@
 | Area | Still to establish |
 | --- | --- |
 | Runtime | OpenCPN 24.04 container selected for bench; qtVlm userspace/packaging and full application acceptance remain open |
-| Graphics and devices | V3D rendering verified and Mac interaction substantially improved by owner report; formal workflow ratings, broader charts and sustained headless operation remain open; serial/USB integration is later |
-| Charts and data | Sources/licenses, offline coverage, storage/update/backup policy, route/track exchange |
+| Graphics and devices | V3D verified; current Mac route workflow rated 5/5; broader clients/charts, nighttime readability and sustained headless operation remain open; serial/USB integration is later |
+| Charts and data | Sources/licenses, offline coverage, storage/update/backup policy, GPX planned-speed loss and broader route/track exchange |
 | Remote access | Browser and RDP/VNC selection, client acceptance, session semantics, network bindings and authenticated access |
 | Marine feeds | Shared Signal K endpoint/access, application input adapters, AIS source priority and freshness thresholds |
 | Operations | Persistent host paths, startup/recovery, health checks, resource budgets, retention and restore procedure |

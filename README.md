@@ -14,18 +14,24 @@ session continuity. The app works in both clients, but the owner rates it 7–8/
 with sluggish pan/zoom on the software baseline. V3D now passes focused chart/
 recreation tests with lower CPU use and quicker panning. The owner confirms
 both clients are much better with V3D, with TigerVNC perhaps slightly faster
-than Firefox. Step 05 routes and the full client matrix remain open.
+than Firefox. Route editing/export/import and restart persistence have now been
+tested; the owner rates the current Mac workflow 5/5. GPX planned-speed loss and
+the full client matrix remain open.
 qtVlm is prepared for review but not installed.
 
 ## Resume next session
 
 The OpenCPN GPU bench is running with the tested settings. On 2026-12-05 the Mac
-tunnel/viewers were reopened and the five-waypoint `BENCH-OPENCPN-01` fixture was
-imported and verified in TigerVNC, Firefox and the persistent route database.
+tunnel/viewers were reopened and the five-waypoint `BENCH-OPENCPN-01` route was
+edited, exported/reimported and verified across application/container restarts.
+The owner reports 5/5 and working properly. See the
+[route workflow record](docs/testing/2026-12-05-route-workflow.md).
 Start with the
 [handoff and next-session checklist](docs/handoff.md#next-session-checklist),
-then continue **Step 05: edit, save, export/import and reopen the existing
-`BENCH-OPENCPN-01` test route**, followed by deliberate restart persistence tests.
+then finish **Step 05's remaining chart/offline checks and the GPX planned-speed
+limitation**, before Step 06 qtVlm packaging review/installation. Export/import
+preserved route geometry but changed planned speed from 5 to 6 knots; the retained
+import copy was corrected to 5 knots and hidden. Check speed after future imports.
 Do not rebuild or restart the working desktop
 just to resume testing. All navigation inputs remain disabled.
 

@@ -35,8 +35,14 @@ Keep Xfce compositing off and OpenCPN `OpenGL=1`, `SmoothPanZoom=1`,
 chart artifacts, and compositing caused intermittent graphics-probe failures.
 Only the inspected render node and numeric group are mapped; do not broaden access.
 
-Continue workbook Step 05 with the five-waypoint `BENCH-OPENCPN-01` route workflow
-and route persistence. Four NOAA Traverse City / Grand Traverse Bay ENC sets are
+The five-waypoint `BENCH-OPENCPN-01` edit/export/import and application/container
+restart tests now pass for route geometry and persistence; the owner rates the
+current Mac workflow 5/5. Export/import omitted planned speed (5 became the
+6-knot default); the retained hidden import copy was corrected to 5. Check speed
+after import and read the [route workflow record](docs/testing/2026-12-05-route-workflow.md)
+before repeating tests. Finish
+remaining Step 05 chart/offline checks and resolve or accept that limitation.
+Four NOAA Traverse City / Grand Traverse Bay ENC sets are
 installed. qtVlm is downloaded/static-inspected only, with packaging terms still
 unresolved. iPad, broader client gates, offline/recovery and soak remain open.
 All navigation feeds, replay and physical outputs remain disabled.

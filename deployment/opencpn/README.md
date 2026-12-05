@@ -253,12 +253,14 @@ input test after the software gate. Actual boat integration remains last.
 
 ### Remaining Step 05 work
 
-The V3D retest below confirms substantially improved Mac interaction.
-Day/night mode, raster behavior and the five-waypoint `BENCH-OPENCPN-01` route
-edit/save/export/import exercise remain open. Verify route persistence after
-application and container restart and compare native/Firefox workflows. The
-current chart/preferences persistence result does not accept route workflows
-or practical navigation operation. Full offline/WAN-loss startup, host reboot,
+The V3D retest below confirms substantially improved Mac interaction. The later
+[route workflow record](../../docs/testing/2026-12-05-route-workflow.md) covers
+five-point editing, export/import geometry, app/container restart persistence,
+day/dusk/night and both-client properties comparison. The owner rates that Mac
+workflow 5/5. GPX export omitted planned speed, causing the copy to import at
+6 knots rather than 5; the copy was corrected, but the limitation remains open.
+Complete remaining selected chart/offline tasks; raster behavior and nighttime
+readability were not tested. Full offline/WAN-loss startup, host reboot,
 restore, rollback and soak are later steps. qtVlm remains separate and
 uninstalled pending its packaging terms and Step 05 progress. G2/G3 remain open.
 
@@ -392,5 +394,5 @@ software service selectors to `/etc/travboat/navigation.env`, then start
 `navigation.service`. Do not run both projects against the existing sockets.
 Keep the separate GPU HOME for diagnosis; do not overwrite the software HOME.
 The reviewed private selectors/settings and image tags are recorded in the
-local deployment metadata. Full rollback, host reboot, offline/restore/soak,
-route workflows and qtVlm still require their workbook tests.
+local deployment metadata. Full rollback, host reboot, offline/restore/soak
+and qtVlm still require their workbook tests. Later route results are linked above.
