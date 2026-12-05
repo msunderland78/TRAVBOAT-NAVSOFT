@@ -1,0 +1,47 @@
+# Credentials and local environment, including backups of GLOBAL.env.
+*.[Ee][Nn][Vv]
+*.[Ee][Nn][Vv].*
+.[Ee][Nn][Vv]
+.[Ee][Nn][Vv].*
+!*.env.example
+!*.env.template
+!.env.example
+!.env.template
+
+# Installation-specific state, secrets, licensed charts, and recordings.
+/local/
+/secrets/
+/certs/
+/data/
+/charts/
+/captures/
+/logs/
+/backups/
+/tmp/
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+*.pcap
+*.pcapng
+
+# Workstation and generated files.
+.DS_Store
+._*
+.idea/
+.vscode/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+coverage/
+dist/
+build/
+*.log
+*.swp
+*.swo
+*~

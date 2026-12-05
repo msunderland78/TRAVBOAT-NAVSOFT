@@ -1,0 +1,77 @@
+# Navigation operations
+
+## BOATPI5 and shared configuration
+
+The owner reports BOATPI5 is a Raspberry Pi 5 with 16 GB RAM running Ubuntu
+Server 26.04 with Docker and Compose configured. This workstation already has
+SSH public-key access. Initialization did not connect to or change BOATPI5.
+
+The parent's local `GLOBAL.env` is two levels above this repository root. The
+keys `BOATPI5_IP` and `BOATPI5_USERNAME` are available for connection discovery;
+prefer the existing SSH key and preserve host-key verification. Read only the
+values needed by the current task as data. A password key is present, but no
+password is needed for this scaffold or the intended key-based workflow.
+Do not print credentials, shell-source the file, copy it here, or pass it wholesale
+to Compose. Do not assume `BOATPI5` is a configured DNS name or SSH alias merely
+because it is the device's name.
+
+Before deployment, inspect and record the actual OS/kernel/architecture,
+Docker/Compose versions, existing services, storage/permissions, resource use,
+and needed devices. Shared OS/network changes belong in the overall repository;
+navigation-specific installation assets belong here.
+
+## Local storage
+
+`make bootstrap` creates these ignored directories without overwriting files:
+
+| Directory | Intended contents |
+| --- | --- |
+| `local/` | Installation overrides, private inventory, source manuals |
+| `secrets/`, `certs/` | Credentials and certificates; restrict access for actual secrets |
+| `data/`, `charts/` | Runtime profiles/state, licensed charts, route/track exports |
+| `captures/` | Private NMEA/AIS or network recordings |
+| `logs/`, `backups/`, `tmp/` | Logs, restore sets, temporary artifacts |
+
+These are workstation conventions, not selected BOATPI5 volume paths. Establish
+host storage ownership, retention, backup targets, and restore procedures during
+deployment. Keep real charts/manuals and private position history out of Git.
+
+## Git and attribution
+
+This repository uses `main` and its own Gitea `origin`:
+`https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT.git`.
+The parent ignores the whole `PROJECTS/` tree; its sync command does not sync this
+repository. GitHub synchronization is the owner's responsibility.
+
+After `make check`, review the diff and explicitly stage intended changes. Use
+`bash scripts/commit-ai.sh -m "Message"` for Codex-generated work and inspect
+`git log -1 --format=fuller`. The helper uses CODEX for both identities and adds
+the AI trailer, while leaving normal human Git settings unchanged. Imported
+owner/upstream work retains its provenance rather than being relabeled AI work.
+
+`make sync` requires a clean worktree, fetches, fast-forwards if possible, and
+pushes only this branch/repository. It never commits or force-pushes. Keep
+credentials out of remote URLs and Git configuration. The parent Gitea token
+authenticates as the existing account; that is separate from CODEX author and
+committer fields. No dedicated bot credential was supplied.
+
+## Known workstation transport issue
+
+Standard Git failed before TLS while checking the new remote on 2026-12-04.
+macOS `/usr/bin/curl` reached the Gitea API with certificate verification enabled.
+This matches the parent's [documented connection issue and fallback](../../../docs/operations/git-and-secrets.md#known-workstation-connection-issue).
+Read that note before troubleshooting; do not infer a CA or token failure.
+
+The documented smart-HTTP fallback must preserve history, guard the old remote
+SHA, require successful unpack/ref status, and confirm the resulting commit via
+Gitea. Use this repository's endpoints, not the parent's. `make sync` does not
+implement that temporary fallback. If sync fails, keep the local commit and
+record synchronization pending. Never disable TLS verification.
+
+## Supplied deployment reference
+
+`Deploy OpenCPN on Ubuntu Webtop.txt` is retained byte-for-byte as supplied.
+Its initial SHA-256 is
+`d88d9ab7fe372eb450fc69da4a7b99668ae57d7d0e9a493ee2c5ae93fe742c0d`.
+It is a conversation-style research note, not executable or accepted deployment
+documentation. Use it in the next phase and keep validated procedures separate.

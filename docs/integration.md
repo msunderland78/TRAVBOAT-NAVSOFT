@@ -1,0 +1,61 @@
+# Navigation integration boundaries
+
+Status: inherited requirements and planned interfaces. No service or data feed
+has been connected by this repository.
+
+The [overall architecture](../../../docs/architecture.md),
+[integration conventions](../../../docs/integration.md), and
+[accepted ADRs](../../../docs/decisions/0001-repository-boundaries.md) define the
+shared system. The [README reference map](../README.md#overall-project-references)
+links the other parent decisions and sources.
+
+| Owner | Navigation relationship |
+| --- | --- |
+| TRAVBOAT-OVERALL | Shared BOATPI5 infrastructure/network, portal/NGINX, Signal K service coordination, contracts, system health and release coordination |
+| TRAVBOAT-NAVSOFT | OpenCPN/qtVlm deployment, application configuration and storage, graphics/display sessions, navigation acceptance and operations |
+| NMEA2000-ESP32 | Boat-data acquisition/mapping from the selected Waveshare ESP32-S3-POE-ETH-8DI-8DO path; navigation consumes agreed feeds |
+| SD-RADIO-AIS | AIS source integration/priority; retain the owner's Digital Yacht AIS-6000 label separately from the likely AIT6000 match until confirmed |
+| RAYMARINE-RADAR | Quantum radar transport/rendering and Exodus Radar/mayara; any navigation overlay requires separate compatibility validation |
+| VICTRON-NODE-RED | Electrical automation on Cerbo GX MK3 using Venus OS Large; electrical control stays outside navigation |
+| DOCUMENT-REPO | Boat manuals, notes/diagrams, and future knowledge/maintenance workflows; navigation stores its own deployment procedures |
+
+## Marine data
+
+The parent coordinates the shared Signal K service. Its placement, versions,
+endpoints, authentication, and navigation adapters remain open. Determine which
+inputs each selected application supports before configuring a direct Signal K
+connection or a bridge such as NMEA 0183. Do not create a competing shared service
+inside this project without coordinated design work.
+
+Preserve source identity, observation time, units, true/magnetic references, and
+stale/missing states. Agree on AIS source priority and avoid loops or duplicated
+targets. The first acceptance exercise should replay the same position/AIS data
+to both applications, then exercise data loss and reconnection.
+
+Routes, tracks, and waypoint exchange need documented formats, file ownership,
+and conflict handling. Exporting a route is separate from transmitting an
+autopilot command. Initial navigation work is observation/simulation; physical
+output is outside this scaffold.
+
+## Display and portal
+
+`/navigation/` is the parent's proposed route. Choose a tested launch/link/proxy
+strategy after verifying the application's display transport, authentication,
+URL-prefix support, session ownership, and graphics performance. Browser, VNC,
+and RDP approaches in the supplied guide are candidates, not selected services.
+
+The overall portal must support local/WAN clients on PCs, tablets, phones, and
+TV/Firestick browsers. The supplied guide also discusses Mac/iPad access.
+Test touch/keyboard/remote interaction and simultaneous sessions explicitly.
+Keep onboard use independent of WAN and keep data acquisition running when a
+viewer closes or disconnects. Coordinate WAN access with the existing network
+design before exposing ports.
+
+## Operations contract to complete
+
+For each application, record the tested version/build, runtime placement,
+persistent paths and backup ownership, credentials, device permissions, ports,
+health checks, resource use, and restart/rollback procedures. Include stale feed,
+lost browser, cold boot, power-loss recovery, and offline chart availability in
+acceptance evidence. The parent will reference tested child revisions rather
+than automatically deploying the latest commit.

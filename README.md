@@ -1,0 +1,123 @@
+# TRAVBOAT-NAVSOFT — OpenCPN and qtVlm
+
+Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, as the
+navigation application within the larger **TRAVBOAT-OVERALL** boat system.
+Both applications remain in scope.
+
+**Status: repository scaffold.** Deployment configuration, application versions,
+chart sources, and remote desktop software have not been selected or installed
+by this project. The existing deployment guide is retained for the next phase.
+
+| Item | Established context |
+| --- | --- |
+| Gitea repository | [sundema/TRAVBOAT-NAVSOFT](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-NAVSOFT) |
+| Workspace path | `PROJECTS/OpenCPN-qtVlm` beneath the overall repository |
+| Registry identity | `navigation`; proposed portal route `/navigation/` |
+| Primary host | BOATPI5: Raspberry Pi 5, 16 GB RAM, Ubuntu Server 26.04 |
+| Host tooling | Docker and Docker Compose configured; workstation SSH public-key access available |
+| Evidence | Host details reported by the owner on 2026-12-04; not inspected in this initialization |
+| Synchronization | Independent Git history; push to Gitea only. The owner manages GitHub synchronization. |
+
+Start each session with [the handoff](docs/handoff.md), [AGENTS.md](AGENTS.md),
+and `git status`. Use the official spelling **qtVlm**, with a lowercase `l`
+(ell) after the capital `V`.
+
+## Place in the boat system
+
+The overall project aims to provide local and WAN access to live boat information
+on PCs, tablets, phones, and TV/Firestick browsers, with core onboard operation
+remaining usable offline. Navigation contributes chart displays, boat/target
+data consumption, route workflows, and a tested way to reach the desktop
+applications from supported clients.
+
+This repository owns application installation/packaging, navigation-specific
+Compose definitions where appropriate, settings templates, display access,
+persistence, and application acceptance procedures. The overall project owns
+shared host/network infrastructure, NGINX and the portal, shared service
+coordination, integration contracts, and system operations.
+
+Navigation will coordinate boat data with `NMEA2000-ESP32`, shared Signal K,
+`SD-RADIO-AIS`, and `RAYMARINE-RADAR`. `DOCUMENT-REPO` owns the broader manuals
+and knowledge collection. Electrical Node-RED remains on the Cerbo GX MK3 under
+`VICTRON-NODE-RED`. See [integration boundaries](docs/integration.md) for details.
+A desktop display exposed through a browser still needs its own access and
+session design; the portal route is a proposal, not a running web application.
+
+## Overall project references
+
+The actual local parent directory is `TRAVCTY-BOAT`, two levels above this
+folder. Its repository is
+[TRAVBOAT-OVERALL](https://gitea.sundesign.local:3500/sundema/TRAVBOAT-OVERALL).
+These relative links assume the standard workspace layout; for a standalone
+clone, use the same paths in that Gitea repository.
+
+| Parent reference | Purpose |
+| --- | --- |
+| [README](../../README.md), [instructions](../../AGENTS.md), [handoff](../../docs/handoff.md) | System purpose, agreements, current state |
+| [Registry](../../config/projects.json), [application scopes](../../docs/projects.md) | Exact six project paths, repositories, responsibilities, upstream sources |
+| [Architecture](../../docs/architecture.md), [integration](../../docs/integration.md), [contracts](../../contracts/README.md) | Shared infrastructure, ownership, data quality and interface conventions |
+| [Roadmap](../../docs/roadmap.md), [Pi commissioning](../../docs/operations/pi-commissioning.md) | Whole-system open work and host acceptance |
+| [ADR 0001](../../docs/decisions/0001-repository-boundaries.md), [ADR 0002](../../docs/decisions/0002-cerbo-node-red-runtime.md), [ADR 0003](../../docs/decisions/0003-shared-signal-k-integration.md) | Independent repositories, Cerbo Node-RED, shared Signal K |
+| [Git and secrets](../../docs/operations/git-and-secrets.md), [AI attribution](../../docs/operations/ai-attribution.md) | Credentials, known workstation transport issue, CODEX identity |
+
+## Layout
+
+```text
+AGENTS.md                    Navigation-specific working instructions
+README.md                    Project scope and parent context
+Deploy OpenCPN on Ubuntu Webtop.txt
+                             Owner-supplied reference; unchanged, unverified
+config/                      Safe application configuration templates
+deployment/
+  compose/                   Future navigation Compose definitions
+  opencpn/                   Future OpenCPN packaging/install assets
+  qtVlm/                     Future qtVlm packaging/install assets
+docs/
+  handoff.md                 Current state and next work
+  integration.md             Navigation inputs, outputs, and ownership
+  roadmap.md                 Deployment phases and unresolved choices
+  operations.md              BOATPI5, credentials, Git, and storage practices
+  decisions/                 Future accepted application architecture decisions
+scripts/                     Local scaffold checks and Git helpers
+local/ secrets/ certs/        Ignored installation configuration and secrets
+data/ charts/ captures/       Ignored runtime state and licensed/private inputs
+logs/ backups/ tmp/           Ignored operational files
+```
+
+The tracked directories contain purpose notes. No Compose service, container
+build, device mapping, or host installation command is supplied yet.
+
+## Working locally
+
+Git, Python 3.9+, Bash, and Make are sufficient for this scaffold:
+
+```sh
+make bootstrap    # Create missing ignored local directories only
+make check        # Check repository boundary, documentation links, and exclusions
+```
+
+Review [the supplied guide](<Deploy OpenCPN on Ubuntu Webtop.txt>) when deployment
+work starts. Its Webtop/RDP/VNC examples are research inputs, not approved
+configuration. Verify current Ubuntu/ARM64 support, licensing, persistence,
+graphics, authentication, and session behavior before adapting them. The
+[roadmap](docs/roadmap.md) includes this review and both navigation applications.
+
+Read only the needed keys from the parent's local `GLOBAL.env` as data. It
+contains `BOATPI5_IP` and `BOATPI5_USERNAME`; use the existing SSH key access
+for host work. Do not copy credentials here or source that file as shell code.
+See [operations](docs/operations.md) before accessing the host or synchronizing.
+
+For reviewed Codex work, explicitly stage the intended files, then:
+
+```sh
+bash scripts/commit-ai.sh -m "Describe the completed change"
+git log -1 --format=fuller
+make sync
+```
+
+The helper attributes author and committer to `CODEX <noreply@openai.com>` and
+adds `AI-Generated-By: OpenAI Codex`, without changing human Git configuration.
+`make sync` uses standard Git and only this repository; the documented
+workstation connection issue may still require the verified HTTPS fallback.
+Chart/software licenses remain separate; no license for this scaffold has been
+selected, and third-party binaries or chart data are not vendored here.
