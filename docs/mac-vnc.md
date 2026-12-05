@@ -33,8 +33,12 @@ The [handoff](handoff.md#next-session-checklist) identifies the remaining work.
 
 The access file now includes `DIRECT_BROWSER_URL` and a public trust-profile URL.
 This parent-owned HTTPS entry works through the owner's private routing without
-a Mac relay or SSH on iPad/iPhone. Use the existing VNC password; never put it in
-the URL. The owner accepts temporary self-signed certificate trust, with their
+a Mac relay or SSH on iPad/iPhone, on port **7843**. The HTTPS login takes the
+BOATPI5 username and full password from `GLOBAL.env`; enter the same password at
+the VNC prompt. The owner explicitly selected this reuse. Never put credentials
+in the URL. The plain `/` or `/vnc.html` URL defaults to local scaling; no
+`?resize=scale` is needed. Saved settings and explicit URL options can override
+the default. The owner accepts temporary self-signed certificate trust, with their
 internal CA planned later. The profile contains only the public temporary root.
 If needed, install it manually, then enable its trust in **Settings → General →
 About → Certificate Trust Settings**, following
@@ -43,9 +47,11 @@ expires after 30 days. Owner device trust actions and results are recorded separ
 
 This is an informal mobile connection trial, not the full usability matrix.
 The owner reports the supplied browser URL works great, scales perfectly and
-the certificate worked fine; the response did not identify a specific device.
+the certificate worked fine, subsequently confirming iPad use. The updated
+port/login has passed protocol checks; a new iPad check is not yet recorded.
 See the [display/exchange guide](opencpn-display-and-exchange.md) and
-[follow-up evidence](testing/2026-12-05-opencpn-followup.md).
+[follow-up evidence](testing/2026-12-05-opencpn-followup.md) and
+[access cleanup](testing/2026-12-05-access-cleanup.md).
 
 ## Install the viewer
 
@@ -78,14 +84,15 @@ python3 scripts/nav-tunnel.py
 
 Leave that Terminal window running. Enter the printed `127.0.0.1::PORT` address
 in TigerVNC's **VNC server** field; the **double colon** means an explicit port.
-Enter the separate bench VNC password saved in ignored
-`local/probe-vnc-password.txt`. It is not the Pi login password.
+Enter the owner-selected password saved in ignored `local/probe-vnc-password.txt`.
+It now matches `BOATPI5_PASSWORD` at the owner's request.
 Do not paste passwords into a command or a URL. Do not enable passwordless VNC.
 
 At the owner's request, the current test URLs, shared VNC/browser password,
 tunnel command and certificate path are also saved in ignored
 `local/navigation-test-access.env` with mode 0600. Open it as text; do not
-shell-source it. It contains no BOATPI5 sudo password or Gitea credentials.
+shell-source it. It now contains the shared BOATPI5/VNC password; it contains no
+Gitea credentials. Protect it as a host credential.
 The browser URL works in Firefox; Safari is not a prerequisite. The tunnel must
 remain running for either localhost endpoint to work.
 

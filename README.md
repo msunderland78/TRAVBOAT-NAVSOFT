@@ -19,6 +19,9 @@ tested; the owner rates the current Mac workflow 5/5. GPX planned-speed loss now
 has a tested explicit-speed workaround. Focused offline startup passes, native
 VNC can resize to the monitor, and private HTTPS permits mobile browser access
 without device SSH tunnels. Full acceptance remains open.
+The owner confirms iPad use works well. The private entry now uses port **7843**,
+full-password HTTPS login and local scaling by default; plain bookmarks need no
+resize query. See the [access cleanup record](docs/testing/2026-12-05-access-cleanup.md).
 **qtVlm is on hold at the owner's request.**
 
 ## Resume next session

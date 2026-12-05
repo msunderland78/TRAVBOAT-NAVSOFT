@@ -50,6 +50,10 @@ settings are documented by [TigerVNC](https://tigervnc.org/doc/vncviewer.html)
 and [noVNC](https://novnc.com/noVNC/docs/EMBEDDING.html).
 
 Use local scaling on secondary/mobile viewers to avoid competing resize
-requests. Larger desktop dimensions and UI/font scaling are separate choices;
+requests. The parent private HTTPS entry now serves `defaults.json` with
+`{"resize":"scale"}`, so `/` and `/vnc.html` need no resize query. This is a default:
+saved browser settings and explicit URL options can override it. The SSH-tunneled
+localhost entry bypasses this parent configuration and retains its own settings.
+Larger desktop dimensions and UI/font scaling are separate choices;
 retain the tested V3D/compositor/panning settings. Actual monitor and client
 results belong in the session test record, not assumptions from these options.

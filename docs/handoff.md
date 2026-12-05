@@ -1,6 +1,6 @@
 # Navigation session handoff
 
-Updated: 2026-12-05. GPX workaround/offline check pass; resizing and private HTTPS enabled.
+Updated: 2026-12-05. HTTPS cleanup complete: port 7843, full login, default scaling.
 
 ## OpenCPN-only continuation
 
@@ -34,8 +34,19 @@ NGINX service is masked, and raw VNC is not published. Browser URL and trust
 profile URL are in ignored `local/navigation-test-access.env`. Certificate trust
 is temporary (30 days); the owner's internal CA can sign later. The owner confirms
 the supplied website works great, scales perfectly in the browser and the
-certificate worked fine. This accepts the requested informal trial; the reply
-does not distinguish iPad from iPhone. Do not require the deferred full mobile matrix.
+certificate worked fine; the owner subsequently identified the successful device
+as the iPad. Do not require the deferred full mobile matrix. iPhone use is unconfirmed.
+
+At the owner's request, the private entry now uses port **7843**, with 443 closed.
+HTTPS login takes the BOATPI5 username and full `BOATPI5_PASSWORD` from `GLOBAL.env`;
+the VNC prompt uses the same password, retaining legacy eight-character significance.
+The owner explicitly authorized this reuse. Both new-password access paths pass,
+the old VNC password fails, and HTTPS rejects a wrong tail with the correct first
+eight characters. Saved access details are updated privately. The plain `/` or
+`/vnc.html` URL defaults to scaling via noVNC `defaults.json`; saved client settings
+and URL overrides remain available. No application restart or image change was
+needed. See the [cleanup record](testing/2026-12-05-access-cleanup.md). The new
+port/login has not yet been rechecked on iPad.
 
 Private evidence/selectors are indexed in
 `local/validation/2026-12-05-opencpn-followup/display-deployment.json`.
@@ -127,7 +138,8 @@ is not a soak test.
 3. Check the existing service/health and current app window without restarting
    them. Preserve V3D, compositor-off and cached-pan-off settings below. Never
    start the retained software/proof stacks on the active sockets. The owner
-   explicitly approved the GLOBAL.env Pi password for sudo only; SSH stays keyed.
+   explicitly approved the GLOBAL.env Pi password for sudo and subsequently the
+   bench HTTPS/VNC login; SSH stays keyed.
 4. Read the route workflow record before repeating tests. The five-waypoint
    original and hidden import copy already exist; do not import more duplicates
    just to resume. Editing, export/import geometry, restart persistence and
@@ -158,6 +170,7 @@ or a new timed graphics comparison.
 | `local/validation/2026-12-05-v3d/` | GPU build/runtime evidence, package manifest, screenshots, corrected and failed benchmarks |
 | `local/validation/2026-12-05-route-workflow/` | Route edits/export/import, metadata discrepancy, settings/hash snapshots, restart timings and client screenshots |
 | `local/validation/2026-12-05-opencpn-followup/` | GPX workaround, isolated startup, display layer/selection, private HTTPS tests, temporary TLS material and trust profile |
+| `local/validation/2026-12-05-access-cleanup/` | Port/login/default-scaling verification, service/template hashes and private rollback credential |
 | `local/validation/2026-12-05-opencpn/`, `local/validation/2026-12-04-inventory/` | Earlier app/userspace and transport evidence |
 | `backups/opencpn/2026-12-05/opencpn-before-v3d.tar.gz` | Mode-0600 stopped software backup, independently copied and hash-verified; includes secrets |
 | `local/probe-access.json`, `local/navigation-test-access.env` | Current Mac tunnel endpoints and private login reference |

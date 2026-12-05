@@ -47,12 +47,15 @@ diagnoses the omission, tests an explicit-speed GPX helper, and proves focused
 startup with container external TCP/DNS unavailable. Stock export is not patched.
 Four NOAA Traverse City / Grand Traverse Bay ENC sets are
 installed. qtVlm is downloaded/static-inspected only, with packaging terms still
-unresolved. iPad, broader client gates, offline/recovery and soak remain open.
+unresolved. Full client gates, offline/recovery and soak remain open.
 All navigation feeds, replay and physical outputs remain disabled.
 The owner has put qtVlm on hold and prioritizes OpenCPN display scaling and
 informal iPad/iPhone browser connection checks, without the full mobile test matrix.
 Parent-owned private HTTPS now reaches the same desktop without a Mac/device SSH
 tunnel; temporary self-signed trust is approved, with internal CA signing later.
+The owner confirms the informal iPad trial works well. The current entry uses
+port 7843, full-password HTTPS login followed by VNC, and defaults to local
+scaling without a URL query. See the access cleanup record before reconnecting.
 
 - Deploy and integrate both OpenCPN and qtVlm; preserve the lowercase `l` in qtVlm.
 - Direct inspection verifies BOATPI5 as a Pi 5 Model B Rev 1.1 with 16 GB RAM,
@@ -112,7 +115,8 @@ architecture decisions in `docs/decisions/`, and milestones in `docs/handoff.md`
   credentials. Read only required keys as data; never print values, shell-source
   the file, or pass the complete file to a container/frontend. Prefer existing
   SSH keys for BOATPI5. The owner explicitly authorized `BOATPI5_PASSWORD` for
-  sudo only; retain key-based SSH and do not change Docker-group membership or
+  sudo and subsequently this bench's full-password HTTPS login and VNC prompt;
+  retain key-based SSH and do not change Docker-group membership or
   sudoers as a workaround. Keep host-key and TLS certificate verification enabled.
 - Existing Mac URLs/password are in ignored mode-0600
   `local/navigation-test-access.env`; read it as data, never shell-source it.
