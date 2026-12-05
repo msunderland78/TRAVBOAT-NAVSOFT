@@ -29,15 +29,23 @@ chart installation, marine input, or browser/graphics test was performed.
 ## Validation and synchronization
 
 `make check` passed: independent repository root, 17 required files, secret/data
-exclusions, 29 local documentation links, and shell syntax. The parent `make check`
+exclusions, local documentation links, and shell syntax. The parent `make check`
 also passed for all six registry entries. The supplied guide's SHA-256 still
 matches its original value recorded in [operations](operations.md).
 
-Standard Git encountered the parent's known pre-TLS connection problem; verified
-HTTPS API/ref access succeeded. The navigation remote was empty and the parent
-remote matched its local starting commit. Publication of the scaffold is pending
-at this pre-push checkpoint; confirm the remote after committing. See
-[operations](operations.md) and the parent Git note for the guarded fallback.
+The initialization scaffold was pushed to Gitea and its `main` commit verified at
+`8bed8efd13349c524c185de4285fcc8bb8651325`. The parent registry/context update was
+separately pushed and verified at `0c49336cbc77627a74b7ff2e2859a83dbaa790ca`.
+This handoff update follows those verified checkpoints; recheck current refs at
+the next session. Generated commits have CODEX author/committer identity and the
+AI trailer. The unchanged supplied reference was imported separately, retaining
+the owner's author identity with CODEX as committer and a co-author disclosure.
+
+Synchronization used the parent's documented smart-HTTP fallback through macOS
+curl with TLS verification enabled, expected-old-SHA checks, successful server
+unpack/ref status, and Gitea API verification. Standard Git still encounters the
+known pre-TLS connection problem, so routine `make sync` remains subject to that
+limitation. See [operations](operations.md) and the parent Git note.
 
 ## Next useful work
 
