@@ -7,8 +7,9 @@
 workaround, focused isolated startup, adaptive display and direct private HTTPS.
 The current Mac monitor fills correctly at 2048×1182. The owner confirms the
 browser works great on iPad, scales perfectly and the certificate worked fine.
-The entry now uses port 7843, full-password HTTPS login and default local scaling;
-see the [cleanup record](testing/2026-12-05-access-cleanup.md). The informal browser
+The entry now uses port 7843, one full-password HTTPS login with automatic VNC
+handoff and default local scaling. The owner confirms no second prompt; see the
+[single-login record](testing/2026-12-05-single-login.md). The informal browser
 trial is accepted; the full mobile matrix is deferred. Other
 physical monitor sizes can be checked when used.
 

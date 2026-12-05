@@ -20,8 +20,9 @@ has a tested explicit-speed workaround. Focused offline startup passes, native
 VNC can resize to the monitor, and private HTTPS permits mobile browser access
 without device SSH tunnels. Full acceptance remains open.
 The owner confirms iPad use works well. The private entry now uses port **7843**,
-full-password HTTPS login and local scaling by default; plain bookmarks need no
-resize query. See the [access cleanup record](docs/testing/2026-12-05-access-cleanup.md).
+one full-password HTTPS login and automatic VNC connection, with local scaling
+by default. The owner confirms no second prompt. Plain bookmarks need no resize
+query. See the [single-login record](docs/testing/2026-12-05-single-login.md).
 **qtVlm is on hold at the owner's request.**
 
 ## Resume next session

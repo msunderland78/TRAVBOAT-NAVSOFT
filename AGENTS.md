@@ -54,8 +54,10 @@ informal iPad/iPhone browser connection checks, without the full mobile test mat
 Parent-owned private HTTPS now reaches the same desktop without a Mac/device SSH
 tunnel; temporary self-signed trust is approved, with internal CA signing later.
 The owner confirms the informal iPad trial works well. The current entry uses
-port 7843, full-password HTTPS login followed by VNC, and defaults to local
-scaling without a URL query. See the access cleanup record before reconnecting.
+port 7843 and one full-password HTTPS login; an authenticated in-memory handoff
+now handles VNC automatically. The owner confirms no second prompt. Automatic
+connection and local scaling are defaults, without a URL query. Read the
+[single-login record](docs/testing/2026-12-05-single-login.md) before reconnecting.
 
 - Deploy and integrate both OpenCPN and qtVlm; preserve the lowercase `l` in qtVlm.
 - Direct inspection verifies BOATPI5 as a Pi 5 Model B Rev 1.1 with 16 GB RAM,

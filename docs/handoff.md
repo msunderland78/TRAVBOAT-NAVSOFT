@@ -1,6 +1,6 @@
 # Navigation session handoff
 
-Updated: 2026-12-05. HTTPS cleanup complete: port 7843, full login, default scaling.
+Updated: 2026-12-05. One browser login implemented and owner-confirmed.
 
 ## OpenCPN-only continuation
 
@@ -38,15 +38,22 @@ certificate worked fine; the owner subsequently identified the successful device
 as the iPad. Do not require the deferred full mobile matrix. iPhone use is unconfirmed.
 
 At the owner's request, the private entry now uses port **7843**, with 443 closed.
-HTTPS login takes the BOATPI5 username and full `BOATPI5_PASSWORD` from `GLOBAL.env`;
-the VNC prompt uses the same password, retaining legacy eight-character significance.
+HTTPS login takes the BOATPI5 username and full `BOATPI5_PASSWORD` from `GLOBAL.env`.
+The parent now hands the verified credential to noVNC in memory, supplying the
+eight characters used by legacy VNC and removing the second prompt. The owner
+confirms OpenCPN opens without a second prompt; the reply did not distinguish
+iPad from Firefox. Automatic connection and local scaling are defaults. A new
+owner-only Unix helper serves authenticated, non-cacheable mandatory settings;
+the VNC destination is pinned so URL overrides cannot redirect the credential.
+Native VNC still uses its password through SSH. See the
+[single-login record](testing/2026-12-05-single-login.md).
 The owner explicitly authorized this reuse. Both new-password access paths pass,
 the old VNC password fails, and HTTPS rejects a wrong tail with the correct first
 eight characters. Saved access details are updated privately. The plain `/` or
 `/vnc.html` URL defaults to scaling via noVNC `defaults.json`; saved client settings
 and URL overrides remain available. No application restart or image change was
-needed. See the [cleanup record](testing/2026-12-05-access-cleanup.md). The new
-port/login has not yet been rechecked on iPad.
+needed. The earlier [cleanup record](testing/2026-12-05-access-cleanup.md) preserves
+the initial two-prompt checkpoint; the single-login record supersedes that flow.
 
 Private evidence/selectors are indexed in
 `local/validation/2026-12-05-opencpn-followup/display-deployment.json`.
@@ -171,6 +178,7 @@ or a new timed graphics comparison.
 | `local/validation/2026-12-05-route-workflow/` | Route edits/export/import, metadata discrepancy, settings/hash snapshots, restart timings and client screenshots |
 | `local/validation/2026-12-05-opencpn-followup/` | GPX workaround, isolated startup, display layer/selection, private HTTPS tests, temporary TLS material and trust profile |
 | `local/validation/2026-12-05-access-cleanup/` | Port/login/default-scaling verification, service/template hashes and private rollback credential |
+| `local/validation/2026-12-05-single-login/` | Handoff deployment/rollback selectors, protocol and installed noVNC initialization checks, owner confirmation |
 | `local/validation/2026-12-05-opencpn/`, `local/validation/2026-12-04-inventory/` | Earlier app/userspace and transport evidence |
 | `backups/opencpn/2026-12-05/opencpn-before-v3d.tar.gz` | Mode-0600 stopped software backup, independently copied and hash-verified; includes secrets |
 | `local/probe-access.json`, `local/navigation-test-access.env` | Current Mac tunnel endpoints and private login reference |

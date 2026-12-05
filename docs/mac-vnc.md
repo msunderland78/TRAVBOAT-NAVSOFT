@@ -34,8 +34,10 @@ The [handoff](handoff.md#next-session-checklist) identifies the remaining work.
 The access file now includes `DIRECT_BROWSER_URL` and a public trust-profile URL.
 This parent-owned HTTPS entry works through the owner's private routing without
 a Mac relay or SSH on iPad/iPhone, on port **7843**. The HTTPS login takes the
-BOATPI5 username and full password from `GLOBAL.env`; enter the same password at
-the VNC prompt. The owner explicitly selected this reuse. Never put credentials
+BOATPI5 username and full password from `GLOBAL.env`; noVNC now receives the VNC
+credential automatically after that check. The owner confirms there is no second
+prompt. Native TigerVNC still takes the same password. The owner explicitly
+selected this reuse. Never put credentials
 in the URL. The plain `/` or `/vnc.html` URL defaults to local scaling; no
 `?resize=scale` is needed. Saved settings and explicit URL options can override
 the default. The owner accepts temporary self-signed certificate trust, with their
@@ -48,10 +50,12 @@ expires after 30 days. Owner device trust actions and results are recorded separ
 This is an informal mobile connection trial, not the full usability matrix.
 The owner reports the supplied browser URL works great, scales perfectly and
 the certificate worked fine, subsequently confirming iPad use. The updated
-port/login has passed protocol checks; a new iPad check is not yet recorded.
+single-login flow has passed protocol checks and owner confirmation; that reply
+did not distinguish iPad from Firefox.
 See the [display/exchange guide](opencpn-display-and-exchange.md) and
 [follow-up evidence](testing/2026-12-05-opencpn-followup.md) and
-[access cleanup](testing/2026-12-05-access-cleanup.md).
+[access cleanup](testing/2026-12-05-access-cleanup.md), followed by the
+[single-login record](testing/2026-12-05-single-login.md).
 
 ## Install the viewer
 
