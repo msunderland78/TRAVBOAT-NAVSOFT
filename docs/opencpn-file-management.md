@@ -68,8 +68,46 @@ files in Finder. The parent owns the
 File transfer does not import objects. Finder's normal overwrite/delete operations
 are available, with no configured server recycle bin; keep dated independent
 backups. Unlike the CLI helper below, SMB does not validate GPX or prevent
-overwrites. Live databases, charts, application profiles and credentials are not
-shared. A share outage affects transfers; OpenCPN still uses local storage.
+overwrites. Live databases, application profiles and credentials are not shared.
+The original ENC libraries stay outside the share; the owner-requested legacy
+RNC library below is deliberately editable through Finder. A share outage affects
+transfers; OpenCPN still uses the underlying local storage.
+
+### Legacy NOAA raster chart library
+
+Prepared on 2026-12-05 for the owner's approximately 5.7 GB archive, which was
+still downloading. In **OpenCPN-Exchange**, open **Charts → NOAA-RNC**:
+
+| Folder in Finder | Purpose | Path in OpenCPN |
+| --- | --- | --- |
+| `Charts/NOAA-RNC/Archives` | Copy the completed downloaded archive here; retain it as the source | `/exchange/Charts/NOAA-RNC/Archives` |
+| `Charts/NOAA-RNC/Charts` | Extracted raster chart files and their subfolders | `/exchange/Charts/NOAA-RNC/Charts` |
+
+The extracted-chart folder is registered in **Options → Charts → Chart Files**.
+After extraction, select **Scan Charts and Update Database**, then **Apply**.
+Chart loading uses this chart-files page, not Route & Mark Manager's GPX import.
+Only the `Charts` child is registered, so archives are outside the scan root.
+
+The two folders live under the existing persistent exchange mount on BOATPI5's
+NVMe; no new container mount or SMB export is needed. The host base is
+`/srv/travboat-navigation/data/exchange/opencpn-v3d/Charts/NOAA-RNC`.
+Both directories are owned by the existing desktop UID/GID 1000 and mode 0700.
+Finder writes to this library can change or delete files OpenCPN reads, so keep
+the source archive and use distinct subfolders for separate archive editions.
+
+At preparation, available space was approximately 462 GB (430 GiB). A small
+actual Mac SMB write was hash-verified on the host and inside the desktop
+container, then removed. This does not validate the forthcoming bulk transfer.
+The archive has not yet been received, extracted or rendered. Once it arrives,
+inspect its format, complete-copy state, expanded size and member paths before
+extracting; do not overwrite existing charts. There is no GUI archive manager or
+`unzip` in the current desktop image. Extraction can be performed on the Pi with
+its existing Python ZIP support if the supplied format is ZIP, after inspection.
+
+Treat these as legacy charts and record the actual edition/source when supplied.
+No claim is made that this uninspected collection adds Elk/Torch Lake depths.
+Private setup evidence is `local/validation/2026-12-05-rnc-staging/`; the prechange
+settings snapshot is under host `config/rnc-staging-before-20261205/`.
 
 ### Keyed-SSH helper — retained fallback
 

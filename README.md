@@ -33,6 +33,11 @@ inside OpenCPN. Copy GPX files there, then import through Route & Mark Manager;
 save exports/backups there to copy onto the Mac. See the
 [file and object guide](docs/opencpn-file-management.md) for the tested workflow.
 
+For the requested legacy NOAA RNC archive, copy the completed download into
+**OpenCPN-Exchange → Charts → NOAA-RNC → Archives**. The sibling **Charts** folder
+is prepared for extraction and registered in OpenCPN. Bulk transfer, extraction
+and chart validation are pending; see the [RNC workflow](docs/opencpn-file-management.md#legacy-noaa-raster-chart-library).
+
 The login username is saved as `DIRECT_NATIVE_VNC_USERNAME` /
 `DIRECT_BROWSER_USERNAME`; the owner selected the same full password as
 `BOATPI5_PASSWORD` in the parent's ignored `GLOBAL.env`. Never put passwords in

@@ -85,6 +85,11 @@ stored track. It was recovered from GPX and restart-verified. Do not repeat this
 workflow with owner data or assume duplicate deletion is safe. Original routes
 remain unchanged; a hidden test mark and three-point static track are retained.
 Use [the file guide](docs/opencpn-file-management.md) and `scripts/nav-exchange.py`.
+The owner-requested legacy NOAA RNC library now has Finder folders
+`Charts/NOAA-RNC/Archives` and `Charts/NOAA-RNC/Charts` within that exchange share.
+Only the latter is registered as `/exchange/Charts/NOAA-RNC/Charts` in OpenCPN.
+The approximately 5.7 GB download is still pending; do not claim extraction,
+coverage or rendering before the actual archive is received and checked.
 Full-site WAN-loss, full archive restore and soak remain open. Follow `docs/roadmap.md`;
 do not repeat completed route tests or import duplicates merely to resume.
 

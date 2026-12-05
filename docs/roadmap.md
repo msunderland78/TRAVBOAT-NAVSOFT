@@ -2,6 +2,12 @@
 
 ## Current owner priority
 
+Prepare/import the owner's legacy NOAA RNC collection. The Finder destination
+and registered extracted-chart directory are ready; the approximately 5.7 GB
+download is still in progress. Receipt, archive inspection/extraction, indexing,
+chart edition/coverage and rendering checks remain open. See the
+[file workflow](opencpn-file-management.md#legacy-noaa-raster-chart-library).
+
 Normal outbound internet is now explicitly required behind the owner's firewall.
 The [Chart Downloader correction](testing/2026-12-05-chart-download.md) passes on
 the actual NOAA Lake Michigan catalog. Keep `online-20261205` selected; offline

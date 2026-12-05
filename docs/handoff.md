@@ -1,5 +1,25 @@
 # Navigation session handoff
 
+## Current legacy RNC staging checkpoint
+
+The owner is downloading an approximately 5.7 GB legacy NOAA RNC collection.
+Prepared `Charts/NOAA-RNC/Archives` and `Charts/NOAA-RNC/Charts` in the existing
+Finder exchange share, with desktop UID/GID 1000 and mode 0700. Only
+`/exchange/Charts/NOAA-RNC/Charts` is registered in OpenCPN's Chart Files list.
+See the [file guide](opencpn-file-management.md#legacy-noaa-raster-chart-library).
+This is persistent local NVMe storage through the existing `/exchange` mount;
+no service, image, mount or access-policy change was needed. This RNC library is
+intentionally Finder-writable; original ENC libraries/profiles remain private.
+
+Approximately 462 GB was free. A small Mac SMB upload matched its host/container
+hash and was removed. Raw evidence is `local/validation/2026-12-05-rnc-staging/`;
+prechange settings are in host `config/rnc-staging-before-20261205/`.
+The owner's download is still in progress: no RNC archive has been transferred,
+extracted, indexed or visually validated. Next: receive the completed archive,
+inspect its format/paths/expanded size, extract without overwriting existing data,
+scan the registered folder and check actual chart coverage/edition/rendering.
+No additional Elk/Torch Lake coverage is established. qtVlm remains on hold.
+
 ## Current internet and Chart Downloader checkpoint
 
 The owner explicitly wants normal internet access; BOATPI5 is behind the owner's
