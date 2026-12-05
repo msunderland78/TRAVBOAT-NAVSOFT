@@ -5,6 +5,7 @@ services:
       file: deployment/compose/navigation.yaml
       service: opencpn-desktop
     build:
+      context: .
       dockerfile: deployment/opencpn/Dockerfile.v3d
     devices:
       - "${NAV_RENDER_NODE:?Set the inspected V3D render node}:${NAV_RENDER_NODE:?Set the inspected V3D render node}:rw"
@@ -18,6 +19,8 @@ services:
     extends:
       file: deployment/compose/navigation.yaml
       service: opencpn-web
+    build:
+      context: deployment/desktop
 
 networks:
   bench:
