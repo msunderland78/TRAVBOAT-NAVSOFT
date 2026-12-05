@@ -85,6 +85,14 @@ stored track. It was recovered from GPX and restart-verified. Do not repeat this
 workflow with owner data or assume duplicate deletion is safe. Original routes
 remain unchanged; a hidden test mark and three-point static track are retained.
 Use [the file guide](docs/opencpn-file-management.md) and `scripts/nav-exchange.py`.
+Never add `~/.opencpn` or its `SENC` cache as a chart-source directory. Removing
+that mistaken registration restored dense soundings in the quilt. Keep quilting
+enabled for automatic detailed-chart selection; see the
+[ENC repair record](docs/testing/2026-12-05-enc-soundings.md). An app exit during
+the full index rebuild was recovered with Normal start; its cause is unresolved.
+The owner's overlapping catalog folders contain 150 identical base-chart pairs;
+shared-destination consolidation has not been performed. Preserve unique cells,
+harbor/regional geographic overlap and complete update chains.
 The owner-requested legacy NOAA RNC library now has Finder folders
 `Charts/NOAA-RNC/Archives` and `Charts/NOAA-RNC/Charts` within that exchange share.
 Only the latter is registered as `/exchange/Charts/NOAA-RNC/Charts` in OpenCPN.

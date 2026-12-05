@@ -109,6 +109,29 @@ No claim is made that this uninspected collection adds Elk/Torch Lake depths.
 Private setup evidence is `local/validation/2026-12-05-rnc-staging/`; the prechange
 settings snapshot is under host `config/rnc-staging-before-20261205/`.
 
+### ENC chart selection and overlapping catalogs
+
+Keep **Chart Panel → Enable Chart Quilting** enabled. As you zoom in, OpenCPN
+selects appropriate larger-scale charts, including installed harbor coverage.
+The Traverse City 1:12,000 harbor ENC was observed joining the quilt on zoom.
+Hover over the chart-bar buttons to inspect source, title and compilation scale.
+Raster and vector charts form separate quilts; adding the RNC archive will not
+automatically mix its pixels with the ENC display. See the
+[quilting manual](https://www.opencpn.org/wiki/dokuwiki/doku.php?id=opencpn:manual_advanced:charts:quilting).
+
+Add only actual chart libraries under Chart Files. Never register `~/.opencpn`
+or its `SENC` directory: these contain application state/generated cache data.
+That mistaken registration was removed after cached charts interfered with
+soundings; see the [repair record](testing/2026-12-05-enc-soundings.md).
+
+Chart Downloader's current Michigan and Lake Michigan destinations are separate,
+so they contain separate copies of 150 identical base-chart IDs. Both also hold
+unique charts. One common NOAA ENC destination and selecting New/Updated charts
+is the proposed prevention approach; it has not yet been configured/tested here.
+Keep distinct harbor and regional chart IDs even when their footprints overlap.
+Any consolidation must preserve the newest complete edition/update chain and
+companion files, plus a rollback copy of the current catalogs/metadata.
+
 ### Keyed-SSH helper — retained fallback
 
 The keyed-SSH helper uses the inspected exchange folder without opening a new

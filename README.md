@@ -12,6 +12,11 @@ Michigan catalog update succeeds and shows 195 charts; select the charts you wan
 under Options → Charts → Chart Downloader. Downloads use persistent HOME storage.
 See [the tested correction](docs/testing/2026-12-05-chart-download.md).
 
+Dense ENC soundings are restored after removing an incorrectly registered chart
+cache folder. Quilting is enabled and detailed harbor-chart selection on zoom
+passes. Overlapping NOAA catalog downloads currently contain duplicate files;
+consolidation remains proposed. See the [chart display record](docs/testing/2026-12-05-enc-soundings.md).
+
 ## Open OpenCPN
 
 Both preferred paths work **without an SSH tunnel** and show the **same desktop**.

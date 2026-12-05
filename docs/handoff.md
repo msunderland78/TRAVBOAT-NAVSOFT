@@ -1,5 +1,25 @@
 # Navigation session handoff
 
+## Current ENC display checkpoint
+
+The owner reported missing dense soundings at Traverse City. An incorrectly
+registered `/home/ubuntu/.opencpn` chart folder exposed generated SENC files as
+chart sources and interfered with the quilt. Removed that registration and
+rebuilt the index; cache/source files were retained. The app exited during the
+rebuild, so the corrected folder list and enabled quilting were saved while it
+was stopped, then Normal start recovered it. The index has no cache-source paths.
+Soundings/pier detail are restored and the 1:12,000 harbor ENC automatically
+joins the quilt on zoom. Current view is Traverse City at approximately 1:9,000.
+Objects/original chart hashes match, container identity is unchanged, health
+passes, and inputs remain off. Rebuild-exit cause remains unresolved.
+
+The owner asked about duplicate downloads: Michigan and Lake Michigan folders
+contain 150 identical overlapping base-chart IDs. Both folders also contain
+unique coverage. Shared NOAA download-folder consolidation is proposed, not
+implemented. Do not delete overlapping geographic coverage or an entire catalog
+folder. See the [repair/inventory record](testing/2026-12-05-enc-soundings.md).
+The RNC archive below is still pending.
+
 ## Current legacy RNC staging checkpoint
 
 The owner is downloading an approximately 5.7 GB legacy NOAA RNC collection.
