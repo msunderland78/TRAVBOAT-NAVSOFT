@@ -39,8 +39,13 @@
    chart correctness and recreation verified. The owner now confirms both clients
    are much better, with TigerVNC perhaps slightly faster than Firefox. Preserve
    that qualitative result alongside the benchmark, whose final zoom redraw was
-   not faster. Complete the five-point route edit/save/export/import, persistence
-   and formal workflow ratings; no new numeric score was supplied.
+   not faster. The five-point `BENCH-OPENCPN-01` fixture is now imported, visible
+   in both viewers and verified in the persistent SQLite database. Complete its
+   manual edit/save/reopen/export/import workflow, restart persistence and formal
+   workflow ratings; no new numeric score was supplied. Automated viewer clicks
+   were unreliable during creation; the owner's mouse worked, and the supported
+   GPX import command provided the fixture. See the
+   [route creation record](testing/2026-12-05-route-creation.md).
    qtVlm 6.0.1 remains downloaded/static-inspected only; its packaging terms,
    dependency/runtime checks and GRIB/polar selection remain open.
 

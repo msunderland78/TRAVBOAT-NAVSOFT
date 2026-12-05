@@ -1,6 +1,34 @@
 # Navigation session handoff
 
-Updated: 2026-12-05. GitHub co-authorship repaired; navigation runtime unchanged.
+Updated: 2026-12-05. Mac tunnel reopened; five-waypoint bench route created.
+
+## Route creation checkpoint
+
+The existing key-based SSH tunnel is running again, with TigerVNC and Firefox
+connected to the same OpenCPN session. `navigation.service` is active/enabled;
+both GPU containers are healthy and the proof service is inactive. No application,
+container or host restart, package change or redeployment occurred.
+
+`BENCH-OPENCPN-01` now exists with five waypoints, `BENCH-01` through `BENCH-05`,
+on the Grand Traverse Bay charts. It was created through OpenCPN's supported
+`--remote --open` GPX import after automated viewer clicks failed to operate
+controls reliably. The owner could dismiss the chart dialog with their own mouse;
+the automation limitation is not evidence that manual mouse control failed.
+Both viewers visibly show all five labels and the same route shape/order.
+
+Read-only SQLite inspection confirms exactly one route/five points in the
+persistent `~/.opencpn/navobj.db`, matching the source GPX names, coordinates and
+order; integrity check passed. The fixture is `/exchange/BENCH-OPENCPN-01.gpx`.
+This is a generated/imported fixture, **not an export from OpenCPN**. A database
+backup was made before import. Raw evidence and screenshots are ignored under
+`local/validation/2026-12-05-routes/`; see the
+[sanitized test record](testing/2026-12-05-route-creation.md).
+
+The route remains an inactive software bench fixture. Connections are still empty
+and the four required graphics settings are unchanged. Next, use the existing
+route for the manual move/insert/delete/rename/reopen/export/import workflow,
+then application/container restart persistence. Creation/import and database
+storage pass; full Step 05 and restart persistence remain open.
 
 ## GitHub co-authorship checkpoint
 
@@ -30,10 +58,9 @@ Continue Step 05 using the existing runtime and checklist below.
 
 ## Next-session checklist
 
-The owner ended work for today and requested context saved for tomorrow. This
-closeout changes documentation only: the GPU service is left as last verified,
-active/enabled, with no service stop/restart, reboot, new deployment or unattended
-test started. An overnight idle interval alone is not the workbook's soak test.
+The GPU service remains active/enabled, and the current Mac tunnel/viewers are
+open. No service stop/restart, reboot, new deployment or unattended test was
+started. An overnight idle interval alone is not the workbook's soak test.
 
 1. Read both repositories' instructions/READMEs, this handoff and Git status.
    The deployed child source is still `a2b1dde5540fb5d3a3cb7bf93edfafb6588c8da5`;
@@ -50,8 +77,8 @@ test started. An overnight idle interval alone is not the workbook's soak test.
    them. Preserve V3D, compositor-off and cached-pan-off settings below. Never
    start the retained software/proof stacks on the active sockets. The owner
    explicitly approved the GLOBAL.env Pi password for sudo only; SSH stays keyed.
-4. Continue workbook Step 05, item 6: create `BENCH-OPENCPN-01` with five
-   waypoints on the installed Traverse City charts; move one, insert/delete one,
+4. Continue workbook Step 05, item 6 with the existing five-waypoint
+   `BENCH-OPENCPN-01`; do not import a duplicate just to resume. Move one, insert/delete one,
    rename/save, reopen, export to the configured exchange mount and import a
    copy. Compare names, coordinates, order and units in TigerVNC and Firefox.
    Keep it a bench route and do not activate navigation output. After saving,

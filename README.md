@@ -19,11 +19,14 @@ qtVlm is prepared for review but not installed.
 
 ## Resume next session
 
-At the 2026-12-04 closeout, work is saved and the owner has finished for the day.
-The OpenCPN GPU bench is left running with the tested settings. Start with the
+The OpenCPN GPU bench is running with the tested settings. On 2026-12-05 the Mac
+tunnel/viewers were reopened and the five-waypoint `BENCH-OPENCPN-01` fixture was
+imported and verified in TigerVNC, Firefox and the persistent route database.
+Start with the
 [handoff and next-session checklist](docs/handoff.md#next-session-checklist),
-then continue **Step 05: create, edit, save, export/import and reopen the five-waypoint
-`BENCH-OPENCPN-01` test route**. Do not rebuild or restart the working desktop
+then continue **Step 05: edit, save, export/import and reopen the existing
+`BENCH-OPENCPN-01` test route**, followed by deliberate restart persistence tests.
+Do not rebuild or restart the working desktop
 just to resume testing. All navigation inputs remain disabled.
 
 The usual TigerVNC and Firefox URLs/password are saved in ignored mode-0600
