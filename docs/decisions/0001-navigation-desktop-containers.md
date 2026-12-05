@@ -1,6 +1,6 @@
 # ADR 0001 — separate persistent navigation desktops
 
-- Status: accepted for the isolated desktop prototype; application/release acceptance pending
+- Status: accepted for isolated desktop and OpenCPN 24.04 bench; application/release acceptance pending
 - Date: 2026-12-04
 
 ## Context
@@ -79,10 +79,17 @@ wxWidgets' mouse-position query during chart-canvas setup; the root cause is not
 established. A process-only health check incorrectly labeled this state healthy.
 Retain the source/image and diagnostics as a failed startup experiment.
 
-Evaluate the design's Ubuntu 24.04 ARM64 userspace alternative for OpenCPN in a
-separate application HOME, with the same chart sources and isolated access
-boundary. BOATPI5's host OS and the proven web helper remain unchanged. Pin and
-verify the 24.04 packages/base before use, require a mapped application window
-in the startup health check, and retest display/input, shutdown and persistence.
-This is an application-container comparison, not a host downgrade or acceptance
-of the untested alternative.
+Select the design's Ubuntu 24.04 ARM64 userspace alternative for the OpenCPN
+bench, with its own HOME and the same read-only chart sources/access boundary.
+The signed, pinned 5.14.2 package now displays its About dialog and Traverse City
+ENC detail. Chart indexes, view and settings survived a clean container
+recreation. [The deployment record](../../deployment/opencpn/README.md) captures
+image IDs, package selection, timings and limitations. BOATPI5's host OS remains
+26.04.1 and the TLS helper remains based on the proved 26.04 image.
+
+This accepts the 24.04 application userspace for continued bench testing, not
+full application/release readiness. Require a managed application window in the
+health check; process existence alone missed the earlier stall. The five-point
+route workflow, operator app comfort, broader clients, restore and soak remain
+open. Keep the failed 26.04 profile/image and the stopped desktop proof for
+comparison/rollback; do not run both stacks against the shared access sockets.

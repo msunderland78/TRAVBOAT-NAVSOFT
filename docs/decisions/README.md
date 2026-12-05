@@ -6,8 +6,10 @@ Use the [parent ADR template](../../../../docs/decisions/template.md) as a guide
 
 The parent has already accepted independent repositories, Cerbo-hosted electrical
 Node-RED, and shared Signal K responsibilities. This scaffold applies those
-boundaries without selecting a navigation runtime, container, or display protocol.
+boundaries; navigation bench choices and their remaining acceptance limits are
+recorded below.
 Record shared infrastructure decisions in the parent repository.
 
 - [ADR 0001 — separate persistent navigation desktops](0001-navigation-desktop-containers.md):
-  proposed after research; implementation and acceptance remain pending.
+  accepted for isolated desktop and OpenCPN 24.04 userspace bench; full
+  application/release acceptance remains pending.

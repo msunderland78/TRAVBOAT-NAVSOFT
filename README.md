@@ -4,14 +4,14 @@ Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, as the
 navigation application within the larger **TRAVBOAT-OVERALL** boat system.
 Both applications remain in scope.
 
-**Status: isolated desktop running on BOATPI5; owner reports successful Mac VNC and Firefox use.**
-The [bench record](docs/testing/2026-12-04-desktop-probe.md) records direct host
-inventory, ARM64 builds, authenticated display smoke, isolation and persistence.
-Continue the operator checklist with [Mac VNC setup](docs/mac-vnc.md). Detailed
-client acceptance remains open. OpenCPN's ARM64 packages and Traverse City chart
-fixtures are [prepared](deployment/opencpn/README.md); OpenCPN and qtVlm are not
-installed yet. The Mac-only transport checkpoint now supports the first
-single-operator OpenCPN bench; the full client matrix remains open.
+**Status: OpenCPN 5.14.2 is running on BOATPI5 with Traverse City charts.**
+The [application bench record](deployment/opencpn/README.md) captures verified
+About-dialog version, ENC rendering, isolated inputs and chart/view persistence
+after container recreation. Ubuntu 24.04 is selected for this application
+container after the 26.04 app startup stalled; the host remains 26.04.1.
+The owner confirms reliable Mac TigerVNC/Firefox access and ten-minute unsaved
+session continuity. Step 05 route and operator app tests remain open, as does the
+full client matrix. qtVlm is prepared for review but not installed.
 
 Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)
 to do the work in order and record results with its
@@ -88,8 +88,8 @@ Deploy OpenCPN on Ubuntu Webtop.txt
                              Owner-supplied reference; unchanged, unverified
 config/                      Safe application configuration templates
 deployment/
-  compose/                   Future navigation Compose definitions
-  opencpn/                   Future OpenCPN packaging/install assets
+  compose/                   Desktop proof and OpenCPN Compose definitions
+  opencpn/                   Tested OpenCPN build assets and bench record
   qtVlm/                     Future qtVlm packaging/install assets
 docs/
   deployment-plan.md         Researched design, phases, and acceptance matrix
@@ -108,7 +108,8 @@ logs/ backups/ tmp/           Ignored operational files
 
 `deployment/desktop/` and `deployment/compose/desktop-probe.yaml` now contain
 the tested disposable proof. SSH forwards private Unix sockets; no Pi TCP ports
-or navigation devices are exposed. Application deployment files remain future work.
+or navigation devices are exposed. `deployment/compose/navigation.yaml` now
+runs OpenCPN with separate persistent HOME and read-only charts; the empty proof is stopped and retained for rollback.
 
 ## Working locally
 
@@ -119,8 +120,9 @@ make bootstrap    # Create missing ignored local directories only
 make check        # Check repository boundary, documentation links, and exclusions
 ```
 
-Continue from Step 03/04 of the
-[workbook](docs/implementation-workbook.md): the MacBook operator test and browser/client acceptance.
+Continue Step 05 of the
+[workbook](docs/implementation-workbook.md): OpenCPN chart/route work on Mac
+TigerVNC and Firefox. Broader Step 03/04 client acceptance remains open.
 Keep the [high-level plan](docs/deployment-plan.md) as design context.
 [The supplied guide](<Deploy OpenCPN on Ubuntu Webtop.txt>) remains a Gemini
 reference. Its Webtop/RDP/VNC examples are research inputs, not approved

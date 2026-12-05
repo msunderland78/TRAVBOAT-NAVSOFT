@@ -13,59 +13,69 @@ Pi 5 Model B Rev 1.1, Ubuntu 26.04.1/ARM64, kernel 7.0.0-1024-raspi, Engine
 29.10.1, Compose 5.8.1 and NVMe storage are now directly verified. See the
 [bench record](testing/2026-12-04-desktop-probe.md) and parent inventory for evidence.
 
-The Xfce/TigerVNC and TLS noVNC services run from source commit
-`00f21adf8c09dc7871102253633dd2ebb3dd1ce6`, with local image IDs recorded in the
-bench report. The parent `navigation-probe.service` is enabled and service
-stop/start was tested; host reboot was not. Containers use UID/GID 1000,
-read-only roots, an internal bridge, no devices and no published host TCP ports.
-SSH forwards mode-0600 Unix sockets. Source/config/data/access paths and ports
-are recorded privately in `local/validation/2026-12-04-inventory/deployment.json`,
-`local/probe-access.json`, and the Pi unit/settings files. Do not invent replacements.
+OpenCPN 5.14.2 is now running from child source
+`3d954bd41bf695784d5166f9433c6bdc5109673d`; parent service source is
+`40789132e10e3efebfdb8c0701d3e09da9163730`. See the complete
+[application bench record](../deployment/opencpn/README.md) for image IDs,
+package pins, failed experiments and focused results. The Ubuntu 26.04 app
+container built but stalled before displaying its main window. The selected
+Ubuntu 24.04 ARM64 app container displays its About dialog and Traverse City ENC
+charts. Host Ubuntu remains 26.04.1. The health check now requires a managed app
+window as well as X/session/process existence; it does not prove responsiveness.
 
-Focused tests passed: password rejection and authenticated native framebuffer,
-RFB keyboard input and reconnect retaining unsaved text, verified TLS static
-assets plus authenticated WebSocket VNC, helper restart preserving the desktop,
-graceful stop, and saved-file persistence after desktop recreation. Software
-llvmpipe rendering is confirmed. Resource spot checks were modest; this is not
-an application load/soak result. First stopped backup is on the Mac with matching
-SHA-256; it predates the last health-check fix and is not a release restore proof.
+Parent `navigation.service` is active/enabled for `nav-applications`.
+`navigation-probe.service` is stopped/disabled with its HOME, unit and images
+retained for rollback. Do not run both against the same access sockets. The
+successful app has a separate durable HOME from both the empty proof and failed
+26.04 profile. Exact paths/unit selectors are private in
+`local/validation/2026-12-05-opencpn/deployment.json` and host settings. Containers
+use UID/GID 1000, read-only roots, an internal bridge, no devices and no published
+host TCP ports. SSH still forwards the same owner-only Unix sockets. OpenCPN's
+built-in REST listener is internal only, not published/forwarded or paired.
 
-Retained failures: unsupported Xvnc flag; Docker internal-network port publication
-silently absent; unauthenticated VNC health probes triggering the blacklist.
-Each was corrected and retested. The final health check verifies TLS page and DNS,
-while X/process health is separate; authentication and lockout remain enabled.
+The owner confirms reliable MacBook TigerVNC and Firefox use and that both
+returned to the same windows and unsaved text after ten minutes away. Installed
+metadata: TigerVNC 1.16.2, Firefox 161.0.1, Mac16,12 / 16 GiB / macOS 27.2.1.
+The Mac-only single-operator transport is accepted for Step 05. Full G1 stays
+open: iPad and observer capabilities blocked pending tests/implementation,
+optional RDP deferred. The owner reports an iPad Air M4 on 27.2.1 for later
+work. Detailed comfort/clipboard/timing and VPN paths remain open. Safari was
+not tested. Existing URLs/password remain in ignored mode-0600
+`local/navigation-test-access.env`; SSH remains key-based.
 
-**Next: finish [Mac VNC setup](mac-vnc.md).** The owner reports native VNC is
-reliable and Firefox works well. Installed app metadata confirms TigerVNC
-1.16.2 and Firefox 161.0.1; Safari was not tested. Detailed comfort/clipboard/
-timing, observer policy, RDP, iPad and VPN testing remain open. The owner now
-confirms both clients work after ten minutes, retaining the same windows and
-unsaved text. Both services subsequently inspected healthy with zero restarts.
-The Mac-only single-operator transport is accepted for Step 05, with full G1
-still open: iPad and observer capabilities blocked pending tests/implementation,
-optional RDP deferred while using the working VNC/browser pair for app tests.
-The owner reports an iPad Air M4 running 27.2.1 for later tests. Mac model/OS
-were directly read: Mac16,12, 16 GiB, macOS 27.2.1. Test URLs and the shared
-session password are saved in ignored `local/navigation-test-access.env`,
-mode 0600, as requested. SSH remains key-based.
+Four complete NOAA Traverse City / Grand Traverse Bay ENC exchange sets are
+mounted read-only and indexed. The UI shows harbor details, coastline, labels,
+symbols and soundings. About confirms 5.14.2; Connections is empty. A center-view
+and repeated zoom exercise reached Traverse City at 1:35,000. Stopping the
+service took 3 seconds with desktop exit 0; removing/recreating that desktop
+returned healthy in 12 seconds. Maximized window, chart view/path, OpenGL-off
+setting and all four SENC/index hashes persisted. Both containers had zero
+restarts/no OOM, and native authentication plus verified TLS/WebSocket smoke
+passed after recreation. OpenGL is disabled in the app; available GLX renderer
+is Mesa 25.2.8 llvmpipe, not hardware acceleration. A resource spot check was
+302.3 MiB / 6.58% CPU for desktop and 43.93 MiB / 0.01% for helper, Pi 57.3°C;
+this is not a timed performance or soak result.
 
-While the desktop was left untouched, OpenCPN 5.14.2 resolute ARM64 package
-signatures, index/package hashes and binary architecture were verified without
-installation. [The preparation record](../deployment/opencpn/README.md) and
-package-selection JSON capture the exact artifacts; dependency resolution and
-runtime compatibility remain untested. The owner selected Traverse City,
-Michigan / Great Lakes. NOAA's district archive and four focused Traverse City /
-Grand Traverse Bay exchange sets are downloaded and ZIP-checked in ignored
-`charts/noaa-great-lakes/2026-12-05/` on the Mac, with dated manifests/hashes.
-OpenCPN build/Compose/autostart assets are now authored; runtime deployment is
-next. Neither OpenCPN nor qtVlm is installed yet. All navigation inputs stay
-disabled. GRIB/polar selection,
-chart rendering, host reboot, restore, offline and 24-hour soak remain open.
+The proof was backed up while stopped immediately before app deployment; its
+complete archive on the Mac matches the Pi SHA-256 recorded in the app record.
+This does not prove restore of the new application profile. Failed 26.04
+startup diagnostics and its stopped profile backup are retained privately.
+No host packages were installed for debugging; temporary GDB dependencies were
+extracted under the user's cache and are removed after diagnosis.
 
-The current qtVlm 6.0.1 Pi 5 archive was also downloaded on the Mac for static
-inspection: AArch64 confirmed, hash and launcher recorded, no execution. Its
-packaging/redistribution terms remain unresolved; see
-[qtVlm preparation](../deployment/qtVlm/README.md).
+**Next: finish Step 05's operator and route exercise.** Ask the owner to pan/zoom
+Traverse City in the existing TigerVNC and Firefox sessions, then test
+`BENCH-OPENCPN-01` with five waypoints, edits, export/import and route persistence.
+App-specific operator comfort is pending; the earlier owner report concerned
+transport/desktop continuity. Day/night, timing and graphics comparisons remain
+open. Do not count Step 05 or G2/G3 complete yet.
+
+qtVlm 6.0.1 remains downloaded/static-inspected on the Mac only; AArch64 and hash
+are recorded, with no execution or Pi installation. Its packaging/redistribution
+terms remain unresolved; see [qtVlm preparation](../deployment/qtVlm/README.md).
+GRIB/polar, host reboot, full offline/WAN-loss startup, restore, rollback and
+24-hour soak remain open. All navigation inputs, replay and outputs stay
+disabled; actual boat integration is last.
 
 ## Historical planning checkpoints
 
@@ -185,8 +195,8 @@ the parent's shared Git guidance. No BOATPI5 access or changes were part of this
 
 ## Next useful work
 
-Complete the Mac operator test and Step 03/04 client gate using the existing
-proof. See the current checkpoint and dated record above; do not repeat initial
-inventory or install applications until G1 is supported by client evidence.
-Review image/Compose and both repository states before further changes. Actual
+Complete the OpenCPN chart/route operator exercise and remaining Step 05 tasks
+using the running application and existing Mac logins. Preserve the scoped
+Mac-only checkpoint and broader open client requirements. Review both Git
+states and the recorded deployed revision before changing services. Actual
 navigation feeds remain the final campaign, after software acceptance.

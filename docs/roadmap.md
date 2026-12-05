@@ -28,14 +28,14 @@
    Air M4 on 27.2.1 for later testing. RDP and observer permissions remain pending.
 3. Finish VPN route and onsite recovery checks before depending on them. No host
    reboot, physical device or actual navigation input was tested.
-4. OpenCPN 5.14.2 ARM64 artifacts now pass signature/hash/architecture checks;
-   NOAA Traverse City / Grand Traverse Bay chart fixtures are downloaded on the
-   Mac. See [preparation](../deployment/opencpn/README.md). The scoped Mac
-   transport checkpoint supports building and exercising OpenCPN now; assets
-   are authored and runtime deployment is next. The qtVlm 6.0.1 Pi 5 archive is downloaded and statically
-   identified as ARM64; [its preparation record](../deployment/qtVlm/README.md)
-   retains the unresolved packaging terms and dependency/runtime checks.
-   GRIB/polar selection remains open; both app installations are NOT RUN.
+4. OpenCPN 5.14.2 now runs in a pinned Ubuntu 24.04 ARM64 container after the
+   26.04 application startup stalled. Four NOAA Traverse City / Grand Traverse
+   Bay ENC sets are indexed, and real chart detail is displayed. About version,
+   empty connections and chart/view persistence after recreation pass; see the
+   [bench record](../deployment/opencpn/README.md). Next complete the five-point
+   route edit/save/export/import and operator comfort tests in both clients.
+   qtVlm 6.0.1 remains downloaded/static-inspected only; its packaging terms,
+   dependency/runtime checks and GRIB/polar selection remain open.
 
 ## First campaign: software usability without navigation inputs
 
@@ -67,7 +67,7 @@
 
 | Area | Still to establish |
 | --- | --- |
-| Runtime | Host versus container per application, base userspace, package versions/digests, display method |
+| Runtime | OpenCPN 24.04 container selected for bench; qtVlm userspace/packaging and full application acceptance remain open |
 | Graphics and devices | Available acceleration, headless behavior, actual serial/USB devices and least-required permissions |
 | Charts and data | Sources/licenses, offline coverage, storage/update/backup policy, route/track exchange |
 | Remote access | Browser and RDP/VNC selection, client acceptance, session semantics, network bindings and authenticated access |

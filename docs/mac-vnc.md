@@ -1,6 +1,8 @@
-# MacBook VNC setup for the desktop proof
+# MacBook VNC setup for the navigation bench
 
-This is workbook Step 03/04, initially an Xfce desktop without navigation apps.
+The same login now opens the OpenCPN bench with Traverse City charts. The initial
+Step 03/04 desktop proof is stopped and retained; current test URLs/password
+remain in the private environment file described below.
 Use one controlling operator. The Pi desktop continues when the viewer closes.
 Do not log out of Xfce to disconnect; close the viewer window instead.
 
