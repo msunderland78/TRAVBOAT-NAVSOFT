@@ -262,8 +262,12 @@ uninstalled pending its packaging terms and Step 05 progress. G2/G3 remain open.
 The owner explicitly requested V3D GPU rendering after the degraded operator
 result. [navigation-v3d.yaml](../compose/navigation-v3d.yaml) extends the existing
 isolated app services with only an inspected render node and its numeric group.
-Its startup verifies V3D through GLX before starting the desktop; actual OpenCPN
-renderer, chart correctness, access and persistence must still be tested.
+Its startup verifies V3D through GLX before starting the desktop. The app launcher
+disables Xfce compositing before OpenCPN probes graphics: this comparison found
+intermittent wxGTK probe failures with compositing on, resolved in repeated
+probes with it off. Health additionally requires the actual V3D renderer in the
+latest OpenCPN startup log. Chart correctness, access and persistence must still
+be tested for each selected image.
 Use separate HOME/access paths for the comparison and retain the software stack.
 
 [Dockerfile.v3d](Dockerfile.v3d) extends the retained local OpenCPN image; require

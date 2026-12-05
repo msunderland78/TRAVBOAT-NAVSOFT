@@ -7,10 +7,14 @@ os.umask(0o077)
 directory = Path.home() / ".opencpn"
 directory.mkdir(mode=0o700, exist_ok=True)
 config = directory / "opencpn.conf"
+opengl = os.environ.get("NAV_OPENCPN_OPENGL", "0")
+if opengl not in ("0", "1"):
+    raise SystemExit("NAV_OPENCPN_OPENGL must be 0 or 1")
 try:
     with config.open("x") as stream:
-        stream.write("""[Settings]
-OpenGL=0
+        stream.write(f"""[Settings]
+OpenGL={opengl}
+SmoothPanZoom={opengl}
 ShowStatusBar=1
 [Settings/NMEADataSource]
 DataConnections=

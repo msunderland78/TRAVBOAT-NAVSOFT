@@ -13,6 +13,7 @@ RUN python3 /tmp/tigervnc-selection/fetch-tigervnc.py \
     && cp /usr/share/common-licenses/GPL-2 /usr/share/doc/tigervncserver/LICENCE.TXT \
     && rm -rf /var/lib/apt/lists/* /tmp/tigervncserver.deb /tmp/tigervnc-selection
 COPY deployment/desktop/start-desktop.sh /usr/local/bin/
+COPY deployment/opencpn/initialize-profile.py /usr/local/bin/initialize-opencpn-profile.py
 COPY deployment/opencpn/start-opencpn.sh deployment/opencpn/opencpn-health.sh /usr/local/bin/
 RUN chmod 755 /usr/local/bin/start-desktop.sh /usr/local/bin/start-opencpn.sh /usr/local/bin/opencpn-health.sh
 USER 1000:1000
