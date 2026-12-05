@@ -56,8 +56,12 @@ host reboot, full restore, long soak or actual input test has been performed.
 The owner previously confirmed reliable TigerVNC and **Firefox**, ten-minute
 reconnect with the same windows and unsaved text, and rated chart interaction
 7–8/10 with similar sluggishness in both clients. Mac metadata: TigerVNC 1.16.2,
-Firefox 161.0.1, Mac16,12 / 16 GiB / macOS 27.2.1. The new GPU operator retest is
-pending; retain **DEGRADED** comfort until reported. The same URLs/password remain
+Firefox 161.0.1, Mac16,12 / 16 GiB / macOS 27.2.1. In the GPU retest the owner
+reports both clients are much better, with TigerVNC perhaps slightly faster than
+Firefox. This confirms a substantial practical improvement over the earlier
+DEGRADED software baseline. No new numeric score or complete workflow acceptance
+was supplied; keep those separate from this positive qualitative result.
+The same URLs/password remain
 in ignored mode-0600 `local/navigation-test-access.env`, now also identifying the
 GPU runtime. The existing tunnel is unchanged. Safari was not tested.
 
@@ -77,7 +81,7 @@ not a live fix. The stopped pre-GPU software-profile/config/source/secret backup
 was copied to the Mac and its SHA-256 verified; archive details are in the bench
 record. This is independent backup transfer evidence, not a restore test.
 
-Continue Step 05: owner comparison on the existing Mac clients, five-waypoint
+Continue Step 05 after the positive Mac GPU comparison: five-waypoint
 `BENCH-OPENCPN-01` edit/save/export/import and route persistence, day/night,
 wheel-specific interaction, timing and comfort. Mac single-operator transport
 supports Step 05; full G1 stays open (iPad/observer blocked, optional RDP deferred).
@@ -209,8 +213,8 @@ the parent's shared Git guidance. No BOATPI5 access or changes were part of this
 
 ## Next useful work
 
-Collect the owner GPU comfort retest, then complete the OpenCPN chart/route
-operator exercise and remaining Step 05 tasks
+Keep the owner-confirmed improved GPU configuration and complete the OpenCPN
+chart/route operator exercise and remaining Step 05 tasks
 using the running application and existing Mac logins. Preserve the scoped
 Mac-only checkpoint and broader open client requirements. Review both Git
 states and the recorded deployed revision before changing services. Actual

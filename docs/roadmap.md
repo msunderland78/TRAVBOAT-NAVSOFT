@@ -32,13 +32,15 @@
    26.04 application startup stalled. Four NOAA Traverse City / Grand Traverse
    Bay ENC sets are indexed, and real chart detail is displayed. About version,
    empty connections and chart/view persistence after recreation pass; see the
-   [bench record](../deployment/opencpn/README.md). The owner rates both clients 7–8/10 with
-   similar pan/zoom sluggishness: interaction is DEGRADED. Smoothing and
+   [bench record](../deployment/opencpn/README.md). The owner rated the software baseline 7–8/10 with
+   similar pan/zoom sluggishness, recorded as DEGRADED. Smoothing and
    llvmpipe OpenGL trials did not resolve it. V3D is now selected for continued
    bench testing, with the panning-cache defect avoided and actual GPU rendering,
-   chart correctness and recreation verified. Collect the owner comfort retest;
-   final zoom redraw is not faster in the small corrected benchmark. Then
-   complete the five-point route edit/save/export/import and persistence tasks.
+   chart correctness and recreation verified. The owner now confirms both clients
+   are much better, with TigerVNC perhaps slightly faster than Firefox. Preserve
+   that qualitative result alongside the benchmark, whose final zoom redraw was
+   not faster. Complete the five-point route edit/save/export/import, persistence
+   and formal workflow ratings; no new numeric score was supplied.
    qtVlm 6.0.1 remains downloaded/static-inspected only; its packaging terms,
    dependency/runtime checks and GRIB/polar selection remain open.
 
@@ -73,7 +75,7 @@
 | Area | Still to establish |
 | --- | --- |
 | Runtime | OpenCPN 24.04 container selected for bench; qtVlm userspace/packaging and full application acceptance remain open |
-| Graphics and devices | V3D rendering verified; operator zoom/comfort, broader chart coverage and sustained headless operation remain open; serial/USB integration is later |
+| Graphics and devices | V3D rendering verified and Mac interaction substantially improved by owner report; formal workflow ratings, broader charts and sustained headless operation remain open; serial/USB integration is later |
 | Charts and data | Sources/licenses, offline coverage, storage/update/backup policy, route/track exchange |
 | Remote access | Browser and RDP/VNC selection, client acceptance, session semantics, network bindings and authenticated access |
 | Marine feeds | Shared Signal K endpoint/access, application input adapters, AIS source priority and freshness thresholds |

@@ -12,8 +12,9 @@ container after the 26.04 app startup stalled; the host remains 26.04.1.
 The owner confirms reliable Mac TigerVNC/Firefox access and ten-minute unsaved
 session continuity. The app works in both clients, but the owner rates it 7–8/10
 with sluggish pan/zoom on the software baseline. V3D now passes focused chart/
-recreation tests with lower CPU use and quicker panning; operator comfort and
-zoom behavior still need comparison. Step 05 routes and the full client matrix remain open.
+recreation tests with lower CPU use and quicker panning. The owner confirms
+both clients are much better with V3D, with TigerVNC perhaps slightly faster
+than Firefox. Step 05 routes and the full client matrix remain open.
 qtVlm is prepared for review but not installed.
 
 Use the new [implementation, test, and validation workbook](docs/implementation-workbook.md)

@@ -121,5 +121,7 @@ remains enabled. Require actual V3D in the latest app log for health, beyond GLX
 availability. Focused chart correctness, authentication, profile preservation
 and recreation pass. Panning and CPU use improved in the small benchmark;
 final zoom redraw did not. This selects a bench runtime, not full software or
-navigation acceptance. Operator retest, broader charts, radar/AIS, offline/
-recovery and soak remain open; no feeds or physical outputs are enabled.
+navigation acceptance. The subsequent owner retest confirms both Mac clients
+are much better, with TigerVNC perhaps slightly faster than Firefox; retain the
+selected configuration. Formal workflow ratings, broader charts, radar/AIS,
+offline/recovery and soak remain open; no feeds or physical outputs are enabled.

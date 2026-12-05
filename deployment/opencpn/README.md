@@ -253,7 +253,7 @@ input test after the software gate. Actual boat integration remains last.
 
 ### Remaining Step 05 work
 
-Resolve the recorded graphics/comfort concern and repeat the operator test.
+The V3D retest below confirms substantially improved Mac interaction.
 Day/night mode, raster behavior and the five-waypoint `BENCH-OPENCPN-01` route
 edit/save/export/import exercise remain open. Verify route persistence after
 application and container restart and compare native/Firefox workflows. The
@@ -268,8 +268,8 @@ The owner requested actual V3D GPU rendering. The selected bench now uses
 [navigation-v3d.yaml](../compose/navigation-v3d.yaml), retaining the same Mac
 SSH tunnel, VNC password, Firefox URL and 1600×900 session. The software baseline
 above remains stopped with its own intact HOME/image/settings for rollback.
-This is a graphics implementation checkpoint; operator comfort and the full
-software acceptance gates remain open.
+This is a graphics implementation checkpoint with a positive owner Mac-client
+retest; formal workflow ratings and full software acceptance gates remain open.
 
 | Component | Recorded selection |
 | --- | --- |
@@ -350,7 +350,8 @@ after release, median, versus 0.200 s in the baseline. Panning and CPU use impro
 final zoom redraw was **not faster** in this run. Soundings, symbols, labels and
 coastline remained legible after the repeated corrected drags. Temperature was
 58.95°C after that run; this is not a cooling/soak test. Wheel-specific behavior,
-operator comfort and future moving-target/radar load remain unmeasured.
+formal workflow comfort ratings and future moving-target/radar load remain
+unmeasured. The subsequent qualitative owner result is recorded below.
 
 The selected image recreated successfully: clean stop 3 seconds, both services
 healthy 17 seconds after starting recreation. The maximized chart view, OpenGL
@@ -368,8 +369,15 @@ Native authentication, wrong-password rejection, pinned TLS HTML and authenticat
 WebSocket access passed on the existing Mac tunnel endpoints. The parent `navigation.service` selects this GPU project
 on the existing access sockets; the old project is stopped, the empty proof stays
 disabled, and no host reboot has been performed. All inputs remain empty and no
-radar/AIS plugin/feed was enabled. Ask the owner to compare both usual Mac clients;
-retain the earlier DEGRADED comfort result until that retest is reported.
+radar/AIS plugin/feed was enabled.
+
+**Owner GPU retest:** the owner reports it is “so much better,” perhaps slightly
+faster in TigerVNC than in Firefox, with both “way better.” This confirms a
+substantial practical improvement in the current Mac chart interaction. Retain
+the selected V3D settings and continue Step 05. The earlier 7–8/10 DEGRADED result
+belongs to the software baseline; no replacement numeric score or full workflow
+acceptance was supplied. The subjective result complements the instrumented
+measurements above rather than changing their recorded values.
 
 Before comparison, a stopped software-profile/config/source/secret backup was
 copied independently to the Mac: 1,323,459 bytes, SHA-256
