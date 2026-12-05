@@ -75,18 +75,27 @@ transfers; OpenCPN still uses the underlying local storage.
 
 ### Legacy NOAA raster chart library
 
-Prepared on 2026-12-05 for the owner's approximately 5.7 GB archive, which was
-still downloading. In **OpenCPN-Exchange**, open **Charts → NOAA-RNC**:
+The owner's approximately 5.7 GiB `NOAA_RNC.zip` is extracted and indexed as of
+2026-12-05. In **OpenCPN-Exchange**, open **Charts → NOAA-RNC**:
 
 | Folder in Finder | Purpose | Path in OpenCPN |
 | --- | --- | --- |
 | `Charts/NOAA-RNC/Archives` | Copy the completed downloaded archive here; retain it as the source | `/exchange/Charts/NOAA-RNC/Archives` |
 | `Charts/NOAA-RNC/Charts` | Extracted raster chart files and their subfolders | `/exchange/Charts/NOAA-RNC/Charts` |
 
+The supplied collection is in the **Charts → NOAA_RNC** subfolder. All 3,146
+members passed archive CRC and independent disk-hash checks; three representative
+files also matched when read through the Mac Finder share. The original ZIP and
+`NOAA_RNC-extraction-20261205.json` manifest remain in Archives.
+
 The extracted-chart folder is registered in **Options → Charts → Chart Files**.
-After extraction, select **Scan Charts and Update Database**, then **Apply**.
+Its **Scan Charts and Update Database → Apply** operation has completed.
 Chart loading uses this chart-files page, not Route & Mark Manager's GPX import.
 Only the `Charts` child is registered, so archives are outside the scan root.
+The library contributes 2,106 indexed raster charts; 28 additional KAPs are
+cover/index/notes/profile pages without map coordinates. Those files are retained.
+Choose an available **blue chart-bar entry** to display raster charts; choose a
+**green entry** to return to ENC. The representative Florida raster display passed.
 
 The two folders live under the existing persistent exchange mount on BOATPI5's
 NVMe; no new container mount or SMB export is needed. The host base is
@@ -95,19 +104,19 @@ Both directories are owned by the existing desktop UID/GID 1000 and mode 0700.
 Finder writes to this library can change or delete files OpenCPN reads, so keep
 the source archive and use distinct subfolders for separate archive editions.
 
-At preparation, available space was approximately 462 GB (430 GiB). A small
-actual Mac SMB write was hash-verified on the host and inside the desktop
-container, then removed. This does not validate the forthcoming bulk transfer.
-The archive has not yet been received, extracted or rendered. Once it arrives,
-inspect its format, complete-copy state, expanded size and member paths before
-extracting; do not overwrite existing charts. There is no GUI archive manager or
-`unzip` in the current desktop image. Extraction can be performed on the Pi with
-its existing Python ZIP support if the supplied format is ZIP, after inspection.
+Extraction used the Pi's existing Python ZIP support as desktop UID/GID 1000,
+with a staging directory outside chart scan roots and no overwrites. Approximately
+447 GB remained free afterward. No new extraction utility was installed. For a
+future archive, inspect its complete-copy state, format, expanded size and member
+paths first; use a new staged destination, verify it, then scan the library.
 
-Treat these as legacy charts and record the actual edition/source when supplied.
-No claim is made that this uninspected collection adds Elk/Torch Lake depths.
-Private setup evidence is `local/validation/2026-12-05-rnc-staging/`; the prechange
-settings snapshot is under host `config/rnc-staging-before-20261205/`.
+These remain legacy charts with differing edition/correction dates. Four indexed
+charts log unsupported/unknown datum warnings, identified in the
+[extraction record](testing/2026-12-05-rnc-extraction.md). No collection-wide
+accuracy/freshness or Elk/Torch Lake coverage is established. The Mac expansion
+failure's cause is unknown; the copy on the Pi passes full integrity checks.
+Private evidence is `local/validation/2026-12-05-rnc-extraction/`; the pre-scan
+profile/index backup is host `config/rnc-extraction-before-20261205/`.
 
 ### ENC chart selection and overlapping catalogs
 

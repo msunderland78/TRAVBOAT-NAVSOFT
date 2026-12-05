@@ -1,5 +1,37 @@
 # Navigation session handoff
 
+## Current RNC extraction checkpoint
+
+The owner copied `NOAA_RNC.zip` into the Finder Archives folder; Mac expansion had
+failed. The ZIP is valid on BOATPI5. Extracted as UID/GID 1000 into a temporary
+directory outside chart scan roots, checked every member CRC and reread every
+file for SHA-256 verification, then published to
+`/exchange/Charts/NOAA-RNC/Charts/NOAA_RNC`. All 3,146 files passed. The original
+6,117,563,772-byte ZIP and a full extraction manifest remain under Archives;
+expanded files total 6,117,178,438 bytes. Approximately 447 GB remained free.
+
+Normal chart scan indexed 2,106 raster charts. The other 28 KAP members are
+cover/index/notes/profile pages with no georeferencing, all retained. Four indexed
+charts logged unsupported/unknown datum warnings; IDs are in the
+[extraction record](testing/2026-12-05-rnc-extraction.md). Actual raster display
+passed after selecting a blue chart-bar entry. Current display is the Florida
+Atlantic coast raster quilt near 1:442,000; click an available green chart-bar
+entry to return to ENC. No claim is made for whole-library positional accuracy,
+freshness or Elk/Torch Lake coverage. Mac expansion's cause is undiagnosed.
+
+Finder sees all extracted files; three representative SMB reads match the Pi's
+hashes. All 3,413 ENC paths indexed before this operation remain. The owner added
+more ENCs between earlier checkpoints and this task, so earlier library counts
+are historical. Objects/original bench chart hashes, container identity/start,
+graphics and disabled inputs are retained; health passes. No restart/rebuild,
+package, image, mount, service or parent access-policy change occurred.
+
+Evidence is `local/validation/2026-12-05-rnc-extraction/`, with a copied manifest.
+Host rollback profile/index/object backup is `config/rnc-extraction-before-20261205/`.
+The [operator guide](opencpn-file-management.md#legacy-noaa-raster-chart-library)
+has Finder and application paths. qtVlm stays deferred. Earlier pending RNC
+references below are historical where superseded by this checkpoint.
+
 ## Current ENC catalog defaults checkpoint
 
 The owner found that selecting Shared in Add Catalog still appended

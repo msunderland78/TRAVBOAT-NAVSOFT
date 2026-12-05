@@ -15,10 +15,12 @@ already unindexed before that merge and need separate investigation. Preserve
 different-scale geographic overlap; regenerate/review the private source-list
 override on OpenCPN upgrades so new upstream catalog definitions are not hidden.
 
-Prepare/import the owner's legacy NOAA RNC collection. The Finder destination
-and registered extracted-chart directory are ready; the approximately 5.7 GB
-download is still in progress. Receipt, archive inspection/extraction, indexing,
-chart edition/coverage and rendering checks remain open. See the
+The owner's [legacy RNC extraction](testing/2026-12-05-rnc-extraction.md) now passes:
+3,146 files verified, 2,106 raster charts indexed and a representative raster
+display checked. Twenty-eight other KAPs are non-georeferenced reference pages.
+Four indexed charts log datum warnings; review those before relying on them.
+Whole-library edition/coverage/accuracy acceptance remains open; this does not
+establish Elk/Torch Lake coverage. See the
 [file workflow](opencpn-file-management.md#legacy-noaa-raster-chart-library).
 
 Normal outbound internet is now explicitly required behind the owner's firewall.

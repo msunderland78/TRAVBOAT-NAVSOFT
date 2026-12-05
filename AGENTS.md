@@ -111,8 +111,15 @@ retain them for investigation. All 1,496 previously indexed chart IDs remain.
 The owner-requested legacy NOAA RNC library now has Finder folders
 `Charts/NOAA-RNC/Archives` and `Charts/NOAA-RNC/Charts` within that exchange share.
 Only the latter is registered as `/exchange/Charts/NOAA-RNC/Charts` in OpenCPN.
-The approximately 5.7 GB download is still pending; do not claim extraction,
-coverage or rendering before the actual archive is received and checked.
+The owner supplied `NOAA_RNC.zip`; it is now extracted to `Charts/NOAA_RNC` within
+that library. All 3,146 files passed ZIP CRC and disk-hash verification. OpenCPN
+indexed 2,106 raster charts; 28 other KAPs are non-georeferenced cover/index/notes/
+profile pages. Representative raster display and Mac SMB reads pass. Original ZIP
+and extraction manifest remain in Archives. Four indexed charts have datum
+warnings, recorded in the [extraction record](docs/testing/2026-12-05-rnc-extraction.md);
+do not claim full collection accuracy, freshness or Elk/Torch Lake coverage.
+The owner downloaded further ENCs after the consolidation checkpoints above;
+this RNC scan retained all 3,413 ENC paths indexed immediately before it.
 Full-site WAN-loss, full archive restore and soak remain open. Follow `docs/roadmap.md`;
 do not repeat completed route tests or import duplicates merely to resume.
 

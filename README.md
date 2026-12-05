@@ -14,7 +14,7 @@ See [the tested correction](docs/testing/2026-12-05-chart-download.md).
 
 Dense ENC soundings are restored after removing an incorrectly registered chart
 cache folder. Quilting is enabled and detailed harbor-chart selection on zoom
-passes. All seven installed ENC downloader catalogs now share
+passes. Configured ENC downloader catalogs share
 `/home/ubuntu/Charts/ENC/Shared`, with one active copy of each chart ID and its
 complete updates/companion files. New predefined NOAA ENC catalogs now default
 directly to that folder, including Region 3 and Maine, without adding a catalog
@@ -43,10 +43,13 @@ inside OpenCPN. Copy GPX files there, then import through Route & Mark Manager;
 save exports/backups there to copy onto the Mac. See the
 [file and object guide](docs/opencpn-file-management.md) for the tested workflow.
 
-For the requested legacy NOAA RNC archive, copy the completed download into
-**OpenCPN-Exchange → Charts → NOAA-RNC → Archives**. The sibling **Charts** folder
-is prepared for extraction and registered in OpenCPN. Bulk transfer, extraction
-and chart validation are pending; see the [RNC workflow](docs/opencpn-file-management.md#legacy-noaa-raster-chart-library).
+The owner's legacy NOAA RNC archive is now extracted into **OpenCPN-Exchange →
+Charts → NOAA-RNC → Charts → NOAA_RNC**. All 3,146 files passed CRC and disk-hash
+checks; OpenCPN indexed 2,106 raster charts and a raster display check passed.
+The 28 remaining KAPs are non-georeferenced cover/index/notes/profile pages.
+The original ZIP remains in **Archives**. See the
+[RNC workflow](docs/opencpn-file-management.md#legacy-noaa-raster-chart-library)
+and [extraction record](docs/testing/2026-12-05-rnc-extraction.md).
 
 The login username is saved as `DIRECT_NATIVE_VNC_USERNAME` /
 `DIRECT_BROWSER_USERNAME`; the owner selected the same full password as
