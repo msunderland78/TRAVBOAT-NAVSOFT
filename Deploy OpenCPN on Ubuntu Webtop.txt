@@ -1,0 +1,301 @@
+Yes, you can run a full Linux desktop inside a Docker container using LinuxServer.io Webtop, access it straight from your web browser, and install OpenCPN inside it.
+Alternatively, there is also a dedicated community container (npgause/opencpn-kiosk) that streams just the OpenCPN window directly to a browser via Xpra, though using Webtop gives you a complete desktop environment so you can easily manage files, download charts, and configure plugins.
+
+1. Deploy the Ubuntu Webtop Container
+
+Create a directory on your Ubuntu 26.04 host (e.g., mkdir -p ~/webtop/config ~/webtop/charts), navigate into ~/webtop, and create a docker-compose.yml file:
+yaml
+services:
+  webtop:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    container_name: webtop
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+      - CUSTOM_USER=admin        # Optional: sets browser login username
+      - PASSWORD=yourpassword    # Optional: sets browser login password
+    volumes:
+      - ./config:/config
+      - ./charts:/config/charts
+    ports:
+      - 3000:3000
+      - 3001:3001
+    devices:
+      - /dev/dri:/dev/dri        # Optional: passes host iGPU for smoother OpenGL chart rendering
+      # - /dev/ttyUSB0:/dev/ttyUSB0 # Uncomment and adjust if passing through a USB GPS/AIS receiver
+    shm_size: "1gb"
+    restart: unless-stopped
+Use code with caution.
+(Note: If you don't have an integrated GPU or /dev/dri on your server, remove the /dev/dri line so the container starts cleanly without device errors.)
+Start the container:
+bash
+docker compose up -d
+Use code with caution.
+
+2. Remote In & Install OpenCPN
+
+1. Open the Desktop. Navigate to https://<your-server-ip>:3001 in any web browser and accept the self-signed certificate warning.
+2. Open the Terminal. Click the Applications menu in the top-left corner of the XFCE desktop and select Terminal Emulator.
+3. Install OpenCPN. Run the official Ubuntu PPA commands inside the Webtop terminal:bash
+sudo add-apt-repository ppa:opencpn/opencpn
+sudo apt update
+sudo apt install opencpn
+Use code with caution.
+4. Launch OpenCPN. Open it from Applications > Education > OpenCPN (or run opencpn in the terminal).
+
+Important Caveats to Keep in Mind
+
+• Container Updates Wipe System Packages. In Webtop, your /config folder (which acts as your /home/abc directory, charts, and OpenCPN settings) persists across container updates. However, packages installed via apt (like OpenCPN itself) live inside the container layer. If you ever recreate or pull a newer Webtop image, you will need to re-run the apt install commands (or add them to a custom Dockerfile / startup script).
+• OpenGL Performance. OpenCPN relies heavily on OpenGL for smooth chart panning and zooming. If you are running on a headless server without /dev/dri hardware acceleration, go into OpenCPN's Options > Display > Advanced and disable OpenGL if you notice sluggish rendering or visual artifacts.
+• NMEA / GPS Data. If your boat's GPS/AIS data is coming over the network (e.g., Signal K or a TCP/UDP NMEA multiplexer), OpenCPN inside Webtop can connect to it over IP without needing any USB passthrough.
+If you'd like help tailoring the docker-compose.yml further, let me know:
+• How you receive GPS/AIS data (USB serial device vs. network/Signal K)
+• Your server's CPU architecture (x86_64 vs. ARM/Raspberry Pi) and whether it has a GPU
+LinuxServer.io
+Webtop - LinuxServer.io
+# Strict reverse proxies This image uses a self-signed certificate by default. This naturally means the scheme is https . If you are using a reverse proxy whic
+YouTube·Techno Tim
+Linux desktop, inside of a container, inside of a browser??? Yes. A Webtop.
+The video explores the concept of running a Linux desktop, specifically Ubuntu or Alpine, with a graphical user interface like XFCE, KDE, Mate, or I3, inside a
+18:16
+Zread
+Quick Start | linuxserver/docker-webtop
+# Method 1: Docker Compose (Recommended) Docker Compose offers a declarative configuration approach that makes it easy to version control and reproduce your co
+Hostinger
+WebTop VPS Docker Hosting | One-Click Setup - Hostinger
+Key features of WebTop - Browser-based desktop Access a full Linux desktop from any browser without installing VPN, RDP, or remote desktop client software. - Mu...
+Cruisers Forum
+OpenCPN as a WebApp - Cruisers & Sailing Forums
+# OpenCPN as a WebApp | 11-08-2026, 01:39 | | seaswolf Join Date: Aug 2026 Posts: 10 | | OpenCPN as a WebApp OpenCPN in a Docker container, accessible from any
+YouTube·Open Source Tonight
+Web Top - A web based Linux Desktop Using Docker
+In today's video, the speaker wants to talk about a really cool docker container that can be set up called web top. The video aims to demonstrate how to run Web...
+8:02
+Docker Hub
+linuxserver/webtop - Docker Image
+Webtop⁠ - Alpine, Ubuntu, Fedora, and Arch based containers containing full desktop environments in officially supported flavors accessible via any modern web b...
+LinuxServer.io
+Webtop custom user - Container Support - LinuxServer.io
+I created a docker-compose.yml for my debian-host: docker-compose.yml * --- version: '2.1' services: webtop: image: lscr.io/linuxserver/webtop:ubuntu-xfce conta...
+Is there any way to do this also with a more interactive session such as RDP or the Linux version of rdp (I forget what it is called)
+8:49 AM
+Yes, the Linux version of RDP is called xrdp, and you can run it inside a Docker container so you can connect using any standard native RDP client (Windows Remote Desktop Connection, macOS Windows App, or Remmina on Linux) instead of a web browser.
+Other common Linux remote desktop protocols include VNC (like TigerVNC) and X11 forwarding over SSH (ssh -X), though xrdp generally gives you the smoothest, most responsive desktop experience with native clipboard and audio support.
+
+Option 1: Ready-to-Run Ubuntu + xrdp Container
+
+Instead of Webtop, you can use a dedicated container pre-configured with Ubuntu XFCE and xrdp such as danchitnis/xrdp:
+yaml
+services:
+  ubuntu-rdp:
+    image: danchitnis/xrdp:ubuntu-xfce
+    container_name: ubuntu-rdp
+    ports:
+      - "3389:3389"
+    volumes:
+      - ./charts:/home/captain/charts
+    shm_size: "1gb"
+    # Format: username password sudo_access(yes/no)
+    command: ["captain", "YourStrongPassword", "yes"]
+    restart: unless-stopped
+Use code with caution.
+How to connect and install OpenCPN:
+1. Open your native RDP client (e.g., Remote Desktop Connection on Windows, Windows App on macOS, or Remmina on Linux).
+2. Connect to <your-server-ip>:3389 and log in with captain and YourStrongPassword.
+3. Open the terminal inside the XFCE session and install OpenCPN:bash
+sudo add-apt-repository ppa:opencpn/opencpn
+sudo apt update
+sudo apt install opencpn
+Use code with caution.
+
+Option 2: Install xrdp Inside the Webtop Container
+
+If you already deployed LinuxServer.io Webtop, you don't have to switch images—you can install xrdp directly inside it and expose port 3389:
+1. Add - 3389:3389 under ports: in your Webtop docker-compose.yml and run docker compose up -d.
+2. Inside the Webtop terminal, install xrdp and set a password for the default abc user:bash
+sudo apt update && sudo apt install -y xrdp xorgxrdp
+sudo passwd abc
+sudo service xrdp start
+Use code with caution.
+3. Connect with your RDP client to <your-server-ip>:3389 using username abc and the password you just set.
+
+Security Note
+
+Never expose port 3389 directly to the public internet—keep it restricted to your local LAN or access it over a VPN (like WireGuard or Tailscale).
+Would you like help setting up SSH X11 forwarding (which streams just the OpenCPN window to your local desktop without a full virtual desktop) or configuring VPN access for your RDP session?
+GitHub
+GitHub - danchitnis/container-xrdp: Docker container for xrdp · GitHub
+Lightweight Docker container for xrdp. Pass three parameters per user (username, password, sudo ability as yes or no) connect via Remote Desktop Connection usin...
+LinuxServer.io
+Meet Webtops A Linux Desktop Environment In Your Browser | LinuxServer.io
+Webtops: Linux desktop environments in browser via Docker containers … xrdp Server, Usage & Auth: Port 3000; default user/password `abc`;
+Facebook·Station X
+7 free remote desktops, and 5 of them running live in a browser tab. Every one was run in my ...
+remote access is how attackers get in, so never expose RDP or VNC to the internet. Put it behind a VPN, turn on 2FA, and change the default passwords.
+0:33
+ComputingForGeeks
+Best Open Source Self-Hosted Remote Desktop Tools [2026]
+Windows users who need RDP into Linux desktops? XRDP. Zero learning curve because they already have the client. Use xfreerdp directly for scripted connections.
+YouTube·Cherry Servers
+How to Install XRDP on Ubuntu 24.04: Step-by-Step Tutorial
+connect to the server via an RDP client using the server's public IP address and the user credentials to access the XFCE desktop environment.
+22s
+LinkedIn·Nathan House
+7 Free Remote Desktops in Browser with Security Considerations - LinkedIn
+Remote access is how attackers get in, so never expose RDP or VNC to the internet. No login by default, so add one. Put it behind a VPN, turn on 2FA, change the...
+I would like to be able to use a Mac and an iPad, so both browser and VNC/ XRDP
+8:52 AM
+Use LinuxServer.io Webtop with an automated startup script (custom-cont-init.d) so that browser access, xrdp, and OpenCPN all survive container rebuilds and updates.
+Because Webtop already runs a browser desktop on ports 3000/3001, adding xrdp on port 3389 lets you switch seamlessly between Safari on your Mac/iPad and the official Windows App (formerly Microsoft Remote Desktop) on both devices.
+
+1. Create the Auto-Install Script (So Packages Persist)
+
+Instead of manually running apt install every time you update the container image, mount a custom initialization script.
+On your Ubuntu 26.04 host, create the folder and script:
+bash
+mkdir -p ~/webtop/config ~/webtop/charts ~/webtop/init
+nano ~/webtop/init/99-setup-opencpn-xrdp.sh
+Use code with caution.
+Paste the following into the file:
+bash
+#!/usr/bin/env bash
+set -e
+
+apt-get update
+apt-get install -y software-properties-common xrdp xorgxrdp
+add-apt-repository -y ppa:opencpn/opencpn
+apt-get update
+apt-get install -y opencpn
+
+# Set password for the default 'abc' user so xrdp login works
+echo "abc:YourStrongPassword" | chpasswd
+
+# Ensure xrdp uses XFCE and starts in the background
+echo "xfce4-session" > /config/.xsession
+chown abc:abc /config/.xsession
+service xrdp start
+Use code with caution.
+Save the file, then make it executable and owned by root (required by LinuxServer containers):
+bash
+chmod +x ~/webtop/init/99-setup-opencpn-xrdp.sh
+sudo chown root:root ~/webtop/init/99-setup-opencpn-xrdp.sh
+Use code with caution.
+
+2. Deploy the docker-compose.yml
+
+In ~/webtop/docker-compose.yml, expose both the Webtop browser ports and RDP port 3389:
+yaml
+services:
+  webtop:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    container_name: webtop
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+      - CUSTOM_USER=abc
+      - PASSWORD=YourStrongPassword
+    volumes:
+      - ./config:/config
+      - ./charts:/config/charts
+      - ./init:/custom-cont-init.d
+    ports:
+      - 3000:3000
+      - 3001:3001
+      - 3389:3389
+    shm_size: "1gb"
+    restart: unless-stopped
+Use code with caution.
+Run docker compose up -d. (Note: The very first boot will take 1–2 minutes while the script installs OpenCPN and xrdp in the background.)
+
+3. Connect from Your Mac and iPad
+
+• Browser (Mac & iPad). Open Safari and go to https://<your-server-ip>:3001 (or http://<your-server-ip>:3000 if accessing over Tailscale/WireGuard without HTTPS warnings). Log in with abc and YourStrongPassword.
+• RDP Client (Mac & iPad). Install Windows App from the macOS or iPadOS App Store. Add a new PC using <your-server-ip>:3389 and sign in with abc and YourStrongPassword. Windows App automatically scales the Linux desktop resolution to match your MacBook display or iPad screen—and lets you use Apple Pencil or touch gestures directly on OpenCPN charts.
+
+Why RDP Beats VNC on iPad for OpenCPN
+
+While you can also add a VNC server (port 5900), RDP dynamically resizes the Linux desktop resolution to fit your iPad's exact aspect ratio (including Stage Manager or external monitor scaling) and handles touch-to-click translation much more smoothly than standard VNC. (Note: Browser sessions and xrdp sessions run separate X displays, so close OpenCPN in one before opening it in the other to avoid profile lock warnings.)
+If you'd like help setting up remote access while underway or away from your home network, let me know if you use Tailscale, WireGuard, or another VPN so I can share the safest way to expose these ports.
+LinuxServer.io
+Customizing LinuxServer Containers
+All custom scripts must be marked as executable, or they will be ignored, and should be owned by root and not the user running the container.
+LinuxServer.io
+Meet Webtops A Linux Desktop Environment In Your Browser | LinuxServer.io
+Webtops: Linux desktop environments in browser via Docker containers desktops include XFCE, KDE, MATE, Guacamole Server, xrdp Server, Pulseaudio,
+YouTube·Tricknology
+How To Remotely Connect Ubuntu From MAC [Step by Step]
+On a MacBook, download and open the "Microsoft Remote Desktop" application from the App Store. Click on "Add PC" and input the Ubuntu machine's IP address.
+27s
+LinuxServer.io
+rdesktop - LinuxServer.io
+a container from this image you can either use docker-compose or the docker cli. 3389:3389 devices: 3389:3389 RDP access port Env … if you want to use Docker in...
+Hostvento
+Install xRDP and Connect to a Linux Server with Remote Desktop - Hostvento
+What you need - A Linux server … you can open port 3389. Enter the IP address of the server. - Enter the user name and password of a Linux account. and click Co...
+Apple Support
+Set up a computer running VNC software for Remote Desktop
+Install the VNC Server software and assign a VNC password on the client computer. * Make sure the client's firewall has the VNC port open (TCP 5900).
+OpenCPN
+Ipad VNC - OpenCPN
+2. On your iPad install "VNC Viewer" by RealVNC. AFAIK you don't need to make an account with RealVNC but I did not try that so if you need to, by all means reg...
+I already have Tailscale and Cisco DMVPN running on dedicated hardware
+8:54 AM
+Bind your Webtop container ports directly to your Tailscale or DMVPN interface IP on your Ubuntu host so that neither the browser UI (3000/3001) nor xrdp (3389) is ever exposed to the public internet or untrusted LAN segments.
+Since you already have Tailscale and Cisco DMVPN running on dedicated hardware, you don't need a sidecar VPN container or any public port forwarding.
+
+1. Restrict Container Ports to Your Private Interface
+
+If Tailscale runs directly on the Ubuntu 26.04 host, bind the ports to its 100.x.y.z IP. If Tailscale/DMVPN terminates on your upstream router and routes into a private management/server VLAN, bind the ports to the Ubuntu host's private LAN/VLAN IP:
+yaml
+    ports:
+      - "100.x.y.z:3000:3000"   # Replace with your host's Tailscale or private VLAN IP
+      - "100.x.y.z:3001:3001"
+      - "100.x.y.z:3389:3389"
+Use code with caution.
+
+2. Connect Seamlessly Over Tailscale or DMVPN
+
+• Browser Access (Zero TLS Warnings): Over Tailscale (http://100.x.y.z:3000) or your Cisco DMVPN subnet (http://<private-ip>:3000), traffic is already encrypted end-to-end, so you can use port 3000 over plain HTTP and skip Safari's self-signed HTTPS certificate prompt on both Mac and iPad.
+• Windows App (RDP) Access: Point Windows App on your Mac and iPad to <tailscale-or-dmvpn-ip>:3389. Both Tailscale and DMVPN handle TCP 3389 cleanly, and RDP's adaptive compression works well over cellular/marine hotspots when you're away from home.
+• Cisco DMVPN MTU Note: If you connect via RDP over Cisco DMVPN and notice sessions freezing right after login, check that ip tcp adjust-mss 1360 (or appropriate for your GRE/IPsec overhead) is applied on your DMVPN tunnel interface, as RDP sends large initial screen-bitmap packets that can stall if PMTUD is blocked.
+Would you like help configuring OpenCPN's network NMEA/AIS connections (such as pointing it to a boat-side Signal K server or NMEA multiplexer over your Tailscale/DMVPN tunnel)?
+Can I expose my Ubuntu servers usb ports to the docker container
+8:56 AM
+Yes, you can pass specific USB devices (like a USB GPS puck or AIS receiver) from your Ubuntu 26.04 host directly into the Docker container using the devices: block in docker-compose.yml—and it is best practice to map them by persistent /dev/serial/by-id/ symlink so reboots never break your OpenCPN connection.
+
+1. Find Your USB Device's Persistent Path
+
+Plug the USB GPS/AIS device into your Ubuntu 26.04 server and run:
+bash
+ls -l /dev/serial/by-id/
+Use code with caution.
+You will see a consistent hardware symlink pointing to a dynamic device node like ttyUSB0 or ttyACM0 (for example, usb-Prolific_Technology_Inc._USB-Serial_Controller-if00-port0 -> ../../ttyUSB0).
+(If it is a non-serial USB device, such as an RTL-SDR dongle for AIS, check its bus/device path with lsusb under /dev/bus/usb/XXX/YYY instead.)
+
+2. Map It in docker-compose.yml
+
+Add a devices: section to your Webtop service, mapping the persistent host path to a clean name inside the container (e.g., /dev/ttyUSB0):
+yaml
+    devices:
+      - "/dev/serial/by-id/usb-Your_Exact_Device_ID-if00-port0:/dev/ttyUSB0"
+Use code with caution.
+
+3. Grant Serial Permissions Inside the Container
+
+Because the abc user inside Webtop needs dialout group permissions to read /dev/ttyUSB0, add usermod -aG dialout abc to your ~/webtop/init/99-setup-opencpn-xrdp.sh script so permissions are automatically fixed on every container start:
+bash
+usermod -aG dialout abc
+Use code with caution.
+Then recreate the container with docker compose up -d. Inside OpenCPN, go to Options > Connections > Add Connection > Serial, select /dev/ttyUSB0, and set the baud rate (typically 4800 for standard GPS or 38400 for AIS).
+
+Caveat: Hot-Plugging & Entire USB Bus Passthrough
+
+• Unplugging/Replugging: Docker's devices: mapping binds to the device node present when the container starts. If you unplug and replug the USB adapter while the container is running, OpenCPN will lose the connection until you run docker compose restart webtop.
+• If You Frequently Hot-Plug: If you need to plug/unplug USB devices on the fly without restarting the container, you can pass through the entire USB bus by adding privileged: true and mounting - /dev/bus/usb:/dev/bus/usb under volumes: (though mapping a single /dev/serial/by-id/ path is cleaner and avoids giving the container full root hardware privileges).
+If you tell me what specific USB hardware you are connecting (e.g., USB GPS puck, NMEA-to-USB adapter, or RTL-SDR dongle), I can confirm the exact device path and baud rate settings for OpenCPN.
