@@ -6,6 +6,12 @@ V3D GPU rendering, Traverse City charts and persistent routes. **qtVlm is on hol
 at the owner's request. All navigation feeds, replay and physical outputs remain
 disabled; software and boat acceptance are still open.
 
+**Chart Downloader now has normal internet access.** The owner-requested online
+profile fixes the former bench network's DNS/default-route block. The NOAA Lake
+Michigan catalog update succeeds and shows 195 charts; select the charts you want
+under Options → Charts → Chart Downloader. Downloads use persistent HOME storage.
+See [the tested correction](docs/testing/2026-12-05-chart-download.md).
+
 ## Open OpenCPN
 
 Both preferred paths work **without an SSH tunnel** and show the **same desktop**.
@@ -106,8 +112,9 @@ after the browser update. See [fallback instructions](docs/mac-vnc.md#connect-th
 
 Read [AGENTS.md](AGENTS.md), the [handoff checklist](docs/handoff.md#next-session-checklist)
 and `git status`. **Resume the existing desktop; do not rebuild or restart just
-to reconnect.** The selected release is `fast-web-20261205`, using
-`deployment/compose/navigation-fast-web.yaml`; exact runtime image IDs and
+to reconnect.** The selected release is `online-20261205`, using
+`deployment/compose/navigation-online.yaml` with unchanged fast-web images/settings;
+exact runtime image IDs and
 rollback/evidence locations are in the handoff. A newer documentation commit does
 not imply a runtime deployment.
 

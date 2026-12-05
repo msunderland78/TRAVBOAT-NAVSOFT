@@ -1,5 +1,33 @@
 # Navigation session handoff
 
+## Current internet and Chart Downloader checkpoint
+
+The owner explicitly wants normal internet access; BOATPI5 is behind the owner's
+firewall. The former internal-only desktop network caused the NOAA catalog error
+(`Couldn't resolve host name`, no default route). It is corrected with a normal
+outbound Docker bridge on the desktop. No proxy/allowlist/outbound blocking was
+added. Keep the internal display bridge and existing inbound login/TLS policies.
+
+Selected release is now **`online-20261205`**, profile
+**`deployment/compose/navigation-online.yaml`**, using the existing private
+`config/opencpn-fast-web.env`. Desktop and web image IDs below are unchanged.
+The bridge was attached live; container IDs/start times/PIDs and app stayed intact.
+Parent boot selector is updated; no host reboot/recreate was needed or tested.
+
+The actual Chart Downloader update now displays **195 Lake Michigan charts**.
+The catalog resides in persistent `~/Charts/ENC/US_REGION13`; Apply saved this
+chart directory. Bulk chart downloads and coverage selection remain owner work.
+Routes/marks/tracks, original charts/exchange files and disabled feeds were retained.
+Both containers/access services and browser handoff checks pass. See
+[the download record](testing/2026-12-05-chart-download.md) for checks, sources,
+limits and rollback. Private evidence is `local/validation/2026-12-05-chart-download/`;
+host rollback is `config/online-before-20261205/`.
+
+Do not put the desktop back into internet isolation during routine maintenance.
+Offline navigation is still a WAN-loss behavior to test, not a standing download
+block. Earlier `fast-web-20261205` selection references below are historical;
+its images/settings remain the basis of the current online profile.
+
 ## Current Finder and object-recovery checkpoint
 
 The owner selected Finder sharing and approved the existing BOATPI5 login with
@@ -325,15 +353,15 @@ Continue Step 05 using the existing runtime and checklist below.
 
 ## Next-session checklist
 
-The selected GPU service was left active/enabled after a successful clean host
-reboot, with OpenCPN maximized on workspace 1 at 1600×900. Direct native TLS is the
-the retained desktop layer; the selected `fast-web-20261205` release replaces
-only its browser helper. The legacy Mac tunnel ended during reboot. Recheck live state
-on resume instead of assuming viewers/tunnels survived sleep. No unattended
-campaign was started; an idle interval is not a soak test.
+The GPU service remains active/enabled. Current selection is `online-20261205`,
+retaining the direct-native desktop and fast-web images while enabling normal
+outbound internet. The live desktop remains 2048×1182; no restart occurred for
+the network correction. The legacy Mac tunnel ended during the earlier reboot.
+Recheck live state on resume rather than assuming viewers/tunnels survived sleep.
+No unattended campaign was started; an idle interval is not a soak test.
 
 1. Read both repositories' instructions/READMEs, this handoff and Git status.
-   The current fast-web release and preserved desktop image are recorded above.
+   The current online network profile and unchanged fast-web images are recorded above.
    Its base display
    source is `d3c6cf1db30c4e8bcb6214e709130eb7668f90eb`. Later documentation
    does not imply redeployment.

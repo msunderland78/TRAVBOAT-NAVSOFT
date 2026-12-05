@@ -2,6 +2,11 @@
 
 ## Current owner priority
 
+Normal outbound internet is now explicitly required behind the owner's firewall.
+The [Chart Downloader correction](testing/2026-12-05-chart-download.md) passes on
+the actual NOAA Lake Michigan catalog. Keep `online-20261205` selected; offline
+usability remains a WAN-loss test, not a standing network restriction.
+
 **qtVlm is on hold.** Continue OpenCPN only. The
 [follow-up record](testing/2026-12-05-opencpn-followup.md) covers the GPX speed
 workaround, focused isolated startup, adaptive display and direct private HTTPS.

@@ -1,5 +1,12 @@
 # BOATPI5 implementation, test, and validation workbook
 
+Current network update: the owner explicitly requests normal outbound internet
+behind the upstream firewall. `navigation-online.yaml` fixes the former isolated
+desktop's DNS/default-route failure; actual Chart Downloader catalog update passes.
+See [download evidence](testing/2026-12-05-chart-download.md). Earlier offline-start
+results remain historical tests; do not keep the desktop permanently offline or
+claim a new WAN-loss/reboot test from this correction.
+
 Current browser update: the owner reported pan/zoom regression in Firefox and
 Chrome after the native TLS split. The primary-framebuffer adapter restores
 smoothness by owner confirmation; [the focused test record](testing/2026-12-05-browser-performance.md)

@@ -35,9 +35,15 @@ Keep Xfce compositing off and OpenCPN `OpenGL=1`, `SmoothPanZoom=1`,
 `OpenGLExpert=1`, `UseAcceleratedPanning=0`. The cached-pan option caused persistent
 chart artifacts, and compositing caused intermittent graphics-probe failures.
 Only the inspected render node and numeric group are mapped; do not broaden access.
-The selected release is `fast-web-20261205`, using
-`deployment/compose/navigation-fast-web.yaml`. The desktop image is preserved
-from `direct-vnc-20261205`; only the web image/helper changed. Browser access now
+The selected release is now `online-20261205`, using
+`deployment/compose/navigation-online.yaml` and the existing fast-web settings.
+The owner explicitly requests normal internet access behind the upstream firewall.
+The desktop has a normal outbound Docker bridge; do not restore internal-only
+desktop networking as routine maintenance. The actual NOAA Lake Michigan catalog
+update now succeeds (195 entries). See [the download record](docs/testing/2026-12-05-chart-download.md).
+Inbound access protections and disabled marine feeds remain unchanged.
+The desktop image is preserved from `direct-vnc-20261205`; the fast-web change
+replaced only the web image/helper, and the online profile preserves both. Browser access
 uses the primary framebuffer through a private verified-TLS adapter; the parent
 helper must use `NAV_BROWSER_AUTH=plain` for full username/password handoff.
 The owner confirms pan/zoom is “Smooth again” after slow Firefox/Chrome use was

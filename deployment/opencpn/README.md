@@ -1,5 +1,12 @@
 # OpenCPN deployment and bench record
 
+Current network profile: `online-20261205` / `navigation-online.yaml`, using the
+existing fast-web settings and identical images. The desktop now has normal
+outbound internet as requested; actual Chart Downloader catalog update passes.
+No app/container restart or new inbound port was needed. See
+[download evidence](../../docs/testing/2026-12-05-chart-download.md). Older selected
+profile references below are historical where superseded by this network change.
+
 File operations update: [Finder exchange and isolated object restoration](../../docs/testing/2026-12-05-files-transfer.md)
 now pass on the existing desktop image. Parent Samba exports only `/exchange`;
 no image, live desktop, chart, display setting or marine input changed. Temporary/
