@@ -116,11 +116,16 @@ architecture decisions in `docs/decisions/`, and milestones in `docs/handoff.md`
   For Codex-generated changes use `bash scripts/commit-ai.sh -m "Message"`
   (or `-F message-file`). Both author and committer must be
   `CODEX <noreply@openai.com>`, with `AI-Generated-By: OpenAI Codex`.
+  Also include `Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`.
+  The owner approved shared attribution for existing and future collaborative
+  work in the parent and every sub-project on 2026-12-05.
 - Keep normal human Git identity intact. Never use `GITEA_EMAIL` for AI
   authorship, change Git identity globally/locally, or relabel imported work.
   For mixed work preserve the human author and disclose Codex with
   `Co-authored-by: CODEX <noreply@openai.com>`. Verify actual author, committer,
   and message after commits and before pushing.
+  Preserve the owner's GitHub-linked co-author trailer on mixed owner/AI work
+  whose original author email is unlinked. Never add it to unrelated upstream work.
 - After an authorized unit, check, review, commit, and push to this Gitea remote.
   `make sync` acts only here, requires a clean worktree, and never force-pushes.
   Preserve remote history on divergence. Read the parent's
@@ -128,3 +133,7 @@ architecture decisions in `docs/decisions/`, and milestones in `docs/handoff.md`
   connection issue. Do not disable TLS verification or store tokens in Git URLs.
   Verify the remote commit before reporting sync; if unavailable, retain the
   local commit and report synchronization pending.
+  The specifically authorized 2026-12-05 co-authorship repair changed historical
+  commit IDs while preserving files, original identities and dates. Consult
+  `docs/coauthorship-map-2026-12-05.json` before realigning older clones; never
+  merge the former history back into main or redeploy solely because IDs changed.

@@ -166,7 +166,12 @@ make sync
 ```
 
 The helper attributes author and committer to `CODEX <noreply@openai.com>` and
-adds `AI-Generated-By: OpenAI Codex`, without changing human Git configuration.
+adds `AI-Generated-By: OpenAI Codex` and
+`Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`,
+without changing human Git configuration. This credits both AI involvement and
+the owner's collaboration, following the policy for all TRAVBOAT projects.
+The authorized existing-history repair and clone/deployment cautions are in
+[operations](docs/operations.md#git-and-attribution).
 `make sync` uses standard Git and only this repository. Normal shared-daemon
 access was restored on this Mac with `codex app-server daemon restart` and
 verified for both repositories. Start with `codex --yolo` or

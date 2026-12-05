@@ -1,6 +1,32 @@
 # Navigation session handoff
 
-Updated: 2026-12-04 local / 2026-12-05 UTC.
+Updated: 2026-12-05. GitHub co-authorship repaired; navigation runtime unchanged.
+
+## GitHub co-authorship checkpoint
+
+The owner approved existing and future shared attribution in this project,
+the parent and every sub-project. All 26 navigation commits already existed
+on GitHub; the repair adds Matthew Sunderland's GitHub-linked co-author trailer
+while preserving every file tree, original author/committer identity and date.
+The reference import keeps its human author and existing CODEX co-author.
+Both Gitea and GitHub histories were verified at the rewritten checkpoint
+`1d89b65f32a2b7fdb0e29e3688ba43fee34775f5`, and GitHub recognizes the owner
+as co-author. This helper/documentation update follows that checkpoint and uses
+normal synchronization. Contribution graphs can take up to 24 hours to refresh.
+
+Both scaffold checks passed. Temporary-repository tests verified the two helpers'
+message modes, trailer deduplication, staged-only behavior, unchanged human
+configuration and operation guards. All historical trees, original messages,
+identities and dates were checked against the pre-repair history.
+
+The helper now emits CODEX author/committer, the AI disclosure and
+`Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`.
+The [operations record](operations.md#git-and-attribution) and
+[commit-ID map](coauthorship-map-2026-12-05.json) cover backups and recovery.
+Do not merge the old history into main; preserve local work before realigning
+any older clone. Deployed source IDs below still identify the actual historical
+releases. No host access, redeployment, restart or navigation test occurred.
+Continue Step 05 using the existing runtime and checklist below.
 
 ## Next-session checklist
 

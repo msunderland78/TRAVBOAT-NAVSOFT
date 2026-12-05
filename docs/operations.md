@@ -58,8 +58,30 @@ repository. GitHub synchronization is the owner's responsibility.
 After `make check`, review the diff and explicitly stage intended changes. Use
 `bash scripts/commit-ai.sh -m "Message"` for Codex-generated work and inspect
 `git log -1 --format=fuller`. The helper uses CODEX for both identities and adds
-the AI trailer, while leaving normal human Git settings unchanged. Imported
+the AI trailer plus
+`Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>`,
+while leaving normal human Git settings unchanged. Imported
 owner/upstream work retains its provenance rather than being relabeled AI work.
+
+On 2026-12-05 the owner approved co-authorship for existing and future work in
+this repository, the overall project and all other sub-projects. All 26 existing
+navigation commits gained the owner's GitHub-linked co-author trailer: 25 retain
+CODEX authorship, and the owner-supplied reference retains its original human
+author and existing CODEX co-author. The original author's unlinked email is
+preserved; the additional owner trailer supplies the GitHub association.
+Every original tree, author/committer identity and timestamp was preserved.
+The [commit-ID map](coauthorship-map-2026-12-05.json) records all replacements.
+The verified pre-repair bundle is ignored at
+`backups/coauthorship-2026-12-05/TRAVBOAT-NAVSOFT.bundle`.
+
+This specifically approved metadata repair does not authorize routine history
+rewrites. Preserve local work before realigning an old clone or make a fresh
+clone; never merge the previous history back into main. Recorded deployed
+revisions and release directories remain historical facts. Use the map to find
+their equivalent new commits; do not redeploy or change service selectors merely
+because commit IDs changed. No BOATPI5 access or runtime changes are part of
+this attribution repair. GitHub contribution counts can take up to 24 hours to
+refresh; attribution records do not create a separate AI-usage statistic.
 
 `make sync` requires a clean worktree, fetches, fast-forwards if possible, and
 pushes only this branch/repository. It never commits or force-pushes. Keep

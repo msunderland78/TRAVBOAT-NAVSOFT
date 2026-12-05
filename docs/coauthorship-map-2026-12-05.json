@@ -1,0 +1,192 @@
+{
+  "repository": "TRAVBOAT-NAVSOFT",
+  "date": "2026-12-05",
+  "old_head": "d9b59b0a10871c7a7653896b2d2549a6ef4e07bb",
+  "rewritten_head": "1d89b65f32a2b7fdb0e29e3688ba43fee34775f5",
+  "coauthor": "Co-authored-by: Matthew Sunderland <210285349+msunderland78@users.noreply.github.com>",
+  "backup": "backups/coauthorship-2026-12-05/TRAVBOAT-NAVSOFT.bundle",
+  "commits": [
+    {
+      "old": "df571763def1fcb019c95c46a283ecadb9d9152b",
+      "new": "43a8c67d2696ddb1f967764c18be966233edbb62",
+      "tree": "da17d68f2bef80d93fa8ea4157ab09130240e404",
+      "owner_coauthor_added": true,
+      "subject": "Import owner-supplied navigation deployment reference"
+    },
+    {
+      "old": "8bed8efd13349c524c185de4285fcc8bb8651325",
+      "new": "2d6553cb5d4b90365089504d40ebdd936b2b0113",
+      "tree": "f47a497f72939db5a8ef66c5ac655faf19f25b4a",
+      "owner_coauthor_added": true,
+      "subject": "Initialize navigation deployment project and parent integration context"
+    },
+    {
+      "old": "a972c4384ce29dad7d68f5c2b44f5ec0e57e6daf",
+      "new": "5632f5c58acc71b943ef4cca0ccfb4adce2015cd",
+      "tree": "e10d49e93a9d5c695bf61e0834651f773084c0eb",
+      "owner_coauthor_added": true,
+      "subject": "Record verified navigation initialization checkpoint"
+    },
+    {
+      "old": "20b3a9f63823ee81045baf7e20c49d0628c9733e",
+      "new": "b5b066e1d478c74f684f0125283595cb152e7dc6",
+      "tree": "01586d3d6edba84765353cb62bfbff8b269d0316",
+      "owner_coauthor_added": true,
+      "subject": "Record verified Git access through direct Codex CLI"
+    },
+    {
+      "old": "7064d742b9bbc38eba42181261e07facca771095",
+      "new": "05ad5f78086221d5456e25bc8678011a196335d2",
+      "tree": "359849d9b9aa4ddbf93e6fd8edc5096f63a0d18b",
+      "owner_coauthor_added": true,
+      "subject": "Record restored Git access through the shared Codex daemon"
+    },
+    {
+      "old": "34fe6637d84c33bedfbd73d8b6c8d6a23b57c173",
+      "new": "15fcf47c444f8efd0d59daaef39be06db4613dc1",
+      "tree": "ed60236f844f624f232a8d76c2e99c6272a8fddd",
+      "owner_coauthor_added": true,
+      "subject": "Plan persistent navigation desktops and deployment acceptance"
+    },
+    {
+      "old": "7209dca3ef9c0da669c564b8f24e89b9081d7fec",
+      "new": "456f9c4c62ef36cce31bd4eb3cfef3f5b503d6ec",
+      "tree": "e6fdf48a65b09f3590de010d6cb4a045c9a83f6f",
+      "owner_coauthor_added": true,
+      "subject": "Add software-first BOATPI5 implementation and validation workbook"
+    },
+    {
+      "old": "67719520f7dd40f1160ff716ac0b8e8587704da6",
+      "new": "aed4a6b2a2e930cf2fc684c4430bc287e037ce16",
+      "tree": "7103aa42d434abaac3d9e268fa2e2f933568930d",
+      "owner_coauthor_added": true,
+      "subject": "Add isolated ARM64 desktop proof and Mac VNC workflow"
+    },
+    {
+      "old": "0db9c8cefcf07090d7d00951d99f0e1cba21d222",
+      "new": "6cfe9b47ad9eec51059880de1558277b7cc2a516",
+      "tree": "75b9f299df75aaf16eb1310687a8c34692c2d77e",
+      "owner_coauthor_added": true,
+      "subject": "Use the packaged TigerVNC shared-session options"
+    },
+    {
+      "old": "f4bde12dd707e73b08363a3c0e71e81ed31d4173",
+      "new": "b0e96447d6cbfc472e817cc03371f831222dd7cf",
+      "tree": "f79298f3ec139f7e0712887f78ce763a98b3cfba",
+      "owner_coauthor_added": true,
+      "subject": "Forward private desktop sockets over SSH on the isolated bridge"
+    },
+    {
+      "old": "00f21adf8c09dc7871102253633dd2ebb3dd1ce6",
+      "new": "a01d7f4134febacb5467869deb1377683f8bc69c",
+      "tree": "a09a4a145bf027e7d81222c2a6488ead6660e8c6",
+      "owner_coauthor_added": true,
+      "subject": "Avoid VNC authentication failures in browser health checks"
+    },
+    {
+      "old": "2f924b8fd00ed6c505b9b098deefd1c0927c08d0",
+      "new": "833839b5a562cf58d9fb1817bdd2a980328cc6ec",
+      "tree": "a9a1e6db1222d2887f85dd25a27655e471161f31",
+      "owner_coauthor_added": true,
+      "subject": "Record BOATPI5 desktop proof, failures, and Mac acceptance handoff"
+    },
+    {
+      "old": "1b5f19f834f144b118f88ab0b9219c433c65469e",
+      "new": "a73ae9d6e0934fbb8ffd143d9c6472e994895b41",
+      "tree": "aebf404a6427be380aa0d76759b651ef386bbc87",
+      "owner_coauthor_added": true,
+      "subject": "Record Mac client feedback and prepare OpenCPN chart fixtures"
+    },
+    {
+      "old": "9891c28cbe40151270f59fae10f30dcb065ac1a9",
+      "new": "a5dc40d208a1602662f232705957a5a47a84bb20",
+      "tree": "2dbc5c97383a7403ef8dc99ed4f3d78d802180ea",
+      "owner_coauthor_added": true,
+      "subject": "Record qtVlm ARM64 artifact inspection and open packaging terms"
+    },
+    {
+      "old": "c47c6410fc657b27097e065a114675e91ddfd279",
+      "new": "405b1b8a48eaef5fb221c255f621569be97f3168",
+      "tree": "9bb77fcd906bb1336c6924612c5b5aec44179288",
+      "owner_coauthor_added": true,
+      "subject": "Add isolated OpenCPN bench after Mac session continuity test"
+    },
+    {
+      "old": "3d954bd41bf695784d5166f9433c6bdc5109673d",
+      "new": "e3017f4285ace6d9d443fd89f8ca182111d35224",
+      "tree": "f6543c72cf086d5297384a60b578b8a523a107ff",
+      "owner_coauthor_added": true,
+      "subject": "Add Ubuntu 24.04 OpenCPN comparison after startup stall"
+    },
+    {
+      "old": "f866984db094c051a66a1b853113128946b76250",
+      "new": "5a367055a7733f6648925d57970472e806338c1e",
+      "tree": "5484135b41053a233130a6215e642fee5fc9beb9",
+      "owner_coauthor_added": true,
+      "subject": "Record OpenCPN chart rendering and persistent restart bench"
+    },
+    {
+      "old": "af1909e0fa769e80f9656729c398012d4e7312b3",
+      "new": "56dda676683976c527b75168de9ca79929f31b34",
+      "tree": "f57f42623744fbfcdfadc083fb48e34f05a064c3",
+      "owner_coauthor_added": true,
+      "subject": "Record degraded chart interaction and software graphics comparisons"
+    },
+    {
+      "old": "f87a250ec42667e0d12e9720bb638887a1468d7b",
+      "new": "899b675b5c2bc1735a3154458395c75acb093c2e",
+      "tree": "6c9611c15e8cca153fe00fd8ab348fed51306835",
+      "owner_coauthor_added": true,
+      "subject": "Add isolated V3D desktop comparison with pinned upstream TigerVNC"
+    },
+    {
+      "old": "43596c7a1a2cbe3a3a7eb467e91476ac64f04ef0",
+      "new": "718bb49463279e9a835542840e72d556c299f665",
+      "tree": "c1c48d9f4ea11615f2d90c0c4a13b510cd9a0df9",
+      "owner_coauthor_added": true,
+      "subject": "Resolve inherited Compose file from the explicit project root"
+    },
+    {
+      "old": "afb540301ae887863b1145aac6ef79502fa10194",
+      "new": "da0dd29293c704c8502a721397baaa8d0d324c48",
+      "tree": "515258aada07b6ff40bc659b93f8c617d32025aa",
+      "owner_coauthor_added": true,
+      "subject": "Keep GPU build contexts rooted at the navigation release"
+    },
+    {
+      "old": "2f96d76f19c5c5408ca10476118f64b71c4989bd",
+      "new": "759035aa3349a11e160fb4c93ee652560fc06250",
+      "tree": "94835a7a0db131e10eb1b4bb01c789de79005e25",
+      "owner_coauthor_added": true,
+      "subject": "Require actual V3D rendering and disable conflicting window compositing"
+    },
+    {
+      "old": "a2b1dde5540fb5d3a3cb7bf93edfafb6588c8da5",
+      "new": "5f1cf2c7d33d6a1975a8a4738755e315b674c75f",
+      "tree": "d7722f242b66b8ffe9a612431c9b1755f82ceb5d",
+      "owner_coauthor_added": true,
+      "subject": "Keep V3D charts correct by disabling cached accelerated panning"
+    },
+    {
+      "old": "0b09706eede419724549704d0a0ec61b7d8ce02c",
+      "new": "6dc5529f1bd4a6da8da9c191c0321e6fc9d4d60f",
+      "tree": "b052b587eec01c8018e35cd7ae547b80ba2254a6",
+      "owner_coauthor_added": true,
+      "subject": "Record selected V3D bench, corrected chart rendering and acceptance limits"
+    },
+    {
+      "old": "7620cd4eda165c000f02a281005863c1798ba55b",
+      "new": "f8fb4f8c0b83f739739ab87cc5457e4a4f5f8073",
+      "tree": "d5c405e480ab68768b74c76eb17bd97b2dd0b7ae",
+      "owner_coauthor_added": true,
+      "subject": "Record owner-confirmed V3D improvement in TigerVNC and Firefox"
+    },
+    {
+      "old": "d9b59b0a10871c7a7653896b2d2549a6ef4e07bb",
+      "new": "1d89b65f32a2b7fdb0e29e3688ba43fee34775f5",
+      "tree": "e30d10f0c08ab8cfa727c332684dd6bc2a9bb817",
+      "owner_coauthor_added": true,
+      "subject": "Save navigation session context and next-day route test handoff"
+    }
+  ]
+}
