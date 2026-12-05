@@ -14,10 +14,13 @@ See [the tested correction](docs/testing/2026-12-05-chart-download.md).
 
 Dense ENC soundings are restored after removing an incorrectly registered chart
 cache folder. Quilting is enabled and detailed harbor-chart selection on zoom
-passes. All six installed ENC downloader catalogs now share
+passes. All seven installed ENC downloader catalogs now share
 `/home/ubuntu/Charts/ENC/Shared`, with one active copy of each chart ID and its
-complete updates/companion files. See the [shared-library record](docs/testing/2026-12-05-enc-library.md)
-and [chart display record](docs/testing/2026-12-05-enc-soundings.md).
+complete updates/companion files. New predefined NOAA ENC catalogs now default
+directly to that folder, including Region 3 and Maine, without adding a catalog
+suffix. See the [default-folder fix](docs/testing/2026-12-05-enc-defaults.md),
+[shared-library record](docs/testing/2026-12-05-enc-library.md) and
+[chart display record](docs/testing/2026-12-05-enc-soundings.md).
 
 ## Open OpenCPN
 

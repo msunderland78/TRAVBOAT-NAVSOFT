@@ -1,5 +1,9 @@
 # Shared ENC download library
 
+This records the initial six-catalog consolidation. The subsequent
+[default-folder correction and Region 4 merge](2026-12-05-enc-defaults.md)
+supersede the manual new-catalog destination advice below.
+
 ## Result and scope
 
 The owner requested one download folder to avoid duplicate chart files from

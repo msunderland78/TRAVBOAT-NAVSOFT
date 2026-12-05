@@ -1,5 +1,36 @@
 # Navigation session handoff
 
+## Current ENC catalog defaults checkpoint
+
+The owner found that selecting Shared in Add Catalog still appended
+`US_REGION03`. Region 4 had consequently downloaded into `Shared/US_REGION04`,
+with 451 cells: 348 complete identical duplicates and 103 new cells. This is now
+corrected. Seven configured catalogs point directly at Shared; it contains 1,532
+unique complete cell sets and no active duplicate IDs. Normal chart scan passes;
+all 1,496 previously indexed IDs remain and no nested Region 4 paths remain in
+the index. Thirty-six stored base files were already unindexed before this merge
+and are retained for follow-up. Original routes/marks/tracks and bench charts match.
+
+Installed the plugin's per-user source-list override at
+`~/.opencpn/chartdldr_pi-chart_sources.xml`, generated from this image's packaged
+source list. Its 65 NOAA ENC choices and standard USACE ENC now propose Shared
+directly. Actual Region 3 and Maine dialogs confirm this without selecting a
+different directory; 31 unrelated/provider/overlay definitions are unchanged.
+This is persistent HOME data, with no package/image/service replacement.
+Regenerate/review the override on an OpenCPN/source-list upgrade using
+`scripts/shared-enc-catalogs.py`; the complete override otherwise shadows new
+packaged catalog definitions. Do not restore the earlier suffix workaround.
+
+Host rollback is `config/enc-defaults-before-20261205/`, including the original
+Region 4 folder and settings/index/status manifests. Private evidence is
+`local/validation/2026-12-05-region4/`. See the
+[defaults/migration record](testing/2026-12-05-enc-defaults.md). The owner enabled
+the top menu bar; `ShowMenuBar=1` is retained. Graphics, disabled inputs and
+container identity/start time remain unchanged; the desktop is healthy. Region 3
+and Maine were inspected as prospective catalogs, not added/bulk-downloaded by
+the agent. RNC receipt/extraction and qtVlm remain pending/deferred as before.
+Earlier checkpoints below are historical where superseded here.
+
 ## Current shared ENC library checkpoint
 
 The owner authorized consolidating all downloads into one folder. All six existing
@@ -26,8 +57,8 @@ identities/start times are unchanged, and both containers are healthy.
 Raw evidence is `local/validation/2026-12-05-enc-library/`; see the
 [consolidation record](testing/2026-12-05-enc-library.md) and
 [operator instructions](opencpn-file-management.md#enc-chart-selection-and-overlapping-catalogs).
-For newly added catalogs, explicitly choose the shared destination: plugin defaults
-still propose separate catalog folders. The RNC download/import remains pending.
+The later default-folder override above supersedes the initial manual folder
+selection advice. The RNC download/import remains pending.
 Earlier checkpoints below describe historical state where superseded here.
 
 ## Current ENC display checkpoint

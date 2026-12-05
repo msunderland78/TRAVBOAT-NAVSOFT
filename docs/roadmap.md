@@ -7,10 +7,13 @@ chart quilting after removing an accidentally registered cache directory. Follow
 up the unexpected app exit during full index rebuild before treating bulk import
 as accepted. The subsequent [shared ENC library](testing/2026-12-05-enc-library.md)
 consolidation and normal chart scan passed: six catalogs use one destination,
-complete files and all previously indexed IDs are retained. Thirty-one stored
-base files failed initialization and were also unindexed before migration;
-investigate those separately. Preserve different-scale geographic overlap and
-choose the Shared destination explicitly when adding catalogs.
+complete files and all previously indexed IDs are retained. The subsequent
+[default-folder correction](testing/2026-12-05-enc-defaults.md) now makes NOAA
+ENC additions use Shared automatically and consolidates Region 4. There are
+1,532 unique cell sets and 1,496 indexed IDs; the 36 unindexed base files were
+already unindexed before that merge and need separate investigation. Preserve
+different-scale geographic overlap; regenerate/review the private source-list
+override on OpenCPN upgrades so new upstream catalog definitions are not hidden.
 
 Prepare/import the owner's legacy NOAA RNC collection. The Finder destination
 and registered extracted-chart directory are ready; the approximately 5.7 GB

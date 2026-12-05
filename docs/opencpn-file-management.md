@@ -124,10 +124,10 @@ or its `SENC` directory: these contain application state/generated cache data.
 That mistaken registration was removed after cached charts interfered with
 soundings; see the [repair record](testing/2026-12-05-enc-soundings.md).
 
-All six installed ENC catalogs now download into **`/home/ubuntu/Charts/ENC/Shared`**:
-Lake Michigan, Michigan, Virginia, Maryland, USACE inland and Great Lakes. The
+All seven installed ENC catalogs now download into **`/home/ubuntu/Charts/ENC/Shared`**:
+Lake Michigan, Michigan, Virginia, Maryland, USACE inland, Great Lakes and Region 4. The
 shared library has one active directory per chart ID, including its complete
-edition/update chain and companion files. All 1,429 unique cell sets were retained;
+edition/update chain and companion files. All 1,532 unique cell sets were retained;
 repeated copies were byte-identical. The raster library stays in its separate
 Finder folder described above.
 
@@ -138,18 +138,29 @@ after consolidation. A deliberate manual selection can still redownload a chart
 to the same destination. This does not prevent downloading distinct harbor and
 regional chart IDs whose footprints overlap; those supply different detail.
 
-When adding another ENC catalog, set its **Chart Directory** to the exact shared
-path above before downloading. The stock plugin still proposes a catalog-specific
-folder for a newly added source; changing existing sources does not change that
-default. Register only the Shared library under Chart Files, alongside the RNC
-Charts folder. Do not register the broad HOME, Charts parent, or application cache.
+When adding another predefined **NOAA ENC** catalog, select the desired state,
+region or Coast Guard district normally. Its **Proposed chart installation
+directory** now defaults directly to the shared path above, without a `US_REGIONxx`
+or state suffix. Region 3 and Maine were verified in the actual Add Catalog dialog.
+Click OK, update the catalog and download its New/Updated charts. No directory
+override is needed for those sources. Custom sources, other providers/formats and
+USACE overlays retain their own defaults; check their proposed destination.
+
+This behavior comes from a persistent per-user source-list override, covering
+65 NOAA ENC choices plus the standard USACE ENC catalog. Simply changing the
+plugin's base folder did not prevent suffixes. On an OpenCPN upgrade, regenerate
+the override from the new packaged definitions as described in the
+[maintenance record](testing/2026-12-05-enc-defaults.md#maintaining-the-override).
+Register only Shared under Chart Files, alongside the RNC Charts folder. Do not
+register the broad HOME, Charts parent, or application cache.
 
 Old folders are retained outside chart scan roots in the protected host rollback
 directory `config/enc-library-before-20261205/`. Original read-only bench charts
 remain untouched but are no longer separately indexed. The
 [migration record](testing/2026-12-05-enc-library.md) describes verification and
-rollback. The index includes every previously indexed chart; 31 stored base files
-that were already unindexed still fail initialization and need separate review.
+rollback. Region 4 has a separate rollback under `config/enc-defaults-before-20261205/`.
+The index includes every previously indexed chart; after the owner's Region 4
+download, 36 retained base files were already unindexed and need separate review.
 
 ### Keyed-SSH helper — retained fallback
 
