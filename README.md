@@ -4,9 +4,11 @@ Deployment and integration of **OpenCPN** and **qtVlm** on **BOATPI5**, as the
 navigation application within the larger **TRAVBOAT-OVERALL** boat system.
 Both applications remain in scope.
 
-**Status: repository scaffold.** Deployment configuration, application versions,
-chart sources, and remote desktop software have not been selected or installed
-by this project. The existing deployment guide is retained for the next phase.
+**Status: design plan ready; deployment not started.** The
+[deployment and acceptance plan](docs/deployment-plan.md) recommends separate
+persistent desktops for OpenCPN and qtVlm, native VNC with browser fallback, and
+an optional RDP gateway to validate against the same session. These are proposed choices;
+packages, graphics, clients, and hardware have not been tested on BOATPI5.
 
 | Item | Established context |
 | --- | --- |
@@ -43,6 +45,13 @@ and knowledge collection. Electrical Node-RED remains on the Cerbo GX MK3 under
 A desktop display exposed through a browser still needs its own access and
 session design; the portal route is a proposal, not a running web application.
 
+The owner already has dedicated hardware for Tailscale and Cisco DMVPN outside
+BOATPI5. Navigation will use that routed access; no Pi VPN service is proposed.
+The plan covers persistent local charts/state, network and optional USB input,
+native qtVlm mobile use, and later host-managed SMB/NFS storage. The Gemini
+reference is research input, not the selected architecture. See the
+[proposed decision](docs/decisions/0001-navigation-desktop-containers.md).
+
 ## Overall project references
 
 The actual local parent directory is `TRAVCTY-BOAT`, two levels above this
@@ -73,6 +82,7 @@ deployment/
   opencpn/                   Future OpenCPN packaging/install assets
   qtVlm/                     Future qtVlm packaging/install assets
 docs/
+  deployment-plan.md         Researched design, phases, and acceptance matrix
   handoff.md                 Current state and next work
   integration.md             Navigation inputs, outputs, and ownership
   roadmap.md                 Deployment phases and unresolved choices
@@ -96,8 +106,9 @@ make bootstrap    # Create missing ignored local directories only
 make check        # Check repository boundary, documentation links, and exclusions
 ```
 
-Review [the supplied guide](<Deploy OpenCPN on Ubuntu Webtop.txt>) when deployment
-work starts. Its Webtop/RDP/VNC examples are research inputs, not approved
+Start deployment work from the [reviewed plan](docs/deployment-plan.md).
+[The supplied guide](<Deploy OpenCPN on Ubuntu Webtop.txt>) remains a Gemini
+reference. Its Webtop/RDP/VNC examples are research inputs, not approved
 configuration. Verify current Ubuntu/ARM64 support, licensing, persistence,
 graphics, authentication, and session behavior before adapting them. The
 [roadmap](docs/roadmap.md) includes this review and both navigation applications.

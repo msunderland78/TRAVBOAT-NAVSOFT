@@ -1,0 +1,46 @@
+# ADR 0001 — separate persistent navigation desktops
+
+- Status: proposed; implementation and acceptance pending
+- Date: 2026-12-04
+
+## Context
+
+The owner requests a researched plan for containerized OpenCPN and qtVlm on
+BOATPI5, with native remote desktop access and browser fallback, persistent
+charts/state, network or optional USB inputs, and future SMB/NFS integration.
+Existing Tailscale and Cisco DMVPN hardware outside BOATPI5 supplies VPN access.
+The owner explicitly requested no implementation in this phase.
+
+## Options and evidence
+
+The [deployment plan](../deployment-plan.md) compares Xfce/TigerVNC/noVNC with
+optional xrdp, Webtop/Selkies, xrdp/Guacamole, a combined application container,
+and host-native desktops. It records current upstream sources, candidate ARM64
+packages, qtVlm packaging/license uncertainty, and the required tests.
+
+Webtop's current browser transport does not establish shared native RDP access.
+Two app containers allow different userspace/dependencies and independent
+updates; their resource overhead remains to be measured on BOATPI5.
+
+## Proposed decision
+
+Prototype separate persistent desktop containers, one application/profile each,
+with native VNC and noVNC attached to the same display. Evaluate a fixed-target
+xrdp VNC gateway for RDP without creating a second session. Share only permitted
+chart source files and explicit exports; keep mutable application state separate.
+
+Prefer shared network acquisition. Direct USB access is optional and has a
+single owner. Keep active voyage data local; host-managed SMB/NFS is a later
+extension. VPN, host storage/network, web entry, and shared Signal K coordination
+remain parent responsibilities. No new VPN service is proposed on BOATPI5.
+
+## Consequences and validation
+
+We own the desktop-image maintenance and must prove session continuity,
+authentication, ARM64 compatibility, graphics performance, offline startup,
+persistence, feed correctness/staleness, restore and rollback. A browser is an
+alternative access path, not a redundant navigation computer.
+
+Adopt a different transport/base only with recorded evidence from the plan's
+acceptance gates. Keep this ADR proposed until implementation direction is
+accepted; do not treat the plan or its example settings as deployment authority.

@@ -8,3 +8,6 @@ The parent has already accepted independent repositories, Cerbo-hosted electrica
 Node-RED, and shared Signal K responsibilities. This scaffold applies those
 boundaries without selecting a navigation runtime, container, or display protocol.
 Record shared infrastructure decisions in the parent repository.
+
+- [ADR 0001 — separate persistent navigation desktops](0001-navigation-desktop-containers.md):
+  proposed after research; implementation and acceptance remain pending.

@@ -3,6 +3,11 @@
 Status: inherited requirements and planned interfaces. No service or data feed
 has been connected by this repository.
 
+The [deployment plan](deployment-plan.md) now proposes separate persistent
+navigation desktops with native VNC, noVNC browser fallback, and an optional
+xrdp gateway to validate against the same display. See the
+[proposed ADR](decisions/0001-navigation-desktop-containers.md); no runtime is installed.
+
 The [overall architecture](../../../docs/architecture.md),
 [integration conventions](../../../docs/integration.md), and
 [accepted ADRs](../../../docs/decisions/0001-repository-boundaries.md) define the
@@ -50,6 +55,17 @@ Test touch/keyboard/remote interaction and simultaneous sessions explicitly.
 Keep onboard use independent of WAN and keep data acquisition running when a
 viewer closes or disconnects. Coordinate WAN access with the existing network
 design before exposing ports.
+
+The owner supplies Tailscale and Cisco DMVPN on dedicated hardware outside
+BOATPI5. Navigation uses the Pi's actual private address through those gateways;
+it does not add a VPN container. The parent owns route/firewall validation and
+HTTPS entry. Native qtVlm on iPhone/iPad is a separate application/data-consumer
+workflow, with its own state and chart entitlements, rather than a shared desktop.
+
+Keep active navigation state and essential charts local initially. Future
+SMB/NFS mounts or exports belong to the parent host/storage layer; containers
+receive scoped directories. Network-share loss must not silently substitute an
+empty directory or remove the only copy of needed offline charts.
 
 ## Operations contract to complete
 

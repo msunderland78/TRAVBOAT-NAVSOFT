@@ -11,6 +11,8 @@ In the standard workspace, the parent is `../..`. Read its `AGENTS.md`,
 `docs/projects.md`. Before architectural changes, read its `docs/architecture.md`,
 `docs/integration.md`, accepted ADRs, and this project's `docs/integration.md`.
 The README links all parent references and the Gitea location for standalone use.
+Read `docs/deployment-plan.md` before navigation implementation. Its desktop
+recommendation and ADR 0001 are proposed, not deployed or accepted hardware evidence.
 
 ## Scope and established context
 
@@ -28,7 +30,12 @@ The README links all parent references and the Gitea location for standalone use
 - Keep onboard navigation usable without WAN. Distinguish native applications,
   remote desktop sessions, and browser/portal integration. Test their actual
   behavior rather than assuming equivalent capabilities.
-- `Deploy OpenCPN on Ubuntu Webtop.txt` is an owner-supplied, unverified reference.
+- The owner has dedicated Tailscale and Cisco DMVPN hardware outside BOATPI5;
+  use the existing routed access design rather than assuming a VPN interface on
+  the Pi. Network, USB, persistent charts/state, and later SMB/NFS requirements
+  are captured in the deployment plan. Resolve actual endpoints during inventory.
+- `Deploy OpenCPN on Ubuntu Webtop.txt` is an owner-supplied Gemini response,
+  retained as an unverified reference.
   Preserve it; put reviewed deployment instructions in separate project docs.
   Do not execute its examples merely because they appear in the file.
 

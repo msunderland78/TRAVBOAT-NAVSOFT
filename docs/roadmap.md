@@ -9,17 +9,23 @@
 
 ## Next: review and inventory
 
-1. Review `Deploy OpenCPN on Ubuntu Webtop.txt` against current primary sources.
-   Verify Webtop and OpenCPN ARM64 availability, relevant Ubuntu userspace,
-   graphics needs, persistence, startup behavior, and browser/RDP/VNC sessions.
-   Treat the file's sample credentials, ports, permissions, and commands as
-   unverified examples. Record corrected instructions separately.
+- [x] Review the Gemini reference and research current desktop/application options.
+- [x] Write the [deployment and acceptance plan](deployment-plan.md), including
+  two-container recommendation, shared sessions, existing external VPNs, network
+  and USB inputs, local persistence, qtVlm mobile, and later SMB/NFS.
+- [x] Record the recommendation in a [proposed ADR](decisions/0001-navigation-desktop-containers.md).
+
+1. Review the proposed direction, then use the plan's phased gates when the
+   owner requests implementation. No deployment was authorized in the research phase.
 2. Inspect BOATPI5 over the existing SSH key connection. Record OS/kernel/ARM64,
    Docker/Compose versions, existing services, storage, graphics/serial devices,
    resource headroom, and management access without changing the host baseline.
-3. Verify qtVlm's ARM64 installation path and license/redistribution terms.
-4. Select a small initial deployment and record its evidence and tradeoffs in
-   an ADR. Coordinate any shared host/network change with the parent repository.
+3. Prove one persistent desktop on Mac/iPad with native and browser access;
+   evaluate RDP access to that same display before adopting it.
+4. Validate candidate ARM64 packages, qtVlm's version/dependencies and applicable
+   license/redistribution terms; freeze versions only after the plan's gates pass.
+   Coordinate shared host/network work with the parent and update the ADR status
+   when a choice is accepted.
 
 ## Application proofs and integration
 

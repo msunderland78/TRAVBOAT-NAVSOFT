@@ -2,6 +2,28 @@
 
 Updated: 2026-12-04.
 
+## Design planning checkpoint
+
+The owner clarified that the Webtop reference is a Google Gemini response and
+requested research and a detailed future implementation plan only. The completed
+[deployment plan](deployment-plan.md) proposes separate persistent ARM64 desktops,
+VNC/noVNC sharing one session per app, and an optional xrdp VNC gateway. It compares
+Webtop/Selkies and other alternatives, records current package evidence, and
+defines phased implementation, acceptance tests, backup/rollback, network/USB
+data handling, native qtVlm mobile use, and later SMB/NFS storage.
+
+The owner already provides Tailscale and Cisco DMVPN on dedicated hardware outside
+BOATPI5. No VPN service on the Pi is proposed. This context is recorded in the
+parent separately. [ADR 0001](decisions/0001-navigation-desktop-containers.md) is
+proposed. Its recommendations have not been deployed or tested on the Pi.
+
+OpenCPN 5.14.2 ARM64 packages were found in the Ubuntu 24.04/26.04 PPA indexes.
+qtVlm lists a 6.0.1 Bookworm/Pi 5 64-bit archive on one download page while another
+still lists 5.12.28; the downloaded manual identifies version 6.0.0. The plan
+records this discrepancy and packaging/license, graphics, and client validation
+gates. No navigation binaries were executed and BOATPI5 was not contacted. The
+original Gemini file remains unchanged; downloaded reference material is not committed.
+
 ## Current state
 
 `TRAVBOAT-NAVSOFT` is initialized as an independent repository on `main` at
@@ -17,8 +39,7 @@ are updated separately in `TRAVBOAT-OVERALL`.
 
 The owner-supplied `Deploy OpenCPN on Ubuntu Webtop.txt` is unchanged. Its source
 provenance is separate from the Codex-authored scaffold. It is an unverified
-reference reserved for the next deployment phase, not an accepted installation
-procedure.
+reference evaluated by the deployment plan, not an accepted installation procedure.
 
 BOATPI5's Raspberry Pi 5, 16 GB RAM, Ubuntu Server 26.04, configured Docker and
 Compose, and existing workstation SSH public-key access are owner-reported.
@@ -71,9 +92,9 @@ the parent's shared Git guidance. No BOATPI5 access or changes were part of this
 
 ## Next useful work
 
-Review the supplied guide against current upstream documentation, inspect
-BOATPI5 over the existing SSH key connection, and choose a small reproducible
-deployment step. Retain both OpenCPN and qtVlm in scope. Resolve ARM64 packaging,
-graphics, display/session behavior, persistence, chart licenses, and access
-requirements using the [roadmap](roadmap.md) before adding runnable deployment
-assets. Shared Signal K and portal integration stay coordinated by the parent.
+When the owner requests implementation, follow the [plan](deployment-plan.md):
+begin with read-only BOATPI5 inventory and a single-desktop access proof, then
+validate each application's packages and persistent data. Retain both OpenCPN
+and qtVlm, and use the acceptance matrix before declaring a deployment ready.
+Open decisions remain in the [roadmap](roadmap.md). Shared Signal K, VPN routing,
+host mounts, and portal integration stay coordinated by the parent.
