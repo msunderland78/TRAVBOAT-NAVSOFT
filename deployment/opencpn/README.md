@@ -269,6 +269,13 @@ probes with it off. Health additionally requires the actual V3D renderer in the
 latest OpenCPN startup log. Chart correctness, access and persistence must still
 be tested for each selected image.
 Use separate HOME/access paths for the comparison and retain the software stack.
+For a cloned GPU profile, set `OpenGL=1`, `SmoothPanZoom=1`, `OpenGLExpert=1`
+and `UseAcceleratedPanning=0` while the application is stopped. New GPU profiles
+receive these defaults. The cached accelerated-pan path produced persistent
+fading/ghosting of soundings during repeated drags; disabling that optimization
+removed the defect in the repeated workload while retaining actual V3D OpenGL.
+The expert setting is required because OpenCPN otherwise re-enables the cache
+automatically. Do not enable that optimization without a new correctness test.
 
 [Dockerfile.v3d](Dockerfile.v3d) extends the retained local OpenCPN image; require
 its ID to match `sha256:a7ec49622ddb201560125e380287ef1a2419c840f530357817007008ede79646`

@@ -15,6 +15,8 @@ try:
         stream.write(f"""[Settings]
 OpenGL={opengl}
 SmoothPanZoom={opengl}
+OpenGLExpert={opengl}
+UseAcceleratedPanning=0
 ShowStatusBar=1
 [Settings/NMEADataSource]
 DataConnections=
