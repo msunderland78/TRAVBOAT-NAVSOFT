@@ -117,7 +117,9 @@ make sync
 
 The helper attributes author and committer to `CODEX <noreply@openai.com>` and
 adds `AI-Generated-By: OpenAI Codex`, without changing human Git configuration.
-`make sync` uses standard Git and only this repository; the documented
-workstation connection issue may still require the verified HTTPS fallback.
+`make sync` uses standard Git and only this repository. On this Mac, start Codex
+with `codex --no-daemon` or `codex --no-daemon resume`; normal authenticated Git
+access was verified in that mode. See operations for protected credential handling
+and the remaining shared-daemon connection issue.
 Chart/software licenses remain separate; no license for this scaffold has been
 selected, and third-party binaries or chart data are not vendored here.

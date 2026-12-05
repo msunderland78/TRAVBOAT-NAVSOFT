@@ -41,11 +41,22 @@ the next session. Generated commits have CODEX author/committer identity and the
 AI trailer. The unchanged supplied reference was imported separately, retaining
 the owner's author identity with CODEX as committer and a co-author disclosure.
 
-Synchronization used the parent's documented smart-HTTP fallback through macOS
+Initial synchronization used the parent's documented smart-HTTP fallback through macOS
 curl with TLS verification enabled, expected-old-SHA checks, successful server
-unpack/ref status, and Gitea API verification. Standard Git still encounters the
-known pre-TLS connection problem, so routine `make sync` remains subject to that
-limitation. See [operations](operations.md) and the parent Git note.
+unpack/ref status, and Gitea API verification.
+
+A later 2026-12-04 retest succeeded after starting `codex --no-daemon resume`
+inside VS Code. Normal authenticated Git ref checks, fetches, and push dry-runs
+passed for both repositories with TLS verification enabled. A temporary askpass
+helper read only the existing Gitea token without exposing or persisting it.
+The command process now runs directly under VS Code instead of the old shared
+daemon. CLI/VS Code restarts alone had left that daemon running.
+
+Use direct CLI mode on this workstation for ongoing work and future children.
+The shared daemon's network behavior remains undiagnosed; no claim is made that
+its permissions were repaired. `make sync` uses normal Git and requires protected
+authentication separately from `GLOBAL.env`. See [operations](operations.md) and
+the parent's shared Git guidance. No BOATPI5 access or changes were part of this retest.
 
 ## Next useful work
 

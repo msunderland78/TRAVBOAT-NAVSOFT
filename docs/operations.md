@@ -57,12 +57,26 @@ committer fields. No dedicated bot credential was supplied.
 
 ## Known workstation transport issue
 
-Standard Git failed before TLS while checking the new remote on 2026-12-04.
-macOS `/usr/bin/curl` reached the Gitea API with certificate verification enabled.
-This matches the parent's [documented connection issue and fallback](../../../docs/operations/git-and-secrets.md#known-workstation-connection-issue).
-Read that note before troubleshooting; do not infer a CA or token failure.
+**Working mode verified on 2026-12-04:** start from this repository in VS Code's
+terminal with `codex --no-daemon`, or `codex --no-daemon resume` to continue a
+conversation. Normal authenticated `ls-remote`, fetch, and push dry-runs then
+succeeded for both navigation and the overall repository, with TLS verification
+enabled. The temporary askpass helper read only `GITEA_TOKEN` as data and used
+username `sundema`, without exposing the token or persisting it in Git settings.
 
-The documented smart-HTTP fallback must preserve history, guard the old remote
+Git does not automatically read `GLOBAL.env`. Supply credentials through a
+trusted helper or a temporary askpass helper for unattended `make sync`.
+
+The previous shared Codex daemon failed before TLS with `No route to host` while
+the owner's Terminal and macOS curl reached Gitea. That background service
+survived CLI/VS Code restarts. Direct CLI mode produced a fresh process ancestry
+and working Git; the daemon's underlying permission/filter issue remains
+undiagnosed. No global Codex configuration change was made. The parent's
+[shared startup/authentication guidance](../../../docs/operations/git-and-secrets.md#known-workstation-connection-issue)
+applies to all sub-projects on this workstation. Use that guide before diagnosing
+a recurrence; do not infer a CA or token failure.
+
+The historical smart-HTTP fallback must preserve history, guard the old remote
 SHA, require successful unpack/ref status, and confirm the resulting commit via
 Gitea. Use this repository's endpoints, not the parent's. `make sync` does not
 implement that temporary fallback. If sync fails, keep the local commit and
