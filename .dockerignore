@@ -3,12 +3,16 @@
 !deployment/
 !deployment/desktop/
 !deployment/desktop/start-desktop.sh
+!deployment/desktop/desktop-health.sh
 !deployment/opencpn/
 !deployment/opencpn/Dockerfile
+!deployment/opencpn/Dockerfile.noble
 !deployment/opencpn/opencpn-archive.asc
 !deployment/opencpn/opencpn.sources
+!deployment/opencpn/opencpn-noble.sources
 !deployment/opencpn/apt-preferences
 !deployment/opencpn/package-selection.json
+!deployment/opencpn/package-selection-noble.json
 !deployment/opencpn/check-packages.py
 !deployment/opencpn/start-opencpn.sh
 !deployment/opencpn/stop-navigation-app

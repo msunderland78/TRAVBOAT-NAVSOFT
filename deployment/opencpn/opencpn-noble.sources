@@ -1,0 +1,6 @@
+Types: deb
+URIs: https://ppa.launchpadcontent.net/opencpn/opencpn/ubuntu/
+Suites: noble
+Components: main
+Architectures: arm64
+Signed-By: /usr/share/keyrings/opencpn-archive.asc

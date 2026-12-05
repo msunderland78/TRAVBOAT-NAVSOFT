@@ -1,0 +1,44 @@
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+ENV LANG=C.UTF-8 HOME=/home/ubuntu
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    python3=3.12.3-0ubuntu2.1 \
+    tini=0.19.0-1 \
+    ca-certificates=20261130ubuntu0.24.04.1 \
+    tigervnc-standalone-server=1.13.1+dfsg-2build2 \
+    tigervnc-tools=1.13.1+dfsg-2build2 \
+    xfce4-session=4.18.3-1build2 \
+    xfwm4=4.18.0-1build3 \
+    xfce4-panel=4.18.4-1ubuntu0.1 \
+    xfdesktop4=4.18.1-1build3 \
+    xfce4-settings=4.18.4-0ubuntu3 \
+    thunar=4.18.8-1build3 \
+    dbus-x11=1.14.10-4ubuntu4.1 \
+    xterm=390-1ubuntu3 \
+    mousepad=0.6.1-1build2 \
+    x11-utils=7.7+6build2 \
+    xauth=1:1.1.2-1build1 \
+    fonts-dejavu-core=2.37-8 \
+    mesa-utils=9.0.0-2 \
+    && mkdir -p /usr/local/share/navigation && rm -rf /var/lib/apt/lists/*
+COPY deployment/opencpn/opencpn-archive.asc /usr/share/keyrings/opencpn-archive.asc
+COPY deployment/opencpn/opencpn-noble.sources /etc/apt/sources.list.d/opencpn.sources
+COPY deployment/opencpn/apt-preferences /etc/apt/preferences.d/opencpn
+COPY deployment/opencpn/package-selection-noble.json deployment/opencpn/check-packages.py /tmp/package-check/
+RUN apt-get update && mkdir /tmp/opencpn-packages && cd /tmp/opencpn-packages \
+    && apt-get download 'opencpn=1:5.14.2+dfsg-1~bpo24.04~ppa1' 'opencpn-data=1:5.14.2+dfsg-1~bpo24.04~ppa1' \
+    && python3 /tmp/package-check/check-packages.py /tmp/package-check/package-selection-noble.json /tmp/opencpn-packages \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ./*.deb \
+    && dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > /usr/local/share/navigation/packages.tsv \
+    && cp /tmp/package-check/package-selection-noble.json /usr/local/share/navigation/ \
+    && rm -rf /var/lib/apt/lists/* /tmp/opencpn-packages /tmp/package-check
+COPY deployment/desktop/start-desktop.sh deployment/desktop/desktop-health.sh /usr/local/bin/
+COPY deployment/opencpn/start-opencpn.sh deployment/opencpn/stop-navigation-app deployment/opencpn/opencpn-health.sh /usr/local/bin/
+COPY deployment/opencpn/initialize-profile.py /usr/local/bin/initialize-opencpn-profile.py
+COPY deployment/opencpn/opencpn-autostart.desktop /etc/xdg/autostart/opencpn.desktop
+RUN chmod 755 /usr/local/bin/desktop-health.sh /usr/local/bin/start-desktop.sh /usr/local/bin/start-opencpn.sh \
+    /usr/local/bin/stop-navigation-app /usr/local/bin/opencpn-health.sh
+USER 1000:1000
+ENV DISPLAY=:1 XAUTHORITY=/tmp/navigation.Xauthority XDG_RUNTIME_DIR=/tmp/runtime-navigation
+WORKDIR /home/ubuntu
+# Send TERM to the supervisor first so it can request an application save/exit.
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/start-desktop.sh"]

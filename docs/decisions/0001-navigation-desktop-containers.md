@@ -68,3 +68,21 @@ Under the owner's Mac-first scope, use one controlling operator, defer optional
 RDP while testing applications, and explicitly block untested iPad/observer
 capabilities. The Step 04 exit permits recording missing capabilities; this
 checkpoint does not claim full G1 or eliminate the later client/access matrix.
+
+## OpenCPN userspace comparison
+
+The initial Ubuntu 26.04 OpenCPN image built and authenticated desktop access
+passed, but OpenCPN 5.14.2 never displayed its main window. A second fresh profile
+and a core-X-input diagnostic launch did not resolve it. A temporary debugger
+backtrace shows the original process waiting in X11 `XIGetClientPointer` through
+wxWidgets' mouse-position query during chart-canvas setup; the root cause is not
+established. A process-only health check incorrectly labeled this state healthy.
+Retain the source/image and diagnostics as a failed startup experiment.
+
+Evaluate the design's Ubuntu 24.04 ARM64 userspace alternative for OpenCPN in a
+separate application HOME, with the same chart sources and isolated access
+boundary. BOATPI5's host OS and the proven web helper remain unchanged. Pin and
+verify the 24.04 packages/base before use, require a mapped application window
+in the startup health check, and retest display/input, shutdown and persistence.
+This is an application-container comparison, not a host downgrade or acceptance
+of the untested alternative.
