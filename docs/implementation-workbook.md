@@ -1,5 +1,12 @@
 # BOATPI5 implementation, test, and validation workbook
 
+Owner stopping point, 2026-12-05: OpenCPN work is paused with the usable bench
+left available; qtVlm remains on hold. Resume only the next owner-selected task.
+The [final handoff](handoff.md#opencpn-stopping-point--2026-12-05) records the
+12-catalog shared ENC library, verified legacy RNC extraction, chart-group
+switching, access and remaining issues. This pause does not pass incomplete gates
+or authorize an unattended soak. Runtime/services were not changed at closeout.
+
 Current network update: the owner explicitly requests normal outbound internet
 behind the upstream firewall. `navigation-online.yaml` fixes the former isolated
 desktop's DNS/default-route failure; actual Chart Downloader catalog update passes.
@@ -20,7 +27,8 @@ Current evidence is indexed by the [handoff](handoff.md) and
 route workflow is rated 5/5, current monitor resizing is accepted, and the owner
 confirms informal iPad browser use. Broader software/client acceptance remains open.
 
-2026-12-05 owner scope update: postpone qtVlm and continue OpenCPN independently.
+Earlier 2026-12-05 owner scope update: postpone qtVlm and continue OpenCPN independently;
+the later stopping point above now pauses that work too.
 The [follow-up](testing/2026-12-05-opencpn-followup.md) records the GPX speed
 workaround, isolated chart startup, adaptive display and private HTTPS. The
 [single-login record](testing/2026-12-05-single-login.md) and
@@ -95,7 +103,7 @@ See the dated record for failures, fixes and remaining client tests.
 | 02 | Prepare isolated bench storage and access | Paths, ownership, network restrictions and private settings checked | PASS for scoped bench: private Unix sockets, direct native TLS and authenticated private HTTPS; wider integration open |
 | 03 | Build one persistent desktop proof | Desktop starts at boot, native/browser reach the same session | PASS for scoped OpenCPN bench: native/browser continuity and automatic startup after clean host reboot verified |
 | 04 | Compare desktop protocols and interaction | G1: usable desktop transport selected; RDP result recorded | Mac transport and informal iPad browser use accepted; full G1/mobile/observer gates open, optional RDP deferred |
-| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | IN PROGRESS: V3D/chart recreation, five-point route edits/exchange geometry and restart persistence pass; Mac workflow 5/5. GPX speed loss has a helper; mark/track persistence passes, but duplicate track import/deletion is DEGRADED. Broader acceptance remains |
+| 05 | Install and test OpenCPN without feeds | Charts, route work, settings and restart work | PAUSED at owner stopping point: V3D, route geometry/persistence, shared ENC defaults, RNC extraction/display and ENC/raster switching pass within recorded scope; Mac workflow 5/5. GPX speed helper exists; duplicate-track workflow, chart initialization/rebuild issues and broader acceptance remain open |
 | 06 | Install and test qtVlm without feeds | G2: both applications independently usable | DEFERRED by owner; downloaded/static-inspected only; licensing/runtime work open |
 | 07 | Test both together and tune graphics | Measured performance with both applications open | Combined run deferred with qtVlm; OpenCPN-only V3D/display evidence recorded |
 | 08 | Validate real clients, VPN paths and access controls | Local and remote client matrix completed | IN PROGRESS: direct TLS/full-password/CIDR/resize and browser handoff checks pass; Mac and informal iPad accepted; further access checks owner-deferred; iPhone/wider matrix unconfirmed |

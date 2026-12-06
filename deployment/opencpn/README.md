@@ -1,5 +1,20 @@
 # OpenCPN deployment and bench record
 
+**Owner stopping point, 2026-12-05:** OpenCPN work is paused; the working services
+remain available. qtVlm stays on hold. No image rebuild/redeployment or restart
+occurred at closeout. Both selected containers are healthy; the
+[final handoff](../../docs/handoff.md#opencpn-stopping-point--2026-12-05) identifies
+their exact image digests, active services, current charts and remaining work.
+
+Application-data follow-up: shared ENC download defaults remain intact across
+12 catalogs (3,481 unique stored bases, 3,413 indexed). The legacy RNC extraction
+verified 3,146 files and indexed 2,106 raster charts. Saved ENC only / Raster only
+groups and keys 1/2/0 are tested; ENC only is selected. See
+[file/chart operations](../../docs/opencpn-file-management.md),
+[RNC evidence](../../docs/testing/2026-12-05-rnc-extraction.md) and
+[the downloader recheck](../../docs/testing/2026-12-05-enc-defaults.md#final-downloader-recheck).
+Unindexed ENC bases, RNC datum warnings and full chart-rebuild exit remain open.
+
 Current network profile: `online-20261205` / `navigation-online.yaml`, using the
 existing fast-web settings and identical images. The desktop now has normal
 outbound internet as requested; actual Chart Downloader catalog update passes.

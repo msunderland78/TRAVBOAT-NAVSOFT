@@ -6,6 +6,11 @@ V3D GPU rendering, Traverse City charts and persistent routes. **qtVlm is on hol
 at the owner's request. All navigation feeds, replay and physical outputs remain
 disabled; software and boat acceptance are still open.
 
+**Stopping point saved:** the owner has paused OpenCPN work. Leave the working
+installation available; further tests and qtVlm wait for a new request. The
+[closeout checkpoint](docs/handoff.md#opencpn-stopping-point--2026-12-05) records
+the final state, evidence and remaining work. No unattended burn-in is running.
+
 **Chart Downloader now has normal internet access.** The owner-requested online
 profile fixes the former bench network's DNS/default-route block. NOAA catalog
 updates succeed; select the charts you want
@@ -21,6 +26,11 @@ directly to that folder, including Region 3 and Maine, without adding a catalog
 suffix. See the [default-folder fix](docs/testing/2026-12-05-enc-defaults.md),
 [shared-library record](docs/testing/2026-12-05-enc-library.md) and
 [chart display record](docs/testing/2026-12-05-enc-soundings.md).
+The final downloader recheck confirms **12 catalogs** still use Shared, with
+**3,481 unique stored ENC charts**, no duplicate IDs or nested region folders,
+and **3,413 indexed ENC charts**. The 68 stored bases absent from the index remain
+for investigation. New Region 8 also proposes Shared directly. A filename after
+Shared in the Local path column identifies the catalog XML, not another folder.
 
 ## Open OpenCPN
 
@@ -130,9 +140,13 @@ after the browser update. See [fallback instructions](docs/mac-vnc.md#connect-th
 | Certificate renewal and clean reboot | Bench certificates renewed through December 31, 2028; automatic startup and saved-state checks pass. [Recovery record](docs/testing/2026-12-05-recovery-and-files.md). |
 | Browser pan/zoom repair | Removed secondary screen capture from the browser path; primary-stream delivery is close to native. Owner confirms **“Smooth again.”** Single login/scaling retained. [Performance record](docs/testing/2026-12-05-browser-performance.md). |
 | Files and objects | Finder encrypted share and bidirectional transfers pass. Complete object backup restored in a separate offline session, including recovery after test-mark deletion. Layer lifecycle tested with visibility reset on restart. Duplicate-track import/deletion remains unresolved. [Test record](docs/testing/2026-12-05-files-transfer.md), [operator guide](docs/opencpn-file-management.md). |
+| Chart libraries and selection | Shared ENC downloads/defaults verified; legacy RNC archive extracted and checked, with 2,106 raster charts indexed. ENC/raster groups and 1/2/0 shortcuts tested. [File/chart guide](docs/opencpn-file-management.md). |
 | Repository attribution | Owner-approved shared co-authorship repair and future commit-helper policy recorded; Git identities preserved. [Operations](docs/operations.md#git-and-attribution). |
 
 ## Resume next session
+
+Resume project work only when the owner chooses the next task. qtVlm remains on
+hold; remaining OpenCPN investigations are recorded, not automatically scheduled.
 
 Read [AGENTS.md](AGENTS.md), the [handoff checklist](docs/handoff.md#next-session-checklist)
 and `git status`. **Resume the existing desktop; do not rebuild or restart just

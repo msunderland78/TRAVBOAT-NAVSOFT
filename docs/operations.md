@@ -2,6 +2,11 @@
 
 ## Implementation workflow
 
+The owner paused OpenCPN work at the 2026-12-05
+[stopping point](handoff.md#opencpn-stopping-point--2026-12-05). Leave services
+available; resume only the next requested task. qtVlm remains on hold. The
+operator can continue using native VNC, HTTPS and Finder with the saved setup.
+
 Use the [implementation workbook](implementation-workbook.md) for ordered bench
 setup, application/client tests, failure diagnosis, recovery and acceptance. Copy
 its [test record](testing/test-record-template.md) for each run. The

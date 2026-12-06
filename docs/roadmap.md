@@ -2,6 +2,28 @@
 
 ## Current owner priority
 
+**Stop OpenCPN work here, at the owner's request on 2026-12-05.** Keep the current
+installation available and preserve its configuration. Resume only for the next
+owner-selected task; qtVlm remains on hold. No unattended burn-in, further recovery
+exercise or data integration is scheduled. See the [closeout](handoff.md#opencpn-stopping-point--2026-12-05).
+
+The deferred work is:
+
+- Long burn-in and broad software acceptance; full-site WAN loss and recovery of
+  the final online/web/SMB combination. The earlier clean reboot predates these changes.
+- Hard-power/storage failure recovery, full archive restoration and image/state
+  upgrade rollback; current same-version object restore is only one subset.
+- Duplicate-track import/deletion, stock GPX planned-speed omission, layer
+  visibility/list reset after restart, and the unexplained full chart-rebuild exit.
+- Unindexed ENC bases, four RNC datum warnings, and owner-led chart coverage/
+  preferences. Existing integrity checks do not establish chart accuracy/currentness.
+- iPhone/other monitors and broader clients only as selected by the owner;
+  informal iPad acceptance and current Mac results stand.
+- Isolated synthetic/replay navigation inputs after the software gate; actual
+  navigation feeds, USB/boat integration and physical outputs remain last.
+
+### Saved application progress
+
 The [ENC sounding repair](testing/2026-12-05-enc-soundings.md) restored detailed
 chart quilting after removing an accidentally registered cache directory. Follow
 up the unexpected app exit during full index rebuild before treating bulk import
@@ -9,9 +31,12 @@ as accepted. The subsequent [shared ENC library](testing/2026-12-05-enc-library.
 consolidation and normal chart scan passed: six catalogs use one destination,
 complete files and all previously indexed IDs are retained. The subsequent
 [default-folder correction](testing/2026-12-05-enc-defaults.md) now makes NOAA
-ENC additions use Shared automatically and consolidates Region 4. There are
-1,532 unique cell sets and 1,496 indexed IDs; the 36 unindexed base files were
-already unindexed before that merge and need separate investigation. Preserve
+ENC additions use Shared automatically and consolidates Region 4. At that earlier
+checkpoint there were 1,532 unique sets and 1,496 indexed IDs. The final inventory
+is 12 catalogs, 3,481 unique stored bases and 3,413 indexed ENC paths; 68 stored
+bases remain unindexed for later investigation. The final downloader recheck
+confirmed the same paths/override, no duplicate IDs or nested region folders, and
+a correct proposed Shared destination for new Region 8. Preserve
 different-scale geographic overlap; regenerate/review the private source-list
 override on OpenCPN upgrades so new upstream catalog definitions are not hidden.
 
@@ -22,13 +47,15 @@ Four indexed charts log datum warnings; review those before relying on them.
 Whole-library edition/coverage/accuracy acceptance remains open; this does not
 establish Elk/Torch Lake coverage. See the
 [file workflow](opencpn-file-management.md#legacy-noaa-raster-chart-library).
+Saved ENC only / Raster only groups allow switching with chart-focused 1/2/0
+(ENC/raster/all); the menu and both renderings pass. ENC only was left selected.
 
 Normal outbound internet is now explicitly required behind the owner's firewall.
 The [Chart Downloader correction](testing/2026-12-05-chart-download.md) passes on
 the actual NOAA Lake Michigan catalog. Keep `online-20261205` selected; offline
 usability remains a WAN-loss test, not a standing network restriction.
 
-**qtVlm is on hold.** Continue OpenCPN only. The
+**qtVlm is on hold, and OpenCPN work is now paused.** The
 [follow-up record](testing/2026-12-05-opencpn-followup.md) covers the GPX speed
 workaround, focused isolated startup, adaptive display and direct private HTTPS.
 The current Mac monitor fills correctly at 2048×1182. The owner confirms the

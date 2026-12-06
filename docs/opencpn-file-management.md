@@ -157,7 +157,7 @@ Keep **Chart Panel → Enable Chart Quilting** enabled. As you zoom in, OpenCPN
 selects appropriate larger-scale charts, including installed harbor coverage.
 The Traverse City 1:12,000 harbor ENC was observed joining the quilt on zoom.
 Hover over the chart-bar buttons to inspect source, title and compilation scale.
-Raster and vector charts form separate quilts; adding the RNC archive will not
+Raster and vector charts form separate quilts; the installed RNC archive does not
 automatically mix its pixels with the ENC display. See the
 [quilting manual](https://www.opencpn.org/wiki/dokuwiki/doku.php?id=opencpn:manual_advanced:charts:quilting).
 
@@ -166,12 +166,20 @@ or its `SENC` directory: these contain application state/generated cache data.
 That mistaken registration was removed after cached charts interfered with
 soundings; see the [repair record](testing/2026-12-05-enc-soundings.md).
 
-All seven installed ENC catalogs now download into **`/home/ubuntu/Charts/ENC/Shared`**:
-Lake Michigan, Michigan, Virginia, Maryland, USACE inland, Great Lakes and Region 4. The
-shared library has one active directory per chart ID, including its complete
-edition/update chain and companion files. All 1,532 unique cell sets were retained;
-repeated copies were byte-identical. The raster library stays in its separate
-Finder folder described above.
+All 12 configured ENC catalogs download into **`/home/ubuntu/Charts/ENC/Shared`**:
+Lake Michigan, Michigan, Virginia, Maryland, USACE inland, Great Lakes and Regions
+2, 3, 4, 6, 7 and 22. The final recheck found 3,481 stored base files with unique
+chart IDs and no nested `US_REGION` folders. The prior 1,532 complete cell sets
+and their updates/companions were preserved during consolidation; those repeated
+sets were byte-identical. Later owner downloads account for the larger library.
+The raster library stays in its separate Finder folder described above.
+
+The downloader settings matched the pre-chart-group backup exactly. Some
+**Local path** rows include the catalog XML filename, for example
+`.../Shared/13Region_ENCProdCat.xml`; others show just Shared. The plugin fills
+these labels differently when loading or updating a catalog. The XML filename
+is not a download subfolder. **Edit → Proposed chart installation directory**
+shows the actual destination. The inspected Lake Michigan entry remains Shared.
 
 In **Chart Downloader**, select a catalog, **Update** its catalog, then download
 the **New/Updated** selections. Already-current overlapping charts are recognized
@@ -183,7 +191,7 @@ regional chart IDs whose footprints overlap; those supply different detail.
 When adding another predefined **NOAA ENC** catalog, select the desired state,
 region or Coast Guard district normally. Its **Proposed chart installation
 directory** now defaults directly to the shared path above, without a `US_REGIONxx`
-or state suffix. Region 3 and Maine were verified in the actual Add Catalog dialog.
+or state suffix. Region 3, Maine and Region 8 were verified in the actual Add Catalog dialog.
 Click OK, update the catalog and download its New/Updated charts. No directory
 override is needed for those sources. Custom sources, other providers/formats and
 USACE overlays retain their own defaults; check their proposed destination.
@@ -201,8 +209,10 @@ directory `config/enc-library-before-20261205/`. Original read-only bench charts
 remain untouched but are no longer separately indexed. The
 [migration record](testing/2026-12-05-enc-library.md) describes verification and
 rollback. Region 4 has a separate rollback under `config/enc-defaults-before-20261205/`.
-The index includes every previously indexed chart; after the owner's Region 4
-download, 36 retained base files were already unindexed and need separate review.
+All prior indexed charts were retained in the recorded migrations. The final
+closeout has 3,413 indexed ENC paths versus 3,481 stored bases: 68 retained bases
+need separate investigation. The earlier Region 4 checkpoint had 36 unindexed
+bases before and after that migration; this is a historical subset.
 
 ### Keyed-SSH helper — retained fallback
 

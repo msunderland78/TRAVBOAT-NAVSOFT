@@ -1,5 +1,63 @@
 # Navigation session handoff
 
+## OpenCPN stopping point — 2026-12-05
+
+The owner requested a documented stopping point. OpenCPN work is paused; leave
+the working bench available and wait for the next owner-selected task. qtVlm is
+still on hold, downloaded/static-inspected only. No unattended burn-in or further
+testing has started. This is a usable bench checkpoint, not full software or
+boat acceptance. Earlier checkpoints below are historical where superseded here.
+
+The closeout made documentation changes only. A fresh read-only check found both
+containers healthy with zero restart counts and the same IDs/start times.
+`navigation.service`, `navigation-web.service`, `navigation-credentials.service`,
+`navigation-vnc.socket` and `navigation-smb.service` are active/enabled. Graphics
+settings remain OpenGL/expert/smooth pan enabled and accelerated panning disabled;
+navigation connections are empty and the object database integrity check passes.
+
+| Final item | Saved state |
+| --- | --- |
+| Selected runtime | `online-20261205`, `deployment/compose/navigation-online.yaml`, existing private `config/opencpn-fast-web.env`; normal outbound internet |
+| Desktop image | `sha256:825b80e77ac07b49201417ddb9f2f44c0a4af879f71cbe7414d6421fb53d3e96` |
+| Web image | `sha256:6d2d46a8bb78ffe47cf8fa2f1009f99e5ebaec98633cada2aa0d4a7b23a21dc2` |
+| Access | Direct verified native TLS 5901, single-login HTTPS 7843 with default local scaling, encrypted Finder share 445; no Mac tunnel required |
+| Certificates | Bench root/direct certificates expire December 31, 2028 at 18:11:27 UTC; internal backend 29 seconds later; older device profiles need replacement |
+| ENC downloads | All 12 catalogs use `/home/ubuntu/Charts/ENC/Shared`; 3,481 unique stored base charts, no duplicate IDs or nested region folders; 3,413 indexed paths |
+| RNC library | 3,146 files verified in `/exchange/Charts/NOAA-RNC/Charts/NOAA_RNC`; 2,106 raster charts indexed; original ZIP/manifest retained in Archives |
+| Chart selection | Saved `ENC only` active group 1; `Raster only` group 2; right-click Chart Groups or keys 1/2/0 for ENC/raster/all |
+| Data boundary | Static chart/object bench only; navigation feeds, replay and physical outputs disabled |
+
+The final downloader recheck found the complete saved downloader section identical
+to the pre-chart-group backup and the source override unchanged. All 66 targeted
+ENC definitions still specify Shared. The actual existing Lake Michigan Edit
+dialog and prospective Region 8 Add dialog show Shared with no suffix. No catalog
+was added or downloaded by that recheck. Some Local path labels append the
+catalog XML filename; this does not change the installation directory. Details
+and evidence are in the [defaults record](testing/2026-12-05-enc-defaults.md#final-downloader-recheck).
+
+Deferred work is in the [roadmap](roadmap.md#current-owner-priority): burn-in,
+full-site WAN loss, final-service cold-start recovery, hard-power/storage faults,
+full archive/upgrade rollback, broader selected clients, and eventually isolated
+then actual navigation data. Recorded application issues remain: duplicate-track
+import/deletion, GPX speed omission (helper available), layer visibility reset,
+full-index-rebuild exit, 68 currently unindexed ENC bases and four RNC datum
+warnings. Twenty-eight other KAPs are non-georeferenced reference pages, not
+extraction failures. Coverage/preferences remain owner-led. None blocks stopping
+work now; do not silently mark these gates passed.
+
+Private closeout state is `local/validation/2026-12-05-closeout/state.txt`.
+New screenshots and downloader inspection are in
+`local/validation/2026-12-05-downloader-recheck/`. Earlier detailed test records,
+protected backups, chart archives and access files retain their documented paths.
+The preboot full archive predates later web/SMB/network/chart work; it is not a
+complete backup of this final installation. This closeout created no new full
+archive and performed no restart, recovery or soak test.
+
+Closeout repository checks passed: child `make check` (five exchange tests pass,
+five browser bridge tests skipped by dependency guards), parent `make check`
+(four tests pass), and both whitespace checks. These documentation checks do not
+extend the recorded application/client acceptance scope.
+
 ## Current chart-group checkpoint
 
 The owner wants rasters only occasionally. Added persistent **ENC only** and
@@ -503,6 +561,9 @@ Continue Step 05 using the existing runtime and checklist below.
 
 ## Next-session checklist
 
+The owner has paused OpenCPN work. Use this checklist only when a new task is
+requested; it is not permission to resume tests automatically or start qtVlm.
+
 The GPU service remains active/enabled. Current selection is `online-20261205`,
 retaining the direct-native desktop and fast-web images while enabling normal
 outbound internet. The live desktop remains 2048×1182; no restart occurred for
@@ -542,10 +603,11 @@ No unattended campaign was started; an idle interval is not a soak test.
    Avoid importing an already-loaded track; duplicate deletion lost the stored
    test track. Use the Finder share or retained SSH helper and verified backups.
    Same-version object restore and layer lifecycle now have disposable evidence.
-   Next recovery work is full archive/image-state rollback; do not repeat reboot
+   Deferred recovery work includes full archive/image-state rollback; do not repeat reboot
    merely to resume. Chart coverage/preferences and further access checks are
    owner-handled/deferred. The renewed device trust profile needs owner install.
-   qtVlm stays on hold. Day/night function is checked, not nighttime readability.
+   qtVlm stays on hold and OpenCPN waits for the next selected task. Day/night
+   function is checked, not nighttime readability.
    Full-site WAN loss, hard power recovery, broader clients, combined operation
    and soak remain open. No feeds, radar/AIS replay or physical outputs before
    the relevant gates.
@@ -563,6 +625,8 @@ or a new timed graphics comparison.
 | --- | --- |
 | [Application bench record](../deployment/opencpn/README.md) | Selected source/image/package pins; GPU failures and fixes; measured timings and owner feedback; rollback |
 | [Workbook](implementation-workbook.md), [roadmap](roadmap.md) | Remaining steps and acceptance limits |
+| `local/validation/2026-12-05-closeout/`, `local/validation/2026-12-05-downloader-recheck/` | Final read-only service/image/chart state; unchanged downloader settings, existing/new catalog UI checks |
+| `local/validation/2026-12-05-rnc-extraction/`, `local/validation/2026-12-05-chart-groups/` | Complete RNC extraction verification, indexed/skipped charts, SMB reads and actual ENC/raster switching |
 | [Mac access](mac-vnc.md), [operations](operations.md) | Reconnection, administration, storage and Git procedures |
 | `local/validation/2026-12-05-v3d/deployment.json` | Exact private service/settings/HOME/access/rollback selectors and runtime image IDs |
 | `local/validation/2026-12-05-v3d/` | GPU build/runtime evidence, package manifest, screenshots, corrected and failed benchmarks |

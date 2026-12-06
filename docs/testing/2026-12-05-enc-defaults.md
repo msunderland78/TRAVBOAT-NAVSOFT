@@ -83,6 +83,35 @@ The packaged source SHA-256 is
 the installed override SHA-256 is
 `be41e507fe8d00192647f441901f75647cea30fb46c0692abab624baa3309102`.
 
+## Final downloader recheck
+
+After RNC import and chart-group creation, the owner asked whether the download
+default had changed. Read-only inspection found all 12 configured catalog
+destinations still exactly `/home/ubuntu/Charts/ENC/Shared`. The entire saved
+ChartDnldr section matched `config/chart-groups-before-20261205/opencpn.conf`.
+The override still has SHA-256 `be41e507fe8d00192647f441901f75647cea30fb46c0692abab624baa3309102`;
+all 66 targeted ENC definitions specify Shared. Other definitions remain outside
+the earlier override's scope.
+
+Actual UI checks confirmed Shared in **Edit** for Lake Michigan and in **Add
+Catalog** for prospective Region 8. Both dialogs were canceled without editing
+or adding a catalog; Region 22 was reselected as found. No download or scan ran.
+The Local path column can show either a directory or the catalog XML filename
+within it. The inspected plugin's `AppendCatalog` uses the full catalog path
+when loading an existing XML. Thus `/Shared/13Region_ENCProdCat.xml` is not a new
+chart subdirectory. The Edit dialog is the direct destination check.
+
+The expanded library has 3,481 `.000` files with 3,481 unique IDs, no duplicate
+IDs and no nested `US_REGION` directories. Final closeout confirms 3,413 indexed
+ENC paths; 68 stored bases remain unindexed for later investigation. Earlier
+1,532/1,496/36 counts above describe the Region 4 checkpoint, before later owner
+downloads. This recheck does not verify every subsequent update chain or chart's
+rendering/accuracy. RNC and chart groups remain independent of download settings.
+
+Private evidence: `local/validation/2026-12-05-downloader-recheck/`, with current
+and pre-group settings, override checks, inventory and actual UI captures;
+`local/validation/2026-12-05-closeout/state.txt` records the final index counts.
+
 ## Maintaining the override
 
 The private override is a complete snapshot of the packaged source list. It

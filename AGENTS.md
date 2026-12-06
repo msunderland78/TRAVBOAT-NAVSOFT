@@ -19,6 +19,12 @@ checklist to resume the existing installation instead of repeating deployment.
 
 ## Scope and established context
 
+**Owner stopping point — 2026-12-05:** OpenCPN work is paused with the working
+bench left available. Do not start more tests, rebuild/redeploy, or begin qtVlm
+until the owner requests the next task. qtVlm remains on hold. This is a usable
+bench checkpoint, not completed software/boat acceptance. The handoff and roadmap
+record outstanding issues; an idle interval is not a burn-in test.
+
 Current implementation evidence is in the [application bench record](deployment/opencpn/README.md)
 and [handoff](docs/handoff.md). OpenCPN 5.14.2 runs in an Ubuntu 24.04 ARM64
 container with actual V3D 7.1.10.2 rendering, TigerVNC 1.16.2 and Mesa 25.2.8.
@@ -60,8 +66,8 @@ after import and read the [route workflow record](docs/testing/2026-12-05-route-
 before repeating tests. The [follow-up](docs/testing/2026-12-05-opencpn-followup.md)
 diagnoses the omission, tests an explicit-speed GPX helper, and proves focused
 startup with container external TCP/DNS unavailable. Stock export is not patched.
-Four NOAA Traverse City / Grand Traverse Bay ENC sets are
-installed. qtVlm is downloaded/static-inspected only, with packaging terms still
+The original four NOAA Traverse City / Grand Traverse Bay ENC fixtures are
+retained; the expanded library is summarized below. qtVlm is downloaded/static-inspected only, with packaging terms still
 unresolved. Full client gates, offline/recovery and soak remain open.
 All navigation feeds, replay and physical outputs remain disabled.
 The owner has put qtVlm on hold. Current Mac monitor sizing and the informal iPad
@@ -90,24 +96,30 @@ that mistaken registration restored dense soundings in the quilt. Keep quilting
 enabled for automatic detailed-chart selection; see the
 [ENC repair record](docs/testing/2026-12-05-enc-soundings.md). An app exit during
 the full index rebuild was recovered with Normal start; its cause is unresolved.
-All seven configured ENC catalogs now use `/home/ubuntu/Charts/ENC/Shared`, including
-USACE inland charts and the owner's Region 4 addition. The library holds 1,532
-unique complete cell sets; overlapping
-copies were byte-identical. Old download folders and chart files mistakenly placed
+All 12 configured ENC catalogs use `/home/ubuntu/Charts/ENC/Shared`. The final
+recheck found 3,481 stored base-chart files with 3,481 unique IDs, no duplicate
+copies and no nested `US_REGION` folders; 3,413 ENC paths are indexed. The 68
+stored bases absent from the index remain for later investigation; do not claim
+every stored ENC renders. Earlier seven-catalog/1,532-cell counts describe the
+Region 4 consolidation, whose duplicate complete sets matched byte-for-byte.
+Old download folders and chart files mistakenly placed
 in `.opencpn` are archived outside scan roots. The four original bench charts are
 retained read-only but no longer separately registered. A persistent per-user
 `~/.opencpn/chartdldr_pi-chart_sources.xml` override now makes 65 predefined NOAA
-ENC catalogs and standard USACE ENC default directly to Shared. Actual Region 3
-and Maine Add Catalog dialogs confirm no suffix. Other providers/formats/USACE
+ENC catalogs and standard USACE ENC default directly to Shared. Actual Region 3,
+Maine and the final Region 8 Add Catalog checks confirm no suffix. Other providers/formats/USACE
 overlays retain their original defaults. Regenerate/review the override from the
 new packaged source list on OpenCPN upgrades; it is a snapshot, not a binary patch.
 Use `scripts/shared-enc-catalogs.py` and the
 [default-folder record](docs/testing/2026-12-05-enc-defaults.md).
 Preserve unique cells, harbor/regional geographic overlap and complete update chains.
 See the [consolidation record](docs/testing/2026-12-05-enc-library.md) for checks,
-rollback and the initial unindexed files. After the Region 4 download there are
-36 stored base files absent from the index, also absent before its consolidation;
-retain them for investigation. All 1,496 previously indexed chart IDs remain.
+rollback and the initial unindexed files. At the earlier Region 4 checkpoint,
+36 stored bases were absent from the index before and after consolidation, while
+all 1,496 previously indexed IDs remained. Do not confuse these historical counts
+with the final inventory above. The downloader recheck found no settings regression
+after chart-group creation. Some Local path rows show a catalog XML filename
+after Shared; that filename is not a second download directory.
 The owner-requested legacy NOAA RNC library now has Finder folders
 `Charts/NOAA-RNC/Archives` and `Charts/NOAA-RNC/Charts` within that exchange share.
 Only the latter is registered as `/exchange/Charts/NOAA-RNC/Charts` in OpenCPN.
