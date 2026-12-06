@@ -51,6 +51,12 @@ The original ZIP remains in **Archives**. See the
 [RNC workflow](docs/opencpn-file-management.md#legacy-noaa-raster-chart-library)
 and [extraction record](docs/testing/2026-12-05-rnc-extraction.md).
 
+**Raster on/off:** right-click the chart → **Chart Groups** → **ENC only**
+(rasters off), **Raster only**, or **All Active Charts**. These groups are now
+configured; with chart focus, keys **1**, **2**, and **0** select them respectively.
+**ENC only** is currently selected. Switching groups leaves downloaded files in
+place. See the [chart-group controls](docs/opencpn-file-management.md#switch-between-enc-and-raster).
+
 The login username is saved as `DIRECT_NATIVE_VNC_USERNAME` /
 `DIRECT_BROWSER_USERNAME`; the owner selected the same full password as
 `BOATPI5_PASSWORD` in the parent's ignored `GLOBAL.env`. Never put passwords in

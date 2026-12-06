@@ -1,5 +1,22 @@
 # Navigation session handoff
 
+## Current chart-group checkpoint
+
+The owner wants rasters only occasionally. Added persistent **ENC only** and
+**Raster only** groups using the application's Chart Groups settings. They
+include the Shared ENC root and extracted RNC Charts root respectively. The
+chart right-click menu provides both plus **All Active Charts**. Actual shortcuts
+**1 = ENC only**, **2 = Raster only**, **0 = All Active Charts** passed; both
+chart types rendered at the owner's current Traverse City view. Left **ENC only**
+selected. No charts were removed, rescanned or moved; index hash, navigation
+objects, original bench charts and container identity/start time match before.
+Health and disabled inputs remain intact. No restart was performed.
+
+Private evidence is `local/validation/2026-12-05-chart-groups/`; protected host
+profile/index backup is `config/chart-groups-before-20261205/`. See
+[switching instructions](opencpn-file-management.md#switch-between-enc-and-raster).
+The raster-selected Florida view in the prior checkpoint is historical.
+
 ## Current RNC extraction checkpoint
 
 The owner copied `NOAA_RNC.zip` into the Finder Archives folder; Mac expansion had

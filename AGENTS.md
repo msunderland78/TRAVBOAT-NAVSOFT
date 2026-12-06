@@ -120,6 +120,11 @@ warnings, recorded in the [extraction record](docs/testing/2026-12-05-rnc-extrac
 do not claim full collection accuracy, freshness or Elk/Torch Lake coverage.
 The owner downloaded further ENCs after the consolidation checkpoints above;
 this RNC scan retained all 3,413 ENC paths indexed immediately before it.
+The owner's occasional-raster preference now uses saved **ENC only** (Shared)
+and **Raster only** (RNC Charts) groups. Right-click Chart Groups or chart-focused
+keys **1/2/0** select ENC/raster/all; actual switching/rendering passes. Leave
+ENC only selected unless the owner chooses otherwise. This changes availability,
+not storage; no scan/restart is needed to switch. See the file guide.
 Full-site WAN-loss, full archive restore and soak remain open. Follow `docs/roadmap.md`;
 do not repeat completed route tests or import duplicates merely to resume.
 

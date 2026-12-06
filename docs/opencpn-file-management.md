@@ -118,6 +118,39 @@ failure's cause is unknown; the copy on the Pi passes full integrity checks.
 Private evidence is `local/validation/2026-12-05-rnc-extraction/`; the pre-scan
 profile/index backup is host `config/rnc-extraction-before-20261205/`.
 
+### Switch between ENC and raster
+
+Two groups were created through **Options → Charts → Chart Groups** and saved
+on 2026-12-05. Right-click in the chart, choose **Chart Groups**, then select:
+
+| Selection | Keyboard shortcut with chart focus | Available charts |
+| --- | --- | --- |
+| **ENC only** | **1** | Shared ENC library; all raster charts excluded |
+| **Raster only** | **2** | Extracted legacy NOAA RNC library |
+| **All Active Charts** | **0** | Both registered libraries available for selection |
+
+The menu and all three shortcuts were tested in the running desktop at Traverse
+City. ENC only showed green chart-bar entries, Raster only showed blue entries,
+and All Active Charts restored both. Both chart types rendered. **ENC only** was
+left selected. These controls apply to the shared desktop seen in VNC and the
+browser; use chart focus rather than a text field for shortcuts.
+
+Groups filter available charts without deleting files or rebuilding the chart
+database. ENC only includes `/home/ubuntu/Charts/ENC/Shared`; Raster only includes
+`/exchange/Charts/NOAA-RNC/Charts`. Further charts scanned under these folders
+belong to the corresponding group. If a future library uses another root, add
+that folder to the desired group. All Active Charts makes both types available;
+it does not merge vector and raster charts into one quilt.
+
+The group definitions are saved in the persistent OpenCPN profile. No restart
+test was needed or performed for this change. The chart index hash, logical
+navigation objects, original bench charts and container identity/start time were
+unchanged. Private screenshots/configuration evidence is
+`local/validation/2026-12-05-chart-groups/`; protected prechange profile/index
+backup is host `config/chart-groups-before-20261205/`.
+
+Reference: [OpenCPN Chart Groups manual](https://www.opencpn.org/wiki/dokuwiki/doku.php?id=opencpn%3Amanual_basic%3Aset_options%3Acharts%3Achart_groups).
+
 ### ENC chart selection and overlapping catalogs
 
 Keep **Chart Panel → Enable Chart Quilting** enabled. As you zoom in, OpenCPN
